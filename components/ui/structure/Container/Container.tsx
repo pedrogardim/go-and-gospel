@@ -8,10 +8,14 @@ import {
 } from "react-native";
 import {
   SafeAreaView,
+  useSafeAreaInsets,
   type SafeAreaViewProps,
 } from "react-native-safe-area-context";
 
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import { IconButton } from "@/components/ui/actions/IconButton";
+
+import { useRouter } from "expo-router";
 
 export interface ContainerProps extends SafeAreaViewProps, ScrollViewProps {
   safeArea?: "all" | "none" | "ios" | "android";
@@ -19,33 +23,54 @@ export interface ContainerProps extends SafeAreaViewProps, ScrollViewProps {
   keyboardAware?: boolean;
   scroll?: boolean;
   style?: object[];
+  showBack?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
 
+const BackButton = () => {
+  const router = useRouter();
+
+  return (
+    <IconButton
+      icon="chevron-left"
+      onPress={router.back}
+      size="medium"
+      className="p-0 mr-auto mb-4"
+    />
+  );
+};
+
 const Container: React.FC<ContainerProps> = ({
   safeArea = "all",
-  avoidKeyboard = false,
+  avoidKeyboard = true,
   keyboardAware = true,
   scroll = false,
   style,
   children,
+  showBack,
   ...props
 }) => {
+  const { top } = useSafeAreaInsets();
   if (scroll) {
     const ScrollViewComponent = keyboardAware
       ? KeyboardAwareScrollView
       : ScrollView;
 
+    const WrapperComponent = avoidKeyboard ? KeyboardAvoidingView : View;
+
     return (
-      <ScrollViewComponent
-        className="flex-1 bg-background"
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={style}
-        {...props}
-      >
-        {children}
-      </ScrollViewComponent>
+      <WrapperComponent className="flex-1 bg-background" behavior="height">
+        <ScrollViewComponent
+          className="bg-background"
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[style, { padding: 16, paddingTop: top + 16 }]}
+          {...props}
+        >
+          {showBack && <BackButton />}
+          {children}
+        </ScrollViewComponent>
+      </WrapperComponent>
     );
   }
 
@@ -61,9 +86,10 @@ const Container: React.FC<ContainerProps> = ({
     <WrapperComponent className="flex-1 bg-background" behavior="padding">
       <ViewComponent
         style={style}
-        className="flex-1 bg-background p-4"
+        className={"flex-1 bg-background p-4 flex"}
         {...props}
       >
+        {showBack && <BackButton />}
         {children}
       </ViewComponent>
     </WrapperComponent>
