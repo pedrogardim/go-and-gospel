@@ -77,7 +77,7 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   return (
     <TouchableOpacity
       style={style}
-      className={clsx("items-center")}
+      className={clsx("items-center bg-white rounded-full")}
       onPress={onPress}
       activeOpacity={0.5}
       onLayout={(event) => {
