@@ -7,6 +7,7 @@ import { useRouter } from "expo-router";
 import { useManageSubmission } from "../application/useManageSubmission";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
+import { useConnectionActions } from "../application/useConnectionActions";
 
 export const ConnectionListItem = ({ connection }: { connection: Connection }) => {
   const router = useRouter();
@@ -14,6 +15,7 @@ export const ConnectionListItem = ({ connection }: { connection: Connection }) =
   const { user } = useUserStore();
   const { id, mission, user1, user2, user1_id, user2_id, status, messages } = connection;
   const { onSubmissionManage } = useManageSubmission(id);
+  const { open: openActions } = useConnectionActions(id);
 
   const data = {
     image: user.id === user1_id ? user2?.images[0] : user1?.images[0],
@@ -67,6 +69,7 @@ export const ConnectionListItem = ({ connection }: { connection: Connection }) =
             onPress={onSubmissionManage(ConnectionStatus.Pending)}
           />
         )}
+        <IconButton icon="dots-vertical" onPress={openActions} className="ml-2" />
       </View>
     </TouchableOpacity>
   );
