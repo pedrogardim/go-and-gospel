@@ -67,7 +67,7 @@ export class Repository<T> {
     return data as T;
   };
 
-  delete = async (id: string): Promise<T> => {
+  delete = async (id: number | string): Promise<T> => {
     const { data, error }: PostgrestSingleResponse<T> = await this.client
       .from<string, T>(this.tableName)
       .delete()
