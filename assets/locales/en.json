@@ -233,6 +233,10 @@
               "pending": "You will be able to accept or reject this volunteer again."
             }
           }
+        },
+        "actions": {
+          "delete": "Delete",
+          "addFeedback": "Add feedback"
         }
       }
     },
