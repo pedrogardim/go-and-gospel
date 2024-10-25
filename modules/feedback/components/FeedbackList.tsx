@@ -7,13 +7,16 @@ type FeedbackListProps = {
   data: Feedback[];
   mode: ListFeedbackModes;
   isFetching: boolean;
+  refetch: () => void;
 };
 
-export const FeedbackList = ({ data, mode, isFetching }: FeedbackListProps) => {
+export const FeedbackList = ({ data, mode, isFetching, refetch }: FeedbackListProps) => {
   return (
     <FlatList
       renderItem={({ item }) => <FeedbackItem feedback={item} mode={mode} />}
       data={data}
+      onRefresh={refetch}
+      refreshing={isFetching}
       ListEmptyComponent={
         isFetching ? (
           <ActivityIndicator />
