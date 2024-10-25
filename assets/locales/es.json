@@ -303,6 +303,14 @@
           "unknown": "Error al enviar el feedback"
         },
         "success": "Feedback enviado"
+      },
+      "delete": {
+        "title": "Eliminar feedback",
+        "text": "¿Estás seguro de que quieres eliminar este feedback?",
+        "success": "Feedback eliminado"
+      },
+      "actions": {
+        "delete": "Eliminar feedback"
       }
     },
     "action": {
@@ -360,6 +368,10 @@
       "comingSoon": {
         "title": "Próximamente",
         "text": "Esta función estará disponible en futuras actualizaciones"
+      },
+      "somethingWentWrong": {
+        "title": "¡Ups!",
+        "text": "Algo salió mal. Por favor, inténtalo de nuevo"
       }
     }
   }
