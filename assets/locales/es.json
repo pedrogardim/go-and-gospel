@@ -278,11 +278,31 @@
     },
     "feedback": {
       "titles": {
-        "list": "Feedback"
+        "list": "Feedback",
+        "add": "Añadir feedback"
       },
       "modes": {
         "received": "Recibidos",
         "given": "Enviados"
+      },
+      "creation": {
+        "title": "Añadir feedback",
+        "text": "Escribe un feedback para {{name}}. Tu feedback será visible para otros usuarios, así que asegúrate de que sea positivo y constructivo.",
+        "fields": {
+          "title": "Título",
+          "description": "Descripción"
+        },
+        "placeholder": {
+          "title": "Ej: Gran experiencia",
+          "description": "Ej: Me encantó trabajar con ellos. Son un equipo increíble y muy dedicado"
+        },
+        "errors": {
+          "title": "El título es requerido",
+          "description": "El mensaje es requerido y tiene que tener al menos 40 caracteres",
+          "alreadySent": "Ya has enviado feedback a este usuario",
+          "unknown": "Error al enviar el feedback"
+        },
+        "success": "Feedback enviado"
       }
     },
     "action": {
