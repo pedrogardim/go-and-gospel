@@ -1,6 +1,5 @@
 import { useMutation } from "react-query";
 import { connectionRepository } from "../interface/connectionRepository";
-import { useUserStore } from "@/user/store/useUserStore";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
 import { queryClient } from "@/interface/queryClient";
@@ -25,7 +24,6 @@ export const useManageSubmission = (connectionId: number) => {
     onSuccess,
     onError,
   });
-  const { user } = useUserStore();
 
   const manageSubmission = async (status: ConnectionStatus) => {
     if (!connectionId) return Alert.alert(t("mission.errors.notFound"));

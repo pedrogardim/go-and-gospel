@@ -233,6 +233,10 @@
               "pending": "You will be able to accept or reject this volunteer again."
             }
           }
+        },
+        "actions": {
+          "delete": "Delete",
+          "addFeedback": "Add feedback"
         }
       }
     },
@@ -274,11 +278,31 @@
     },
     "feedback": {
       "titles": {
-        "list": "Testimonies"
+        "list": "Testimonies",
+        "add": "Add a testimony"
       },
       "modes": {
         "received": "Received",
         "given": "Given"
+      },
+      "creation": {
+        "title": "Add Feedback",
+        "text": "Write a feedback for {{name}}. This will be visible to everyone, so make sure it is positive and constructive.",
+        "fields": {
+          "title": "Title",
+          "description": "Description"
+        },
+        "placeholder": {
+          "title": "E.g. Amazing experience",
+          "description": "E.g. I had an amazing experience volunteering for this mission. I would definitely recommend it to anyone who wants to make a difference."
+        },
+        "errors": {
+          "title": "The rating is required",
+          "description": "The message is required and must be at least 40 characters long",
+          "alreadySent": "You have already sent feedback to this user",
+          "unknown": "Error sending the feedback"
+        },
+        "success": "Feedback sent"
       }
     },
     "action": {

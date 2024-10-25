@@ -43,7 +43,7 @@ export const useSendSubmission = (mission?: Mission) => {
     const connection = await createConnection({
       mission_id: mission.id,
       user1_id: user.id,
-      user2_id: mission.created_by
+      user2_id: mission.created_by,
     });
 
     await sendMessageMutation({
