@@ -233,6 +233,10 @@
               "pending": "Podrás volver a aceptar o rechazar este voluntario."
             }
           }
+        },
+        "actions": {
+          "delete": "Eliminar",
+          "addFeedback": "Añadir feedback"
         }
       }
     },
