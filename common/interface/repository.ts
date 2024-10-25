@@ -2,6 +2,10 @@ import { PostgrestSingleResponse, SupabaseClient } from "@supabase/supabase-js";
 
 export type SupabaseFilter = [string, string, any];
 
+export enum RepositoryError {
+  Duplicated = "23505",
+}
+
 export class Repository<T> {
   public tableName: string;
   public client: SupabaseClient;
@@ -46,7 +50,7 @@ export class Repository<T> {
       .select("*")
       .single();
 
-    if (error) throw error;
+    if (error) throw error.code as RepositoryError;
 
     return data as T;
   };
