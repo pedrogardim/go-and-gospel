@@ -4,7 +4,7 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": ["./modules/*", "./common/*", "./shared/*", "./modules/common/*", "./*"]
+      "@/*": ["./sections/*", "./sections/common/*", "./shared/*", "./shared/common/*", "./*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
