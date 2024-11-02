@@ -1,5 +1,5 @@
 import { Container, Text } from "@/components";
-import SignupForm from "@/modules/auth/components/SignupForm";
+import SignupForm from "@/auth/components/SignupForm";
 
 export default function Signup() {
   return (
