@@ -9,7 +9,7 @@ import { MissionSheetTitle } from "@/mission/components/MissionSheet/partials/Mi
 import { MissionSheetCarousel } from "@/mission/components/MissionSheet/partials/MissionSheetCarousel";
 import { MissionSheetInfo } from "@/mission/components/MissionSheet/partials/MissionSheetInfo";
 import { Mission } from "@/mission/domain/Mission";
-import { getLocation } from "@/maps/interface/mapsService";
+import { getLocation } from "@/maps/utils/location";
 import { haversineDistance } from "@/maps/utils/distance";
 
 export default function MissionDone() {

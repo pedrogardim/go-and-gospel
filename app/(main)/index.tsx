@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -8,16 +8,29 @@ import { defaultFilters, useExploreMissions } from "@/mission/application/useExp
 import { MissionSheet } from "@/mission/components/MissionSheet";
 import { ExploreFilters } from "@/mission/components/ExploreFilters";
 import { MissionList } from "@/mission/components/MissionList";
+import { getLocation } from "@/maps/utils/location";
 
 export default function Explore() {
   const { top } = useSafeAreaInsets();
   const [showFilters, setShowFilters] = useState(false);
+  const [location, setLocation] = useState({ lat: 0, long: 0 });
   const [mode, setMode] = useState<"list" | "map">("map");
-  const { focused, missions, setFocused, filters, mission } = useExploreMissions();
+  const { focused, missions, setFocused, filters, mission } = useExploreMissions(location);
 
   const filtersCount = Object.entries(filters.getValues()).filter(
     (filter) => !!filter[1] && (!Array.isArray(filter[1]) || filter[1].length)
   ).length;
+
+  // TODO: Move to a custom hook / store
+  useEffect(() => {
+    getLocation().then((location) => {
+      location &&
+        setLocation({
+          lat: location.latitude,
+          long: location.longitude,
+        });
+    });
+  }, []);
 
   return (
     <>
