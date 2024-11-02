@@ -13,6 +13,8 @@ export default function TabLayout() {
   const router = useRouter();
   const { openModal: openAuthModal } = useAuthModal();
 
+  console.log(user);
+
   const handleNavigation = (route: "" | "connections" | "my-profile" | "missions") => {
     if (!user.id) return openAuthModal();
     router.push(`/(main)/${route}`);
