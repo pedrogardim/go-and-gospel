@@ -1,6 +1,6 @@
 import { useRootNavigationState, useRouter } from "expo-router";
 import { useEffect } from "react";
-import { supabase } from "@/interface/supabase";
+import { supabase } from "@/common/interface/supabase";
 import { useAuthStore } from "@/auth/store/useAuthStore";
 
 export const useAuthInit = () => {
