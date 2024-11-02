@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Button, Input, Text } from "@/components";
-import { useSignup } from "../application/useSignup";
-import { SignupFields, signupSchema } from "../domain/Signup";
+import { useSignup } from "@/auth/application/useSignup";
+import { SignupFields, signupSchema } from "@/auth/domain/Signup";
 
 export const SignupForm = () => {
   const { t } = useTranslation();
@@ -46,16 +46,8 @@ export const SignupForm = () => {
           error={!!error}
         />
       </View>
-      {error && (
-        <Text className="text-red-500 my-4">
-          {error.message || t("error.unknown")}
-        </Text>
-      )}
-      <Button
-        className="mt-3"
-        label={t("action.next")}
-        onPress={handleSubmit(onSubmit)}
-      />
+      {error && <Text className="text-red-500 my-4">{error.message || t("error.unknown")}</Text>}
+      <Button className="mt-3" label={t("action.next")} onPress={handleSubmit(onSubmit)} />
     </>
   );
 };

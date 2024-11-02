@@ -1,5 +1,5 @@
 import { Bubble, GiftedChat, IMessage, Send } from "react-native-gifted-chat";
-import { useChatConnection } from "../application/useChatConnection";
+import { useChatConnection } from "@/chat/application/useChatConnection";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useEffect, useMemo } from "react";
 import { indigo } from "tailwindcss/colors";

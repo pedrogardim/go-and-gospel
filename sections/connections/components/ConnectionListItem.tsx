@@ -1,13 +1,14 @@
 import { Alert, TouchableOpacity, View } from "react-native";
-import { Connection, ConnectionStatus } from "../domain/Connection";
+import clsx from "clsx";
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+
 import { UserPhoto } from "@/components/ui/structure/UserPhoto";
 import { Icon, IconButton, Text } from "@/components";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useRouter } from "expo-router";
-import { useManageSubmission } from "../application/useManageSubmission";
-import clsx from "clsx";
-import { useTranslation } from "react-i18next";
-import { useConnectionActions } from "../application/useConnectionActions";
+import { Connection, ConnectionStatus } from "@/connections/domain/Connection";
+import { useManageSubmission } from "@/connections/application/useManageSubmission";
+import { useConnectionActions } from "@/connections/application/useConnectionActions";
 
 export const ConnectionListItem = ({ connection }: { connection: Connection }) => {
   const router = useRouter();

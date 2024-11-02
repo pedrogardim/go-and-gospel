@@ -1,9 +1,9 @@
 import { TouchableOpacity, View } from "react-native";
 
-import { ListFeedbackModes, Feedback } from "../domain/Feedback";
 import { IconButton, Text, UserPhoto } from "@/components";
-import { useFeedbackActions } from "../application/useFeedbackActions";
 import { useUserStore } from "@/user/store/useUserStore";
+import { ListFeedbackModes, Feedback } from "@/feedback/domain/Feedback";
+import { useFeedbackActions } from "@/feedback/application/useFeedbackActions";
 
 type FeedbackListProps = {
   feedback: Feedback;
