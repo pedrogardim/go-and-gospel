@@ -5,8 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
 
 import { Button, Input, Text } from "@/components";
-import { LoginFields, loginSchema } from "../domain/Login";
-import { useLogin } from "../application/useLogin";
+import { LoginFields, loginSchema } from "@/auth/domain/Login";
+import { useLogin } from "@/auth/application/useLogin";
 
 export const LoginForm = () => {
   const { t } = useTranslation();
