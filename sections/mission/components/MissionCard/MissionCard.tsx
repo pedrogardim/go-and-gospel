@@ -8,7 +8,7 @@ import { Icon, Text, Button, Image, TagCloud } from "@/components";
 import { Mission } from "@/mission/domain/Mission";
 import { missionTypes } from "@/mission/domain/MissionType";
 import { useTranslation } from "react-i18next";
-import { getLocation } from "@/maps/interface/mapsService";
+import { getLocation } from "@/maps/utils/location";
 import { haversineDistance } from "@/maps/utils/distance";
 
 export interface MissionCardProps {
