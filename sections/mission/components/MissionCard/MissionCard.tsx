@@ -69,16 +69,16 @@ const MissionCard: React.FC<MissionCardProps> = ({ mission, style }) => {
                 </Text>
               </View>
 
-              <View className="flex flex-row items-center">
+              <View className="flex flex-row items-center gap-x-1">
                 {duration && (
                   <>
-                    <Icon name="clock" className="mr-1 text-neutral-500 text-base" />
+                    <Icon name="clock" className="text-neutral-500 text-base mr-1" />
                     <Text className="text-md text-neutral-500 font-bold">
                       {capitalize(dayjs.duration(duration, "days").humanize())}
                     </Text>
                   </>
                 )}
-                <Icon name="map-marker" className="mx-1 text-neutral-500 text-base" />
+                <Icon name="map-marker" className="text-neutral-500 text-base" />
                 <Text className="text-md text-neutral-500 font-bold">
                   {t("maps.distance", { distance })}
                 </Text>

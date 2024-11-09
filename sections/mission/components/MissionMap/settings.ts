@@ -1,4 +1,4 @@
-import { mapStyle } from "@/maps/domain/MapStyle";
+import { mapStyle } from "@/maps/domain/mapStyle";
 import { PROVIDER_GOOGLE, MapViewProps } from "react-native-maps";
 import { indigo } from "tailwindcss/colors";
 
