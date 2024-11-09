@@ -7,8 +7,8 @@ import { UserPhoto } from "@/components/ui/structure/UserPhoto";
 import { ConnectionStatus } from "@/connections/domain/Connection";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useQuery } from "react-query";
-import { connectionRepository } from "@/connections/interface/connectionRepository";
 import { UserProfile } from "@/user/domain/User";
+import { useApi } from "@/common/context/ApiContext";
 
 type ChatHeaderProps = {
   id: number;
@@ -17,10 +17,11 @@ type ChatHeaderProps = {
 export const ChatHeader = ({ id }: ChatHeaderProps) => {
   const router = useRouter();
   const { user } = useUserStore();
+  const { repo } = useApi();
   const { data: connection } = useQuery({
     queryKey: ["connection", id],
     queryFn: () =>
-      connectionRepository.getById(
+      repo?.connection.getById(
         id,
         "*, user1:user_profile!user1_id(images, name), user2:user_profile!user2_id(images, name), mission(title)"
       ),

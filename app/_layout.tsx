@@ -10,20 +10,23 @@ import "@/utils/i18n";
 import useAppSetup from "@/common/hooks/setup/useAppSetup";
 import { queryClient } from "@/interface/queryClient";
 import { AuthModalProvider } from "@/auth/context/AuthModalContext";
+import { ApiClientProvider } from "@/common/context/ApiContext";
 
 export default function RootLayout() {
   const { loaded } = useAppSetup();
   if (!loaded) return null;
 
   return (
-    <GestureHandlerRootView>
-      <ActionSheetProvider>
-        <AuthModalProvider>
-          <QueryClientProvider client={queryClient}>
-            <Stack screenOptions={{ headerShown: false }} />
-          </QueryClientProvider>
-        </AuthModalProvider>
-      </ActionSheetProvider>
-    </GestureHandlerRootView>
+    <ApiClientProvider>
+      <GestureHandlerRootView>
+        <ActionSheetProvider>
+          <AuthModalProvider>
+            <QueryClientProvider client={queryClient}>
+              <Stack screenOptions={{ headerShown: false }} />
+            </QueryClientProvider>
+          </AuthModalProvider>
+        </ActionSheetProvider>
+      </GestureHandlerRootView>
+    </ApiClientProvider>
   );
 }

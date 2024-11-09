@@ -22,9 +22,6 @@ export default function useAppSetup() {
     Quicksand_700Bold,
   });
 
-  useAuthInit();
-  useUserInit();
-
   useEffect(() => {
     if (loaded) SplashScreen.hideAsync();
   }, [loaded]);

@@ -1,9 +1,10 @@
-import { useRootNavigationState, useRouter } from "expo-router";
 import { useEffect } from "react";
-import { supabase } from "@/common/interface/supabase";
+import { useRootNavigationState, useRouter } from "expo-router";
+import { SupabaseClient } from "@supabase/supabase-js";
+
 import { useAuthStore } from "@/auth/store/useAuthStore";
 
-export const useAuthInit = () => {
+export const useAuthInit = (supabase?: SupabaseClient) => {
   const router = useRouter();
   const navigationState = useRootNavigationState();
   const { session, setSession } = useAuthStore();
@@ -11,9 +12,12 @@ export const useAuthInit = () => {
   const isRouterInitialized = navigationState?.key;
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => setSession(session));
+    if (!supabase) return;
+    supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => setSession(session));
     supabase.auth.onAuthStateChange((_event, session) => setSession(session));
-  }, []);
+  }, [supabase]);
 
   useEffect(() => {
     if (!isRouterInitialized) return;
