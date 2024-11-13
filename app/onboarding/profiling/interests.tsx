@@ -24,7 +24,7 @@ export default function Interests() {
     <Container showBack>
       <Text className="font-bold text-3xl mb-4">{t("profiling.titles.interests")}</Text>
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
-        <TagCloud name="interests" control={form.control} options={options} />
+        <TagCloud name="interests" max={10} control={form.control} options={options} />
       </ScrollView>
       <Button label={t("action.next")} className="mt-4" onPress={onNext} />
     </Container>
