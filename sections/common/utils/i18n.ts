@@ -25,6 +25,8 @@ i18n.use(initReactI18next).init({
   fallbackLng: "en",
   lng: getLocales()[0].languageCode as string,
   interpolation: {
+    prefix: "{",
+    suffix: "}",
     escapeValue: false,
   },
 });

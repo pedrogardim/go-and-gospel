@@ -85,7 +85,7 @@ const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, sty
           onPress={onClose}
         />
         <View className="flex-1">
-          <Text className="font-bold text-3xl mb-10">{t(`profiling.titles.name`)}</Text>
+          <Text className="font-bold text-3xl mb-10">{t(`mission.creation.titles.location`)}</Text>
           <View className="rounded-2xl overflow-hidden">
             <MapView
               className="h-64"
@@ -104,7 +104,11 @@ const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, sty
                 {location?.locationName || t("maps.picker.helper")}
               </Text>
             </View>
-            <Input onChangeText={setSearchValue} value={searchValue} placeholder="Buscar..." />
+            <Input
+              onChangeText={setSearchValue}
+              value={searchValue}
+              placeholder={t("maps.picker.search")}
+            />
             <View className="mt-2">
               {!!autoCompleteOptions?.length && (
                 <ScrollView
