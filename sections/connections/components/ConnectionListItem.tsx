@@ -15,7 +15,19 @@ export const ConnectionListItem = ({ connection }: { connection: Connection }) =
   const { t } = useTranslation();
   const { user } = useUserStore();
   const { id, mission, user1, user2, user1_id, user2_id, status, messages } = connection;
-  const { onSubmissionManage } = useManageSubmission(id);
+
+  const openAlert = async (
+    message: string,
+    text?: string,
+    onConfirm?: () => void | Promise<void>
+  ) => {
+    Alert.alert(message, text, [
+      { text: t("action.cancel"), style: "cancel" },
+      { text: t("action.next"), onPress: onConfirm },
+    ]);
+  };
+
+  const { onSubmissionManage } = useManageSubmission({ connectionId: id, t, openAlert });
   const { open: openActions } = useConnectionActions(id);
 
   const data = {
