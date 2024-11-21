@@ -1,14 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, Text, Modal } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { Button, Container, Image } from "@/components";
+import { Button, Container, Image, Text } from "@/components";
 import { MapPicker } from "@/maps/components/MapPicker";
 import { useMissionCreationStep } from "@/mission/application/useMissionCreationStep";
-
-import { reverseGeocode } from "@/maps/interface/mapsApi";
-import { useQuery } from "react-query";
 
 export default function MissionLocation() {
   const [open, setOpen] = useState(false);
