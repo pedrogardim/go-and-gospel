@@ -3,7 +3,7 @@ import { Button, Image, Text } from "@/components";
 import { useTranslation } from "react-i18next";
 import { Href, Link, useRouter } from "expo-router";
 
-type NoResultsType =
+export type NoResultsType =
   | "myMissions"
   | "favorites"
   | "involved"

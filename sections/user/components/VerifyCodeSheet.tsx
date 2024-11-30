@@ -31,7 +31,7 @@ export const VerifyCodeSheet = ({ open, onClose }: VerifyCodeSheetProps) => {
     onClose();
   };
 
-  const { form, onSubmit } = useVerifyCode(onValidationSuccess);
+  const { form, onSubmit } = useVerifyCode(onValidationSuccess, t);
 
   useEffect(() => {
     open ? bottomSheetRef.current?.expand() : bottomSheetRef.current?.close();

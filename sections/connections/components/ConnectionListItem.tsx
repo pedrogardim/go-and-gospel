@@ -10,7 +10,13 @@ import { Connection, ConnectionStatus } from "@/connections/domain/Connection";
 import { useManageSubmission } from "@/connections/application/useManageSubmission";
 import { useConnectionActions } from "@/connections/application/useConnectionActions";
 
-export const ConnectionListItem = ({ connection }: { connection: Connection }) => {
+export const ConnectionListItem = ({
+  connection,
+  index,
+}: {
+  connection: Connection;
+  index: number;
+}) => {
   const router = useRouter();
   const { t } = useTranslation();
   const { user } = useUserStore();
@@ -49,7 +55,13 @@ export const ConnectionListItem = ({ connection }: { connection: Connection }) =
 
   return (
     <TouchableOpacity onPress={onItemPress}>
-      <View className="border-b border-neutral-300 py-3 px-4 flex-row items-center">
+      <View
+        className={clsx(
+          "py-3 px-4 flex-row items-center",
+          "bg-white border-b border-neutral-300",
+          index === 0 && "border-t"
+        )}
+      >
         <UserPhoto
           source={{ uri: data.image }}
           onPress={() => router.push(`/profile/${user.id === user1_id ? user2_id : user1_id}`)}
