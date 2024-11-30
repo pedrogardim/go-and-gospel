@@ -66,9 +66,9 @@ export default function Explore() {
       )}
       {mode === "list" && (
         <MissionList
-          className="flex-1 bg-white"
+          className="flex-1 bg-neutral-100"
           missions={missions || []}
-          contentContainerStyle={{ paddingTop: top + 64, paddingBottom: 64 }}
+          contentContainerStyle={{ paddingTop: top + 80, paddingBottom: 64 }}
         />
       )}
       <ExploreFilters open={showFilters} onClose={() => setShowFilters(false)} filters={filters} />
