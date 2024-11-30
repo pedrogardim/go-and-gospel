@@ -3,8 +3,7 @@ import { ActivityIndicator, FlatList, FlatListProps, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { neutral } from "tailwindcss/colors";
 
-import { NoResults } from "@/components/ui/feedback";
-import { NoResultsType } from "../../feedback/NoResults/NoResults";
+import { NoResults, NoResultsType } from "../../feedback/NoResults/NoResults";
 
 interface ListProps<T> extends FlatListProps<T> {
   type: NoResultsType;

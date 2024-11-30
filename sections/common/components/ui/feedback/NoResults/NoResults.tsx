@@ -1,7 +1,10 @@
 import { View, ViewProps } from "react-native";
-import { Button, Image, Text } from "@/components";
+
 import { useTranslation } from "react-i18next";
-import { Href, Link, useRouter } from "expo-router";
+import { Href, useRouter } from "expo-router";
+import { Image } from "../../structure/Image";
+import { Text } from "../../foundation/Text";
+import { Button } from "../../actions/Button";
 
 export type NoResultsType =
   | "missions"
