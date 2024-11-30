@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Href, Link, useRouter } from "expo-router";
 
 export type NoResultsType =
+  | "missions"
   | "myMissions"
   | "favorites"
   | "involved"
@@ -16,6 +17,7 @@ type NoResultsProps = ViewProps & {
 };
 
 const noResultsIllustration = {
+  missions: require("@/assets/images/illustration/empty.png"),
   myMissions: require("@/assets/images/illustration/fitting.png"),
   favorites: require("@/assets/images/illustration/favorite.png"),
   involved: require("@/assets/images/illustration/collab.png"),

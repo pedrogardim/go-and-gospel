@@ -8,20 +8,26 @@ import { NoResultsType } from "@/common/components/ui/feedback/NoResults/NoResul
 interface MissionListProps extends Omit<FlatListProps<Mission>, "data" | "renderItem"> {
   missions: Mission[];
   isLoading?: boolean;
-  mode?: NoResultsType;
+  mode: NoResultsType;
   onPlanSelected?: (index: number) => void;
 }
 
-const MissionList: React.FC<MissionListProps> = ({ missions, isLoading, mode, ...props }) => {
+const MissionList: React.FC<MissionListProps> = ({
+  missions,
+  isLoading,
+  mode,
+  contentContainerStyle,
+  ...props
+}) => {
   return (
     <List
       refreshing={isLoading}
-      contentContainerStyle={{ paddingBottom: 32 }}
+      contentContainerStyle={{ paddingBottom: 32, ...(contentContainerStyle as any) }}
       data={missions}
       renderItem={({ item, index }) => (
         <MissionCard mission={item as Mission} key={item.id} index={index} />
       )}
-      type="myMissions"
+      type={mode}
       isLoading={isLoading}
       {...props}
     />

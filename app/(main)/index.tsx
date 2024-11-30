@@ -69,6 +69,7 @@ export default function Explore() {
           className="flex-1 bg-neutral-100"
           missions={missions || []}
           contentContainerStyle={{ paddingTop: top + 80, paddingBottom: 64 }}
+          mode="missions"
         />
       )}
       <ExploreFilters open={showFilters} onClose={() => setShowFilters(false)} filters={filters} />
