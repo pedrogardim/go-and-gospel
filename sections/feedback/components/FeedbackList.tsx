@@ -1,7 +1,6 @@
-import { ListFeedbackModes, Feedback } from "../domain/Feedback";
-import { ActivityIndicator, FlatList } from "react-native";
+import { ListFeedbackModes, Feedback } from "@/feedback/domain/Feedback";
 import { FeedbackItem } from "./FeedbackItem";
-import { NoResults } from "@/components/ui/feedback";
+import { List } from "@/common/components";
 
 type FeedbackListProps = {
   data: Feedback[];
@@ -12,18 +11,13 @@ type FeedbackListProps = {
 
 export const FeedbackList = ({ data, mode, isFetching, refetch }: FeedbackListProps) => {
   return (
-    <FlatList
-      renderItem={({ item }) => <FeedbackItem feedback={item} mode={mode} />}
+    <List
+      renderItem={({ item, index }) => <FeedbackItem feedback={item} mode={mode} index={index} />}
       data={data}
       onRefresh={refetch}
       refreshing={isFetching}
-      ListEmptyComponent={
-        isFetching ? (
-          <ActivityIndicator />
-        ) : (
-          <NoResults type={mode === "given" ? "feedbackGiven" : "feedbackReceived"} />
-        )
-      }
+      type={mode === "given" ? "feedbackGiven" : "feedbackReceived"}
+      isLoading={isFetching}
     />
   );
 };
