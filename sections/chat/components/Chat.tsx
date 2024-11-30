@@ -29,7 +29,7 @@ export const Chat = ({ channelId }: ChatProps) => {
     handleSend({
       text: text as string,
       user_id: user._id as string,
-      created_at: new Date().toISOString(),
+      created_at: new Date(),
       connection_id: channelId,
     });
   };

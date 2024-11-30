@@ -23,7 +23,7 @@ export const ChatHeader = ({ id }: ChatHeaderProps) => {
     queryFn: () =>
       repo?.connection.getById(
         id,
-        "*, user1:user_profile!user1_id(images, name), user2:user_profile!user2_id(images, name), mission(title)"
+        "*, user1:user_profile!user1_id(images, name, user_id), user2:user_profile!user2_id(images, name, user_id), mission(title)"
       ),
   });
 
