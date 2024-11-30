@@ -11,7 +11,7 @@ interface ListProps<T> extends FlatListProps<T> {
   isLoading?: boolean;
 }
 
-export const List = <T,>({ isLoading, type, ...props }: ListProps<T>) => {
+export const List = <T,>({ isLoading, type, contentContainerStyle, ...props }: ListProps<T>) => {
   const [isScrolling, setIsScrolling] = useState(false);
   return (
     <View className="flex-1">
@@ -19,7 +19,7 @@ export const List = <T,>({ isLoading, type, ...props }: ListProps<T>) => {
         {...props}
         onScroll={(e) => setIsScrolling(e.nativeEvent.contentOffset.y > 0)}
         ListEmptyComponent={isLoading ? <ActivityIndicator /> : <NoResults type={type} />}
-        contentContainerStyle={{ paddingBottom: 64 }}
+        contentContainerStyle={{ paddingBottom: 64, ...(contentContainerStyle as any) }}
       />
       {isScrolling && (
         <LinearGradient
