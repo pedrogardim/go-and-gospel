@@ -5,3 +5,4 @@ export * from "./Modal";
 export * from "./UserPhoto";
 export * from "./Collapsable";
 export * from "./Spinner";
+export * from "./List";
