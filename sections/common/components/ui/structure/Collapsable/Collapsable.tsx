@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, ViewProps } from "react-native";
 import clsx from "clsx";
 import { LinearGradient } from "expo-linear-gradient";
+import { neutral } from "tailwindcss/colors";
 
 import { IconButton } from "@/components/ui/actions/IconButton";
 
@@ -20,7 +21,7 @@ const Collapsable: React.FC<CollapsableProps> = ({ children, height = 200, style
     >
       {children}
       <LinearGradient
-        colors={collapsed ? ["#ffffff00", "#ffffff99", "#fff"] : []}
+        colors={collapsed ? [neutral[100] + "00", neutral[100] + "99", neutral[100]] : []}
         className={clsx(collapsed && "absolute bottom-0", "w-full h-8")}
       >
         <IconButton
