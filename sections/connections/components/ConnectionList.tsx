@@ -1,18 +1,18 @@
-import { ActivityIndicator, FlatList } from "react-native";
 import { ConnectionListItem } from "./ConnectionListItem";
-import { NoResults } from "@/components/ui/feedback";
 import { useListConnections } from "@/connections/application/useListConnections";
+import { List } from "@/common/components";
 
 export const ConnectionList = () => {
   const { data: connections, isFetching, refetch } = useListConnections();
 
   return (
-    <FlatList
+    <List
       refreshing={isFetching}
       data={connections}
       onRefresh={refetch}
-      renderItem={({ item }) => <ConnectionListItem connection={item} />}
-      ListEmptyComponent={isFetching ? <ActivityIndicator /> : <NoResults type="connections" />}
+      renderItem={({ item, index }) => <ConnectionListItem connection={item} index={index} />}
+      type="connections"
+      isLoading={isFetching}
     />
   );
 };
