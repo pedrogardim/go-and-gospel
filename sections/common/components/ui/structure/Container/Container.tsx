@@ -53,12 +53,12 @@ const Container: React.FC<ContainerProps> = ({
 
     return (
       <WrapperComponent
-        className="flex-1 bg-white"
+        className="flex-1 bg-neutral-100"
         behavior="height"
         style={[style?.find((e) => e["backgroundColor"])]}
       >
         <ScrollViewComponent
-          className="bg-white"
+          className="bg-neutral-100"
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={[style, { padding: 16, paddingTop: top + 16 }]}
           style={[style?.find((e) => e["backgroundColor"])]}
@@ -80,8 +80,8 @@ const Container: React.FC<ContainerProps> = ({
   const WrapperComponent = avoidKeyboard ? KeyboardAvoidingView : View;
 
   return (
-    <WrapperComponent className="flex-1 bg-white" behavior="padding">
-      <ViewComponent style={style} className={"flex-1 bg-white p-4 flex"} {...props}>
+    <WrapperComponent className="flex-1 bg-neutral-100" behavior="padding">
+      <ViewComponent style={style} className={"flex-1 bg-neutral-100 p-4 flex"} {...props}>
         {showBack && <BackButton />}
         {children}
       </ViewComponent>

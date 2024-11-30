@@ -3,6 +3,7 @@ import dayjs from "dayjs";
 import { ScrollView, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { capitalize } from "lodash";
+import clsx from "clsx";
 
 import { Icon, Text, Button, Image, TagCloud } from "@/components";
 import { Mission } from "@/mission/domain/Mission";
@@ -13,11 +14,12 @@ import { haversineDistance } from "@/maps/utils/distance";
 
 export interface MissionCardProps {
   mission: Mission;
+  index: number;
   style?: object;
   className?: string;
 }
 
-const MissionCard: React.FC<MissionCardProps> = ({ mission, style }) => {
+const MissionCard: React.FC<MissionCardProps> = ({ mission, style, index }) => {
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -49,7 +51,12 @@ const MissionCard: React.FC<MissionCardProps> = ({ mission, style }) => {
 
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={onCardPress} style={style}>
-      <View className="bg-white p-3 w-full border-b border-neutral-300">
+      <View
+        className={clsx(
+          "bg-white p-3 w-full border-b border-neutral-300",
+          index === 0 && "border-t"
+        )}
+      >
         <View className="flex-row justify-between w-full gap-x-3">
           <View className="max-h-full aspect-square rounded-2xl overflow-hidden my-auto">
             <Image

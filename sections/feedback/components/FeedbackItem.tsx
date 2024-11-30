@@ -4,13 +4,15 @@ import { IconButton, Text, UserPhoto } from "@/components";
 import { useUserStore } from "@/user/store/useUserStore";
 import { ListFeedbackModes, Feedback } from "@/feedback/domain/Feedback";
 import { useFeedbackActions } from "@/feedback/application/useFeedbackActions";
+import clsx from "clsx";
 
 type FeedbackListProps = {
   feedback: Feedback;
   mode: ListFeedbackModes;
+  index: number;
 };
 
-export const FeedbackItem = ({ feedback, mode }: FeedbackListProps) => {
+export const FeedbackItem = ({ feedback, mode, index }: FeedbackListProps) => {
   const { title, description, mission, user_id } = feedback;
   const { open: openActions } = useFeedbackActions(feedback.id);
   const { user } = useUserStore();
@@ -19,7 +21,12 @@ export const FeedbackItem = ({ feedback, mode }: FeedbackListProps) => {
 
   return (
     <TouchableOpacity activeOpacity={0.8} onPress={() => {}}>
-      <View className="bg-white p-3 w-full border-b border-neutral-300">
+      <View
+        className={clsx(
+          "bg-white p-3 w-full border-b border-neutral-300",
+          index === 0 && "border-t"
+        )}
+      >
         <View className="flex w-full gap-y-1">
           <View className="flex-row flex-1">
             <View className="flex-1">
