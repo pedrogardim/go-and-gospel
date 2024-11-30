@@ -23,9 +23,9 @@ export default function Feedback() {
   ];
 
   return (
-    <Container showBack>
-      <Text className="font-bold text-3xl mb-4">{t("feedback.titles.list")}</Text>
-      <ButtonBar options={modeOptions} selected={mode} onPress={setMode} />
+    <Container showBack className="p-0">
+      <Text className="font-bold text-3xl m-4 mb-0">{t("feedback.titles.list")}</Text>
+      <ButtonBar className="p-4" options={modeOptions} selected={mode} onPress={setMode} />
       <FeedbackList data={data || []} mode={mode} isFetching={isFetching} refetch={refetch} />
     </Container>
   );

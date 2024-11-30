@@ -1,7 +1,7 @@
 import { TouchableOpacity } from "react-native";
 import { Tabs, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { indigo } from "tailwindcss/colors";
+import { indigo, neutral } from "tailwindcss/colors";
 
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
 import { useUserStore } from "@/user/store/useUserStore";
@@ -23,6 +23,7 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: indigo[500],
+        tabBarStyle: { borderTopColor: neutral[300], borderTopWidth: 1 },
       }}
     >
       <Tabs.Screen
