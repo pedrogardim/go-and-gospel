@@ -89,6 +89,7 @@ const Input: React.FC<InputProps> = ({
           disabled ? "border-gray-200" : "border-gray-400",
           "focus:border-indigo-500 focus:shadow-sm focus:border-2",
           error && "border-danger",
+          "my-[1px] focus:my-[0px]",
           "flex-row items-center",
           type === "textarea" && "h-28 items-start max-h-32",
           valid && "border-green-600",
