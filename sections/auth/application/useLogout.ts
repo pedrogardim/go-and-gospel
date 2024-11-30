@@ -1,8 +1,8 @@
 import { useRouter } from "expo-router";
 import { useMutation } from "react-query";
 
-import { logout } from "../interface/authApi";
 import { useApi } from "@/common/context/ApiContext";
+import { logout } from "@/auth/interface/authApi";
 
 export const useLogout = () => {
   const router = useRouter();
