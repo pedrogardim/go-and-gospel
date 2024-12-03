@@ -9,7 +9,7 @@ export const useLogout = () => {
   const { client } = useApi();
 
   const onSuccess = async () => {
-    router.push("/onboarding/welcome");
+    router.push("/(main)/");
   };
 
   const logoutMutation = useMutation(logout(client), { onSuccess });

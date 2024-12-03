@@ -12,9 +12,8 @@ export const useUserInit = (userProfileRepository?: UserProfileRepository) => {
 
   // TEMP: This is a temporary solution to redirect users to the onboarding process
   const fetchUserProfiles = async () => {
-    if (userProfileRepository && session?.user.id && session.user.id !== user?.id) {
+    if (userProfileRepository && session?.user.id) {
       const [userProfile] = await userProfileRepository.get(["user_id", "eq", session.user.id]);
-
       if (session?.user.id && !userProfile) {
         router.replace("/onboarding/profiling/name");
         return;
