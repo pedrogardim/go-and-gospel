@@ -4,9 +4,11 @@ import { useTranslation } from "react-i18next";
 import { Button, Container, Input, TagCloud, Text } from "@/components";
 import { useProfilingStep } from "@/profiling/hooks/useProfilingStep";
 import { ministryTypes } from "@/user/domain/MinistryType";
+import { useLogout } from "@/auth/application/useLogout";
 
 export default function Name() {
   const { form, onNext } = useProfilingStep("name");
+  const logout = useLogout();
   const { t } = useTranslation();
 
   const ministryTypesOptions = useMemo(
@@ -41,6 +43,12 @@ export default function Name() {
         />
       </View>
       <Button label={t("action.next")} className="mt-auto" onPress={onNext} />
+      <Button
+        label={t("user.profile.options.logout")}
+        className="mt-2"
+        onPress={logout}
+        variant="text"
+      />
     </Container>
   );
 }

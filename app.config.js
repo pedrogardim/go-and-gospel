@@ -4,12 +4,12 @@ export default {
     slug: "gogospel-app",
     version: "1.0.0",
     orientation: "portrait",
-    icon: "./assets/images/icon.png",
+    icon: "./shared/assets/images/icon.png",
     scheme: "myapp",
     owner: "lightstand-io",
     userInterfaceStyle: "automatic",
     splash: {
-      image: "./assets/images/splash.png",
+      image: "./shared/assets/images/splash.png",
       resizeMode: "contain",
       backgroundColor: "#ffffff",
     },
@@ -22,7 +22,7 @@ export default {
     },
     android: {
       adaptiveIcon: {
-        foregroundImage: "./assets/images/adaptive-icon.png",
+        foregroundImage: "./shared/assets/images/adaptive-icon.png",
         backgroundColor: "#ffffff",
       },
       permissions: ["INTERNET"],
@@ -36,9 +36,18 @@ export default {
     web: {
       bundler: "metro",
       output: "static",
-      favicon: "./assets/images/favicon.png",
+      favicon: "./shared/assets/images/favicon.png",
     },
-    plugins: ["expo-router", "expo-localization"],
+    plugins: [
+      "expo-router",
+      "expo-localization",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          iosUrlScheme: "com.googleusercontent.apps.1043778515487-g4ure5fkvg3a7d7mbd3mr63s42m7930f",
+        },
+      ],
+    ],
     experiments: {
       typedRoutes: true,
     },
