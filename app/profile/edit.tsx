@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { View } from "react-native";
+import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -10,7 +11,11 @@ import { ministryTypes } from "@/user/domain/MinistryType";
 
 export default function EditProfile() {
   const { t } = useTranslation();
-  const { form, onSubmit } = useEditProfile();
+  const router = useRouter();
+
+  const { form, onSubmit } = useEditProfile({
+    onSuccess: () => router.back(),
+  });
   const { bottom } = useSafeAreaInsets();
 
   const options = useMemo(
