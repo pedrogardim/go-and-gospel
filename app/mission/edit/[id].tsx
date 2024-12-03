@@ -19,12 +19,24 @@ import { missionTypes } from "@/mission/domain/MissionType";
 import { useMissionEdit } from "@/mission/application/useMissionEdit";
 import { MapPicker } from "@/maps/components/MapPicker";
 import { useMissionDelete } from "@/mission/application/useMissionDelete";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useQueryClient } from "react-query";
 
 export default function MissionEdit() {
   const { t } = useTranslation();
+  const id = parseInt(useLocalSearchParams().id as string);
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
   const [mapOpen, setMapOpen] = useState(false);
 
-  const { form, onSubmit, isLoading } = useMissionEdit();
+  const { form, onSubmit, isLoading } = useMissionEdit({
+    id,
+    onSuccess: () => {
+      queryClient.invalidateQueries(["mission", id]);
+      router.push("/missions");
+    },
+  });
   const { onDelete, isLoading: isDeleteLoading } = useMissionDelete();
 
   const { location, noDuration, noStartDate } = form.getValues();
