@@ -1,4 +1,5 @@
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Alert } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "react-query";
 import { useForm } from "react-hook-form";
@@ -12,6 +13,7 @@ import { useApi } from "@/common/context/ApiContext";
 export default function MissionRequest() {
   const { id } = useLocalSearchParams();
   const { t } = useTranslation();
+  const router = useRouter();
   const { repo } = useApi();
   const { control, handleSubmit } = useForm<Submission>({
     resolver: zodResolver(submissionSchema),
@@ -22,7 +24,11 @@ export default function MissionRequest() {
     queryFn: () => repo?.mission.getById(id as string, "*, user_profile(user_id, name, images)"),
   });
 
-  const { sendSubmission } = useSendSubmission(mission);
+  const { sendSubmission } = useSendSubmission({
+    mission,
+    onError: (error: string) => Alert.alert(t(error)),
+    onSuccess: () => router.push("/(main)/connections"),
+  });
 
   return (
     <Container showBack>
