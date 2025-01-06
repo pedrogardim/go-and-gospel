@@ -2,7 +2,7 @@ import { Bubble, GiftedChat, IMessage, Send } from "react-native-gifted-chat";
 import { useChatConnection } from "@/chat/application/useChatConnection";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useEffect, useMemo } from "react";
-import { indigo } from "tailwindcss/colors";
+import { indigo, neutral } from "tailwindcss/colors";
 
 type ChatProps = {
   channelId: number;
@@ -46,7 +46,13 @@ export const Chat = ({ channelId }: ChatProps) => {
       }}
       optionTintColor="#000"
       renderBubble={(props) => (
-        <Bubble {...props} wrapperStyle={{ right: { backgroundColor: indigo[500] } }} />
+        <Bubble
+          {...props}
+          wrapperStyle={{
+            right: { backgroundColor: indigo[500] },
+            left: { backgroundColor: neutral[200] },
+          }}
+        />
       )}
       renderSend={(props) => <Send {...props} textStyle={{ color: indigo[500] }} />}
       bottomOffset={1}

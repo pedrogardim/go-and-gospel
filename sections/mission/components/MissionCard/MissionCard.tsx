@@ -70,13 +70,17 @@ const MissionCard: React.FC<MissionCardProps> = ({ mission, style, index }) => {
             </Text>
             <View className="flex w-full">
               <View className="flex flex-row items-center">
-                <Icon name="church" className="mr-2 text-neutral-500 text-base" />
+                <Image
+                  source={{ uri: user_profile?.images[0] }}
+                  className="h-5 w-5 rounded-full mr-1"
+                />
+                {/* <Icon name="church" className="mr-2 text-neutral-500 text-base" /> */}
                 <Text bold className="text-neutral-500 font-bold w-full" numberOfLines={1}>
                   {user_profile?.name}
                 </Text>
               </View>
 
-              <View className="flex flex-row items-center gap-x-1">
+              <View className="flex flex-row items-center space-x-1">
                 {duration && (
                   <>
                     <Icon name="clock" className="text-neutral-500 text-base mr-1" />

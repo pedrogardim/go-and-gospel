@@ -59,6 +59,7 @@ const ExploreFilters: React.FC<ExploreFiltersProps> = ({ open, onClose, filters 
       backdropComponent={(props) => (
         <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} />
       )}
+      topInset={top}
       enablePanDownToClose
       onChange={onSheetChange}
     >
