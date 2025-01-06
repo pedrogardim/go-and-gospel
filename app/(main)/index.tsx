@@ -52,7 +52,7 @@ export default function Explore() {
           />
         )}
         <IconButton
-          icon="filter"
+          icon="magnify"
           variant="primary"
           className="z-10 shadow-md"
           onPress={() => setShowFilters(true)}

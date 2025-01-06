@@ -41,7 +41,7 @@ export const NoResults = ({ type, ...props }: NoResultsProps) => {
     <View className="px-2" {...props}>
       <Image
         source={noResultsIllustration[type]}
-        className="w-full aspect-[1.6] mt-8"
+        className="aspect-[1.6] my-8 mx-auto h-40"
         resizeMode="contain"
       />
       <View className="px-4">
