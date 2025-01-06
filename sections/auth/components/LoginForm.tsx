@@ -40,11 +40,17 @@ export const LoginForm = () => {
           error={!!error}
         />
       </View>
-      {error && <Text className="text-red-500 my-4">{error.message || t("error.unknown")}</Text>}
+      {!!error && <Text className="text-red-500 my-4">{error.message || t("error.unknown")}</Text>}
+      <Button
+        label={t("auth.messages.forgotPassword")}
+        variant="text"
+        className="mt-2 text-neutral-400"
+        onPress={() => router.push("./reset-password")}
+      />
       <Button
         label={t("auth.messages.dontHaveAccount")}
         variant="text"
-        className="mt-4"
+        className="mt-2"
         onPress={() => router.push("./signup")}
       />
       <Button className="mt-3" label={t("action.next")} onPress={handleSubmit(onSubmit)} />
