@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 import * as MapView from "react-native-maps";
 import colors from "tailwindcss/colors";
 
@@ -14,7 +14,7 @@ export const Marker = ({
 }: {
   marker: any;
   mission?: Mission;
-  onPress?: (id: number) => void;
+  onPress?: (id: MapView.MarkerPressEvent) => void;
 }) => {
   const key = marker.properties.id || marker.geometry.coordinates[0];
 
@@ -27,6 +27,7 @@ export const Marker = ({
           latitude: marker.geometry.coordinates[1],
           longitude: marker.geometry.coordinates[0],
         }}
+        onPress={onPress}
       >
         <ClusterMarker count={marker.properties.point_count} />
       </MapView.Marker>
@@ -40,7 +41,7 @@ export const Marker = ({
   return (
     <MapView.Marker
       key={key}
-      onPress={() => onPress && onPress(marker.properties.id)}
+      onPress={onPress}
       tracksViewChanges={false}
       coordinate={{
         latitude: marker.geometry.coordinates[1],

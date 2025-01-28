@@ -1,14 +1,18 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
-import MapView, { LatLng, Region } from "react-native-maps";
+import MapView, { Region } from "react-native-maps";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import type { Point, Feature } from "geojson";
+
 import { mapSettings } from "./settings";
 import { Mission } from "@/mission/domain/Mission";
 import { getCluster } from "./utils/getCluster";
 import { Marker } from "./partials/Marker";
 
+type MarkerType = Feature<Point, { id?: number }>;
+
 interface MapWithMarkersProps {
-  focused: number;
+  focused: number | null;
   setFocused: (index: number) => void;
   missions?: Mission[];
 }
@@ -23,8 +27,26 @@ const MissionMap: React.FC<MapWithMarkersProps> = ({ focused, missions, setFocus
     longitudeDelta: 0,
   });
 
+  const onMarkerPress = async (marker: MarkerType) => {
+    const missionId = marker.properties.id;
+    const markerCoordinates = marker.geometry.coordinates;
+    const map = mapRef.current as MapView;
+    // Is cluster
+    if (!missionId) {
+      const newZoom = ((await map.getCamera()).zoom || 0) + 3;
+      map.animateCamera({
+        center: { latitude: markerCoordinates[1], longitude: markerCoordinates[0] },
+        heading: 0,
+        pitch: 0,
+        zoom: newZoom,
+      });
+      return;
+    }
+    setFocused(missionId);
+  };
+
   useEffect(() => {
-    if (!missions || missions.length === 0) return;
+    if (!missions || missions.length === 0 || !focused) return;
     const map = mapRef.current as MapView;
     const mission = missions.find((m) => m.id === focused);
     if (!mission) return;
@@ -44,7 +66,7 @@ const MissionMap: React.FC<MapWithMarkersProps> = ({ focused, missions, setFocus
   );
 
   return (
-    <View className="justify-center flex-1 ">
+    <View className="justify-center flex-1">
       <MapView
         className="flex-1"
         {...props}
@@ -54,12 +76,12 @@ const MissionMap: React.FC<MapWithMarkersProps> = ({ focused, missions, setFocus
         showsUserLocation={true}
         onRegionChange={setRegion}
       >
-        {cluster.markers.map((marker, index) => (
+        {cluster.markers.map((marker: MarkerType, index: number) => (
           <Marker
             marker={marker}
-            mission={marker.properties.id && missions?.find((m) => m.id === marker.properties.id)}
+            mission={missions?.find((m) => m.id === marker.properties.id)}
             key={marker.properties.id || marker.geometry.coordinates[0]}
-            onPress={setFocused}
+            onPress={(e) => onMarkerPress(marker)}
           />
         ))}
 
