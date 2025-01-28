@@ -1,17 +1,19 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { Container, Icon, ImagePicker, TagCloud, Text, UserPhoto } from "@/components";
+import { Container, Icon, Tag, TagCloud, Text, UserPhoto } from "@/components";
 import { ProfileOptions } from "@/user/components/ProfileOptions";
 import { getPublicProfileOptions } from "@/user/domain/profileOptions";
 import { useUserProfile } from "@/user/application/useUserProfile";
 import { useLocalSearchParams } from "expo-router";
+import { missionTypes } from "@/mission/domain/MissionType";
+import { ministryTypes } from "@/user/domain/MinistryType";
 
 export default function Profile() {
   const { t } = useTranslation();
   const id = useLocalSearchParams().id as string;
   const user = useUserProfile(id);
-  const { name, is_verified, images, description } = user;
+  const { name, is_verified, images, description, type, interests } = user;
 
   return (
     <Container showBack scroll>
@@ -27,7 +29,14 @@ export default function Profile() {
           )}
         </Text>
       </View>
-      {/* <TagCloud
+      <Tag
+        icon={ministryTypes[type].icon}
+        color={ministryTypes[type].color}
+        label={t(`ministry.types.${type}`)}
+        className="mt-4 mx-auto"
+      />
+      <Text className="mt-4 px-2 text-center text-neutral-500">{description}</Text>
+      <TagCloud
         compact
         allSelected
         options={interests?.map((category) => ({
@@ -37,8 +46,7 @@ export default function Profile() {
           icon: missionTypes[category].icon,
         }))}
         className="mt-4"
-      /> */}
-      <Text className="mt-4 px-2 text-center text-neutral-500">{description}</Text>
+      />
       <ProfileOptions options={getPublicProfileOptions(user)} className="mt-4" />
     </Container>
   );
