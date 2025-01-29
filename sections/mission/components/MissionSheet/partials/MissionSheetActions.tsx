@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components";
 import { Mission } from "@/mission/domain/Mission";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useAuthModal } from "@/auth/context/AuthModalContext";
+import { useModal } from "@/auth/context/ModalContext";
 import { useFavoriteActions } from "@/mission/application/useFavoriteActions";
 import { checkIsFavorite } from "@/mission/utils/checkIsFavorite";
 
@@ -19,18 +19,18 @@ export const MissionSheetActions = ({ mission }: MissionSheetActionsProps) => {
   const { t } = useTranslation();
   const router = useRouter();
   const { user } = useUserStore();
-  const { openModal } = useAuthModal();
+  const { openModal } = useModal();
   const { addFavorite, removeFavorite, isLoading } = useFavoriteActions();
 
   const isFavorite = useMemo(() => checkIsFavorite(mission, user?.id), [mission, user?.id]);
 
   const toggleFavorite = () => {
-    if (!user?.id) return openModal();
+    if (!user?.id) return openModal("auth");
     isFavorite ? removeFavorite(id) : addFavorite(id);
   };
 
   const onJoin = () => {
-    if (!user?.id) return openModal();
+    if (!user?.id) return openModal("auth");
     router.push(`/connections/request/${id}`);
   };
 

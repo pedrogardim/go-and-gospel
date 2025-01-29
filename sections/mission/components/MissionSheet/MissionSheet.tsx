@@ -11,6 +11,7 @@ import { MissionSheetCarousel } from "./partials/MissionSheetCarousel";
 import { MissionSheetInfo } from "./partials/MissionSheetInfo";
 import { MissionSheetActions } from "./partials/MissionSheetActions";
 import { useUserStore } from "@/user/store/useUserStore";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 
 interface MissionSheetProps {
   mission: Mission;
@@ -29,12 +30,23 @@ const MissionSheet: React.FC<MissionSheetProps> = ({ mission, style }) => {
   const [position, setPosition] = useState(0);
   const bottomSheetRef = useRef<BottomSheet>(null);
 
+  const horizontalSwipe = Gesture.Pan().onUpdate((event) => {
+    console.log(event);
+    if (event.translationX > 50) {
+      console.log("Swiped right");
+      // Handle swipe right action
+    } else if (event.translationX < -50) {
+      console.log("Swiped left");
+      // Handle swipe left action
+    }
+  });
+
   const handleSheetAnimates = useCallback((curr: number) => setPosition(curr), []);
 
   if (!mission) return;
 
   return (
-    <>
+    <GestureDetector gesture={horizontalSwipe}>
       <BottomSheet
         ref={bottomSheetRef}
         snapPoints={SNAP_POINTS}
@@ -76,7 +88,7 @@ const MissionSheet: React.FC<MissionSheetProps> = ({ mission, style }) => {
           </View>
         </BottomSheetScrollView>
       </BottomSheet>
-    </>
+    </GestureDetector>
   );
 };
 

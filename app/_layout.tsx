@@ -9,7 +9,7 @@ import "@/utils/i18n";
 
 import useAppSetup from "@/common/hooks/setup/useAppSetup";
 import { queryClient } from "@/interface/queryClient";
-import { AuthModalProvider } from "@/auth/context/AuthModalContext";
+import { ModalProvider } from "@/auth/context/ModalContext";
 import { ApiClientProvider } from "@/common/context/ApiContext";
 
 export default function RootLayout() {
@@ -20,11 +20,11 @@ export default function RootLayout() {
     <ApiClientProvider>
       <GestureHandlerRootView>
         <ActionSheetProvider>
-          <AuthModalProvider>
+          <ModalProvider>
             <QueryClientProvider client={queryClient}>
               <Stack screenOptions={{ headerShown: false }} />
             </QueryClientProvider>
-          </AuthModalProvider>
+          </ModalProvider>
         </ActionSheetProvider>
       </GestureHandlerRootView>
     </ApiClientProvider>
