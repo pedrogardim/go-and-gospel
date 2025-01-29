@@ -5,16 +5,16 @@ import { indigo, neutral } from "tailwindcss/colors";
 
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useAuthModal } from "@/auth/context/AuthModalContext";
+import { useModal } from "@/auth/context/ModalContext";
 
 export default function TabLayout() {
   const { t } = useTranslation();
   const { user } = useUserStore();
   const router = useRouter();
-  const { openModal: openAuthModal } = useAuthModal();
+  const { openModal } = useModal();
 
   const handleNavigation = (route: "" | "connections" | "my-profile" | "missions") => {
-    if (!user.id) return openAuthModal();
+    if (!user.id) return openModal("auth");
     router.push(`/(main)/${route}`);
   };
 
