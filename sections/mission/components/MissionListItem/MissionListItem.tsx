@@ -12,14 +12,14 @@ import { useTranslation } from "react-i18next";
 import { getLocation } from "@/maps/utils/location";
 import { haversineDistance } from "@/maps/utils/distance";
 
-export interface MissionCardProps {
+export interface MissionListItemProps {
   mission: Mission;
   index: number;
   style?: object;
   className?: string;
 }
 
-const MissionCard: React.FC<MissionCardProps> = ({ mission, style, index }) => {
+const MissionListItem: React.FC<MissionListItemProps> = ({ mission, style, index }) => {
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -133,4 +133,4 @@ const MissionCard: React.FC<MissionCardProps> = ({ mission, style, index }) => {
     </TouchableOpacity>
   );
 };
-export default MissionCard;
+export default MissionListItem;

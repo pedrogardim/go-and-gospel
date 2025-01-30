@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { View } from "react-native";
 import Carousel, { ICarouselInstance } from "react-native-reanimated-carousel";
 import { missionCardSwiperSettings } from "./settings";
-import { MissionCard } from "../MissionCard";
+import { MissionListItem } from "../MissionListItem";
 import { Mission } from "@/mission/domain/Mission";
 
 interface MissionCardSwiperProps {
@@ -38,11 +38,11 @@ const MissionCardSwiper: React.FC<MissionCardSwiperProps> = ({
         data={missions}
         mode="parallax"
         renderItem={({ index, item }) => (
-          <MissionCard className="h-full w-full max-w-full" mission={item as Mission} />
+          <MissionListItem className="h-full w-full max-w-full" mission={item as Mission} />
         )}
       />
     </View>
   );
 };
 
-export default MissionCardSwiper;
+export default MissionListItemSwiper;
