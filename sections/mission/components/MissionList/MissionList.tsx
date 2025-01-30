@@ -1,6 +1,6 @@
 import { FlatListProps } from "react-native";
 
-import MissionCard from "../MissionCard/MissionCard";
+import MissionListItem from "../MissionListItem";
 import { Mission } from "@/mission/domain/Mission";
 import { List } from "@/common/components/ui";
 import { NoResultsType } from "@/common/components/ui/feedback/NoResults/NoResults";
@@ -25,7 +25,7 @@ const MissionList: React.FC<MissionListProps> = ({
       contentContainerStyle={{ paddingBottom: 32, ...(contentContainerStyle as any) }}
       data={missions}
       renderItem={({ item, index }) => (
-        <MissionCard mission={item as Mission} key={item.id} index={index} />
+        <MissionListItem mission={item as Mission} key={item.id} index={index} />
       )}
       type={mode}
       isLoading={isLoading}
