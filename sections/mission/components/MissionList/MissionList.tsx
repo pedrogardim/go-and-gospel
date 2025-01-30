@@ -1,6 +1,6 @@
 import { FlatListProps } from "react-native";
 
-import MissionListItem from "../MissionListItem";
+import MissionListItem from "../MissionListItem/MissionListItem";
 import { Mission } from "@/mission/domain/Mission";
 import { List } from "@/common/components/ui";
 import { NoResultsType } from "@/common/components/ui/feedback/NoResults/NoResults";
