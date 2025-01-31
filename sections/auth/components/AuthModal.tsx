@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet";
 import { useTranslation } from "react-i18next";
@@ -24,9 +24,6 @@ export const AuthModal = ({ open, onClose }: AuthModalProps) => {
 
   useEffect(() => {
     open ? ref.current?.present() : ref.current?.dismiss();
-    return () => {
-      onClose();
-    };
   }, [open]);
 
   return (
@@ -39,6 +36,7 @@ export const AuthModal = ({ open, onClose }: AuthModalProps) => {
       animateOnMount
       enablePanDownToClose
       enableDynamicSizing
+      onDismiss={onClose}
     >
       <BottomSheetView className="items-center" style={{ paddingBottom: bottom }}>
         <View className="px-4 gap-y-4 pb">
