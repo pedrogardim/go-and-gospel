@@ -1,6 +1,6 @@
 export default {
   expo: {
-    name: "GoGospel",
+    name: "Go&Gospel",
     slug: "gogospel-app",
     version: "1.0.0",
     orientation: "portrait",
