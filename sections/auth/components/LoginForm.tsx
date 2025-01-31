@@ -20,7 +20,7 @@ export const LoginForm = () => {
   const onSubmit: SubmitHandler<LoginFields> = (data) => login(data);
 
   return (
-    <>
+    <View>
       <View className="gap-y-2">
         <Input
           label={t("auth.fields.email")}
@@ -50,11 +50,11 @@ export const LoginForm = () => {
       <Button
         label={t("auth.messages.dontHaveAccount")}
         variant="text"
-        className="mt-2"
+        // className="mt-2"`
         onPress={() => router.push("./signup")}
       />
       <Button className="mt-3" label={t("action.next")} onPress={handleSubmit(onSubmit)} />
-    </>
+    </View>
   );
 };
 
