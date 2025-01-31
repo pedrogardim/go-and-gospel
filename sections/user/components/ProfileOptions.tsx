@@ -5,21 +5,10 @@ import { Href, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { Icon, Text } from "@/components";
-import { MaterialIconType } from "@/components/ui/foundation/Icon/Icon";
-
-export type ProfileOptions = {
-  label?: string;
-  items: {
-    icon: MaterialIconType;
-    label: string;
-    href?: string;
-    action?: "logout" | "openVerificationCode";
-    disabled?: boolean;
-  }[];
-}[];
+import { ProfileOption } from "@/user/domain/profileOptions";
 
 interface ProfileOptionsProps extends ViewProps {
-  options: ProfileOptions;
+  options: ProfileOption;
   actions?: Record<string, VoidFunction>;
 }
 

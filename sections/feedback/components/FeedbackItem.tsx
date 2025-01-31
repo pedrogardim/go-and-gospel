@@ -23,7 +23,7 @@ export const FeedbackItem = ({ feedback, mode, index }: FeedbackListProps) => {
     <TouchableOpacity activeOpacity={0.8} onPress={() => {}}>
       <View
         className={clsx(
-          "bg-white p-3 w-full border-b border-neutral-300",
+          "bg-white p-3 px-5 w-full border-b border-neutral-300",
           index === 0 && "border-t"
         )}
       >

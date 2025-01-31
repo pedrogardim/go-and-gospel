@@ -1,26 +1,29 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { View } from "react-native";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 
 import { Container, Icon, Text } from "@/components";
 import { UserPhoto } from "@/components/ui/structure/UserPhoto";
-import { getProfileOptions } from "@/user/domain/profileOptions";
+import { getProfileOptions, ProfileActions } from "@/user/domain/profileOptions";
 import { useLogout } from "@/auth/application/useLogout";
 import { ProfileOptions } from "@/user/components/ProfileOptions";
 import VerifyCodeSheet from "@/user/components/VerifyCodeSheet";
 import { useUserProfile } from "@/user/application/useUserProfile";
+import { useModal } from "@/auth/context/ModalContext";
 
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
   const { t } = useTranslation();
   const logout = useLogout();
+  const { openModal } = useModal();
 
   const profile = useUserProfile();
 
-  const actions = {
+  const actions: Record<ProfileActions, VoidFunction> = {
     logout,
     openVerificationCode: () => setVerifyCodeOpen(true),
+    openHelp: () => openModal("help"),
   };
 
   const { name, images, created_at, is_verified } = profile;
