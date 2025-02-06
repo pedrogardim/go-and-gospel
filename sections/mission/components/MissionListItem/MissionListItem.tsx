@@ -1,16 +1,17 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import dayjs from "dayjs";
 import { ScrollView, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { capitalize } from "lodash";
 import clsx from "clsx";
 
-import { Icon, Text, Button, Image, TagCloud } from "@/components";
+import { Icon, Text, Image, TagCloud, MaterialIconType } from "@/components";
 import { Mission } from "@/mission/domain/Mission";
 import { missionTypes } from "@/mission/domain/MissionType";
 import { useTranslation } from "react-i18next";
 import { getLocation } from "@/maps/utils/location";
 import { haversineDistance } from "@/maps/utils/distance";
+import { useUserStore } from "@/user/store/useUserStore";
 
 export interface MissionListItemProps {
   mission: Mission;
@@ -22,6 +23,7 @@ export interface MissionListItemProps {
 const MissionListItem: React.FC<MissionListItemProps> = ({ mission, style, index }) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const { user } = useUserStore();
 
   const [distance, setDistance] = React.useState<number | null>(null);
 
@@ -41,6 +43,12 @@ const MissionListItem: React.FC<MissionListItemProps> = ({ mission, style, index
     setDistance(Math.floor(distance));
   };
 
+  const statusIcon = useMemo((): MaterialIconType | false => {
+    if (!mission.approved) return "clock-outline";
+    if (!mission.active) return "eye-off";
+    return false;
+  }, [mission]);
+
   useEffect(() => {
     getMissionDistance();
   }, []);
@@ -54,7 +62,8 @@ const MissionListItem: React.FC<MissionListItemProps> = ({ mission, style, index
       <View
         className={clsx(
           "bg-white p-3 w-full border-b border-neutral-300",
-          index === 0 && "border-t"
+          index === 0 && "border-t",
+          !mission.active && "opacity-60"
         )}
       >
         <View className="flex-row justify-between w-full gap-x-3">
@@ -121,10 +130,10 @@ const MissionListItem: React.FC<MissionListItemProps> = ({ mission, style, index
                 {dayjs(start_date).format("D MMM")} - {dayjs(end_date).format("D MMM")}
               </Text>
             </View> */}
-            {!approved && (
+            {!!statusIcon && user.id === mission.created_by && (
               <Icon
-                name="clock-outline"
-                className="absolute right-0 top-1/2 -mt-4 text-3xl text-neutral-400"
+                name={statusIcon as MaterialIconType}
+                className="absolute right-0 top-1/2 -mt-4 text-2xl text-neutral-400"
               />
             )}
           </View>
