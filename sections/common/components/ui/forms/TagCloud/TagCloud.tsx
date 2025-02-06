@@ -24,6 +24,7 @@ export interface TagCloudProps {
   max?: number;
   name?: string;
   control?: Control<any, any>;
+  hasMain?: boolean;
   className?: string;
   style?: object[];
 }
@@ -38,6 +39,7 @@ const TagCloud: React.FC<TagCloudProps> = ({
   max,
   name = "",
   control,
+  hasMain,
   style,
 }) => {
   const { field, fieldState } = control
@@ -60,6 +62,14 @@ const TagCloud: React.FC<TagCloudProps> = ({
     }
   };
 
+  const onLongPressHandler = (value: string) => {
+    if (!field) return;
+    // Move the value to the beginning
+    let data = [...field.value].filter((item) => item !== value);
+    data.unshift(value);
+    field.onChange(data);
+  };
+
   return (
     <View style={style}>
       {(!!error || label) && (
@@ -73,11 +83,15 @@ const TagCloud: React.FC<TagCloudProps> = ({
             key={index}
             label={item.label}
             onPress={() => onPressHandler(item.value)}
+            onLongPress={() => onLongPressHandler(item.value)}
             selected={allSelected || (values && values.includes(item.value))}
             compact={compact}
             icon={item.icon}
             color={item.color}
-            className={clsx(compact ? "m-[1px]" : "m-1")}
+            className={clsx(
+              compact ? "m-[1px]" : "m-1",
+              values[0] === item.value && hasMain && "border px-[7px] py-[3px] shadow"
+            )}
           />
         ))}
       </View>

@@ -9,6 +9,7 @@ export interface TagProps {
   label: string;
   selected?: boolean;
   onPress?: () => void;
+  onLongPress?: () => void;
   compact?: boolean;
   icon?: MaterialIconType;
   color?: keyof typeof colors;
@@ -16,13 +17,22 @@ export interface TagProps {
   style?: object[];
 }
 
-const Tag: React.FC<TagProps> = ({ label, selected, onPress, compact, color, icon, style }) => {
+const Tag: React.FC<TagProps> = ({
+  label,
+  selected,
+  onPress,
+  onLongPress,
+  compact,
+  color,
+  icon,
+  style,
+}) => {
   return (
     <TouchableOpacity
       onPress={onPress && onPress}
+      onLongPress={onLongPress && onLongPress}
       disabled={!onPress}
       className={clsx(
-        selected && !color ? "border-neutral-400 bg-neutral-200" : "border-neutral-500",
         "flex flex-row rounded-lg items-center",
         "self-start",
         compact ? "px-2 py-[2px]" : "py-1 px-2"
@@ -32,6 +42,7 @@ const Tag: React.FC<TagProps> = ({ label, selected, onPress, compact, color, ico
         color && {
           backgroundColor: colors[selected ? color : "neutral"][selected ? 200 : 200],
           borderColor: colors[selected ? color : "neutral"][selected ? 400 : 600],
+          shadowColor: colors[selected ? color : "neutral"][selected ? 400 : 600],
         },
       ]}
     >
