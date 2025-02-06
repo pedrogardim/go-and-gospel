@@ -8,6 +8,7 @@ import { mapSettings } from "./settings";
 import { Mission } from "@/mission/domain/Mission";
 import { getCluster } from "./utils/getCluster";
 import { Marker } from "./partials/Marker";
+import { getLocation } from "@/maps/utils/location";
 
 type MarkerType = Feature<Point, { id?: number }>;
 
@@ -55,10 +56,22 @@ const MissionMap: React.FC<MapWithMarkersProps> = ({ focused, missions, setFocus
         latitude: mission.lat as number,
         longitude: mission.long as number,
       },
-      heading: 0,
-      pitch: 0,
     });
   }, [focused]);
+
+  useEffect(() => {
+    const map = mapRef.current as MapView;
+    getLocation().then((coords) => {
+      if (coords) {
+        map.animateCamera({
+          center: {
+            latitude: coords.latitude as number,
+            longitude: coords.longitude as number,
+          },
+        });
+      }
+    });
+  }, []);
 
   const cluster = useMemo(
     () => (missions ? getCluster(missions, region) : { markers: [] }),
