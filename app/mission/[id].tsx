@@ -1,3 +1,4 @@
+import React from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -8,6 +9,7 @@ import { MissionSheetCarousel } from "@/mission/components/MissionSheet/partials
 import { MissionSheetInfo } from "@/mission/components/MissionSheet/partials/MissionSheetInfo";
 import { MissionSheetActions } from "@/mission/components/MissionSheet/partials/MissionSheetActions";
 import { useUserStore } from "@/user/store/useUserStore";
+import { MissionApprovalStatus } from "@/mission/components/MissionApprovalStatus";
 
 export default function EventDetails() {
   const id = parseInt(useLocalSearchParams().id as string);
@@ -24,6 +26,7 @@ export default function EventDetails() {
       <Container showBack scroll>
         <MissionSheetTitle mission={mission} position={3} />
         <MissionSheetCarousel mission={mission} />
+        {created_by === user.id && <MissionApprovalStatus mission={mission} className="my-3" />}
         <MissionSheetInfo mission={mission} />
         <MissionSheetActions mission={mission} />
       </Container>
