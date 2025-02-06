@@ -10,6 +10,7 @@ import "dayjs/locale/es";
 
 import en from "@/assets/locales/en.json";
 import es from "@/assets/locales/es.json";
+import pt from "@/assets/locales/pt.json";
 
 const language = getLocales()[0].languageCode as string;
 
@@ -21,7 +22,7 @@ dayjs.locale(language);
 
 i18n.use(initReactI18next).init({
   compatibilityJSON: "v3",
-  resources: { en, es },
+  resources: { en, es, pt },
   fallbackLng: "en",
   lng: getLocales()[0].languageCode as string,
   interpolation: {
