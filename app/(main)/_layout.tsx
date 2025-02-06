@@ -6,6 +6,7 @@ import { indigo, neutral } from "tailwindcss/colors";
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useModal } from "@/auth/context/ModalContext";
+import { navigationOptions } from "@/navigation/domain/NavigationOptions";
 
 export default function TabLayout() {
   const { t } = useTranslation();
@@ -13,9 +14,9 @@ export default function TabLayout() {
   const router = useRouter();
   const { openModal } = useModal();
 
-  const handleNavigation = (route: "" | "connections" | "my-profile" | "missions") => {
+  const handleNavigation = (route: (typeof navigationOptions)[number]["url"]) => {
     if (!user.id) return openModal("auth");
-    router.push(`/(main)/${route}`);
+    router.push(`/(main)${route}`);
   };
 
   return (
@@ -26,56 +27,26 @@ export default function TabLayout() {
         tabBarStyle: { borderTopColor: neutral[300], borderTopWidth: 1 },
       }}
     >
+      {navigationOptions.map((option) => (
+        <Tabs.Screen
+          key={option.key}
+          name={option.url.replace("/", "")}
+          options={{
+            title: t(option.title),
+            tabBarButton: (props) => (
+              <TouchableOpacity {...props} onPress={() => handleNavigation(option.url)} />
+            ),
+            tabBarIcon: ({ color, focused }) => (
+              <TabBarIcon name={focused ? option.activeIcon : option.icon} color={color} />
+            ),
+            tabBarLabelStyle: { marginBottom: 3 },
+          }}
+        />
+      ))}
       <Tabs.Screen
         name="index"
         options={{
-          title: t("screen.explore"),
-          tabBarButton: (props) => (
-            <TouchableOpacity {...props} onPress={() => handleNavigation("")} />
-          ),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? "compass" : "compass-outline"} color={color} />
-          ),
-          tabBarLabelStyle: { marginBottom: 3 },
-        }}
-      />
-      <Tabs.Screen
-        name="missions"
-        options={{
-          title: t("screen.missions"),
-          tabBarButton: (props) => (
-            <TouchableOpacity {...props} onPress={() => handleNavigation("missions")} />
-          ),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? "handshake" : "handshake-outline"} color={color} />
-          ),
-          tabBarLabelStyle: { marginBottom: 3 },
-        }}
-      />
-      <Tabs.Screen
-        name="connections"
-        options={{
-          title: t("screen.connections"),
-          tabBarButton: (props) => (
-            <TouchableOpacity {...props} onPress={() => handleNavigation("connections")} />
-          ),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? "chat" : "chat-outline"} color={color} />
-          ),
-          tabBarLabelStyle: { marginBottom: 3 },
-        }}
-      />
-      <Tabs.Screen
-        name="my-profile"
-        options={{
-          title: t("screen.profile"),
-          tabBarButton: (props) => (
-            <TouchableOpacity {...props} onPress={() => handleNavigation("my-profile")} />
-          ),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? "account" : "account-outline"} color={color} />
-          ),
-          tabBarLabelStyle: { marginBottom: 3 },
+          href: null, // Remove completamente do Tab.Navigator
         }}
       />
     </Tabs>
