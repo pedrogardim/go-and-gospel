@@ -40,19 +40,6 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="connections"
-        options={{
-          title: t("screen.connections"),
-          tabBarButton: (props) => (
-            <TouchableOpacity {...props} onPress={() => handleNavigation("connections")} />
-          ),
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? "chat" : "chat-outline"} color={color} />
-          ),
-          tabBarLabelStyle: { marginBottom: 3 },
-        }}
-      />
-      <Tabs.Screen
         name="missions"
         options={{
           title: t("screen.missions"),
@@ -61,6 +48,19 @@ export default function TabLayout() {
           ),
           tabBarIcon: ({ color, focused }) => (
             <TabBarIcon name={focused ? "handshake" : "handshake-outline"} color={color} />
+          ),
+          tabBarLabelStyle: { marginBottom: 3 },
+        }}
+      />
+      <Tabs.Screen
+        name="connections"
+        options={{
+          title: t("screen.connections"),
+          tabBarButton: (props) => (
+            <TouchableOpacity {...props} onPress={() => handleNavigation("connections")} />
+          ),
+          tabBarIcon: ({ color, focused }) => (
+            <TabBarIcon name={focused ? "chat" : "chat-outline"} color={color} />
           ),
           tabBarLabelStyle: { marginBottom: 3 },
         }}
