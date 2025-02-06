@@ -136,7 +136,7 @@ export default function MissionEdit() {
         {t("mission.creation.helper.categories")}
       </Text>
       <Collapsable className="flex-1">
-        <TagCloud name="categories" control={form.control} options={types} />
+        <TagCloud name="categories" control={form.control} options={types} hasMain />
       </Collapsable>
       <View className="h-[1px] bg-neutral-300 w-[80%] my-8 mx-auto" />
       <Text className="font-bold text-neutral-500 mb-6 text-center">
