@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -21,6 +21,7 @@ import { MapPicker } from "@/maps/components/MapPicker";
 import { useMissionDelete } from "@/mission/application/useMissionDelete";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQueryClient } from "react-query";
+import { MissionApprovalStatus } from "@/mission/components/MissionApprovalStatus";
 
 export default function MissionEdit() {
   const { t } = useTranslation();
@@ -30,7 +31,7 @@ export default function MissionEdit() {
 
   const [mapOpen, setMapOpen] = useState(false);
 
-  const { form, onSubmit, isLoading } = useMissionEdit({
+  const { mission, form, onSubmit, isLoading } = useMissionEdit({
     id,
     onSuccess: () => {
       queryClient.invalidateQueries(["mission", id]);
@@ -61,8 +62,8 @@ export default function MissionEdit() {
   return (
     <Container showBack scroll className="pb-12">
       <Text className="font-bold text-3xl mb-6">{t("mission.edit.title")}</Text>
-
       <ImagePicker icon="camera" name="image" control={form.control} />
+      <MissionApprovalStatus mission={mission} className="mt-5" />
       <Input
         name="title"
         control={form.control}
@@ -76,6 +77,12 @@ export default function MissionEdit() {
         label={t("mission.creation.fields.description")}
         placeholder={t("mission.creation.placeholder.description")}
         type="textarea"
+      />
+      <Switch
+        className="mt-4"
+        name="active"
+        control={form.control}
+        label={t("mission.creation.fields.active")}
       />
       <View className="h-[1px] bg-neutral-300 w-[80%] my-8 mx-auto" />
       <Text className="font-bold text-neutral-500 mb-2">
@@ -138,7 +145,7 @@ export default function MissionEdit() {
       <Button
         icon="map-marker"
         variant="secondary"
-        label={location.locationName || t("mission.creation.location.pick")}
+        label={location?.locationName || t("mission.creation.location.pick")}
         onPress={() => setMapOpen((p) => !p)}
       />
       <MapPicker
