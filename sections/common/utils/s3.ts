@@ -49,12 +49,11 @@ export const uploadFile = async (file: S3File) => {
 };
 
 export const deleteFile = async (url: string) => {
-  const command = new DeleteObjectCommand({
-    Bucket: options.bucket,
-    Key: url.replace(BASE_URL, ""),
-  });
-
   try {
+    const command = new DeleteObjectCommand({
+      Bucket: options.bucket,
+      Key: url.replace(BASE_URL, ""),
+    });
     return await client.send(command);
   } catch (err) {
     console.error(err);
