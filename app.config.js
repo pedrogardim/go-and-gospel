@@ -2,7 +2,7 @@ export default {
   expo: {
     name: "Go&Gospel",
     slug: "gogospel-app",
-    version: "1.0.0",
+    version: "2.0.0",
     orientation: "portrait",
     icon: "./shared/assets/images/icon.png",
     scheme: "gogospel",
