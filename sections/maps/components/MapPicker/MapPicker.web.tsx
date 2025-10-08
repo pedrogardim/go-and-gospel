@@ -2,8 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Dimensions, Modal, ScrollView, TouchableOpacity, View } from "react-native";
 import clsx from "clsx";
 import { Control, useController } from "react-hook-form";
-import Map, { MapRef, Marker } from "react-map-gl/mapbox";
-import "mapbox-gl/dist/mapbox-gl.css";
+import { Wrapper, Status } from "@googlemaps/react-wrapper";
 import { useQuery } from "react-query";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -26,9 +25,67 @@ export type MapPickerValue = {
   locationName: string;
 };
 
+interface MapComponentProps {
+  location: MapPickerValue | null;
+}
+
+const MapComponent: React.FC<MapComponentProps> = ({ location }) => {
+  const mapRef = useRef<google.maps.Map | null>(null);
+  const markerRef = useRef<google.maps.Marker | null>(null);
+
+  useEffect(() => {
+    if (mapRef.current && location) {
+      const position = { lat: location.latitude, lng: location.longitude };
+
+      // Actualizar posición del mapa
+      mapRef.current.panTo(position);
+      mapRef.current.setZoom(15);
+
+      // Actualizar o crear marcador
+      if (markerRef.current) {
+        markerRef.current.setPosition(position);
+      } else {
+        markerRef.current = new google.maps.Marker({
+          position,
+          map: mapRef.current,
+        });
+      }
+    }
+  }, [location]);
+
+  return (
+    <div
+      ref={(el) => {
+        if (el && !mapRef.current) {
+          mapRef.current = new google.maps.Map(el, {
+            center: location
+              ? { lat: location.latitude, lng: location.longitude }
+              : { lat: 0, lng: 0 },
+            zoom: location ? 15 : 2,
+            disableDefaultUI: true,
+            zoomControl: false,
+            mapTypeControl: false,
+            scaleControl: false,
+            streetViewControl: false,
+            rotateControl: false,
+            fullscreenControl: false,
+          });
+
+          if (location) {
+            markerRef.current = new google.maps.Marker({
+              position: { lat: location.latitude, lng: location.longitude },
+              map: mapRef.current,
+            });
+          }
+        }
+      }}
+      style={{ width: "100%", height: "100%" }}
+    />
+  );
+};
+
 const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, style }) => {
   const { t } = useTranslation();
-  const mapRef = useRef<MapRef>(null);
   const { top, bottom } = useSafeAreaInsets();
   const { field } = control ? useController({ control, name }) : { field: null };
   const [searchValue, setSearchValue] = useState("");
@@ -36,7 +93,7 @@ const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, sty
 
   const { data: autoCompleteOptions, refetch: triggerAutoCompleteFetch } = useQuery({
     queryKey: ["autoComplete", searchValue],
-    queryFn: () => autoComplete(searchValue, location),
+    queryFn: () => autoComplete(searchValue),
     enabled: false,
   });
 
@@ -62,24 +119,34 @@ const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, sty
     return () => clearTimeout(timeout);
   }, [searchValue]);
 
-  useEffect(() => {
-    if (open && location) {
-      mapRef.current?.flyTo({
-        center: [location.longitude, location.latitude],
-        zoom: 15,
-        duration: 1000,
-      });
-    }
-  }, [open, location]);
-
   // Avoid items overflow
   const maxHeight = Dimensions.get("window").height - 256 - 240 - top - bottom;
 
-  const mapboxToken = process.env.EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN;
+  const apiKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY;
 
-  if (!mapboxToken) {
-    console.error("EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN is not defined");
+  if (!apiKey) {
+    console.error("EXPO_PUBLIC_GOOGLE_MAPS_API_KEY is not defined");
   }
+
+  const renderMap = (status: Status) => {
+    switch (status) {
+      case Status.LOADING:
+        return (
+          <View className="flex-1 bg-neutral-100 items-center justify-center">
+            <Icon name="loading" className="text-neutral-400 text-4xl" />
+          </View>
+        );
+      case Status.FAILURE:
+        return (
+          <View className="flex-1 bg-neutral-100 items-center justify-center">
+            <Icon name="map-marker-off" className="text-neutral-400 text-4xl" />
+            <Text className="text-neutral-500 mt-2">Map not available</Text>
+          </View>
+        );
+      case Status.SUCCESS:
+        return <MapComponent location={location} />;
+    }
+  };
 
   return (
     <Modal animationType="slide" visible={open}>
@@ -98,34 +165,8 @@ const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, sty
         <View className="flex-1">
           <Text className="font-bold text-3xl mb-10">{t(`mission.creation.titles.location`)}</Text>
           <View className="rounded-2xl overflow-hidden" style={{ height: 256 }}>
-            {mapboxToken ? (
-              <Map
-                ref={mapRef}
-                initialViewState={{
-                  longitude: location?.longitude || 0,
-                  latitude: location?.latitude || 0,
-                  zoom: 12,
-                }}
-                mapStyle="mapbox://styles/mapbox/streets-v12"
-                mapboxAccessToken={mapboxToken}
-                style={{ width: "100%", height: "100%" }}
-              >
-                {location && (
-                  <Marker longitude={location.longitude} latitude={location.latitude}>
-                    <div
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <Icon name="map-marker" className="text-red-500 text-3xl" />
-                    </div>
-                  </Marker>
-                )}
-              </Map>
+            {apiKey ? (
+              <Wrapper apiKey={apiKey} render={renderMap} />
             ) : (
               <View className="flex-1 bg-neutral-100 items-center justify-center">
                 <Icon name="map-marker-off" className="text-neutral-400 text-4xl" />

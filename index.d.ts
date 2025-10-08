@@ -1,1 +1,1 @@
-/// <reference types="nativewind/types" />
+// Types are now in nativewind-env.d.ts

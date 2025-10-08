@@ -1,8 +1,8 @@
 import React from "react";
-//@ts-ignore
-import IconComponent from "react-native-vector-icons/MaterialCommunityIcons";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { Icon as VectorIconsIconType } from "@expo/vector-icons/build/createIconSet";
+import { Platform } from "react-native";
+import clsx from "clsx";
 
 type ExtractIconType<T> = T extends VectorIconsIconType<infer U, any> ? U : never;
 
@@ -15,17 +15,26 @@ export interface IconProps {
   onPress?: VoidFunction;
 }
 
-const Icon: React.FC<IconProps> = ({ style, name, onPress }) => {
-  const defaultStyles = {
-    fontSize: 24,
+const Icon: React.FC<IconProps> = ({ style, name, onPress, className }) => {
+  // Para web, necesitamos usar fontSize como string para que styleq lo acepte
+  const baseStyle = {
+    fontSize: Platform.OS === "web" ? "24px" : 24,
     color: "black",
   };
-  const parsedStyle = {
-    ...defaultStyles,
-    ...(style && (style.flat(Infinity) as object[]).reduce((a, b) => ({ ...a, ...b }))),
-  };
 
-  return <IconComponent onPress={onPress} name={name} style={parsedStyle} />;
+  const parsedStyle = {
+    ...baseStyle,
+    ...(style && (style.flat(Infinity) as object[]).reduce((a, b) => ({ ...a, ...b }))),
+  } as any;
+
+  return (
+    <MaterialCommunityIcons
+      onPress={onPress}
+      name={name}
+      style={parsedStyle}
+      className={clsx(className)}
+    />
+  );
 };
 
 export default Icon;

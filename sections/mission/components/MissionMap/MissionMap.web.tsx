@@ -132,6 +132,13 @@ const MapComponent: React.FC<{
           mapRef.current = new google.maps.Map(el, {
             center,
             zoom,
+            disableDefaultUI: true,
+            zoomControl: false,
+            mapTypeControl: false,
+            scaleControl: false,
+            streetViewControl: false,
+            rotateControl: false,
+            fullscreenControl: false,
             styles: [
               {
                 featureType: "all",

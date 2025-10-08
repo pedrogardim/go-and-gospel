@@ -36,7 +36,7 @@ export default {
     },
     web: {
       bundler: "metro",
-      output: "static",
+      output: "single",
       favicon: "./sections/common/assets/images/favicon.png",
     },
     plugins: [

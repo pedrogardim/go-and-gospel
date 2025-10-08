@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NativeWind v4 - edge to edge support */
+* {
+  box-sizing: border-box;
+}
