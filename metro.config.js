@@ -14,26 +14,12 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
       moduleName === "react-map-gl" ||
       moduleName === "mapbox-gl" ||
       moduleName.startsWith("react-map-gl/") ||
-      moduleName.startsWith("@vis.gl/")
+      moduleName.startsWith("@vis.gl/") ||
+      moduleName === "@googlemaps/react-wrapper" ||
+      moduleName === "@googlemaps/js-api-loader"
     ) {
       return {
         type: "empty",
-      };
-    }
-  }
-
-  // Para web, resolver subpaths de react-map-gl manualmente
-  if (platform === "web") {
-    if (moduleName === "react-map-gl/mapbox") {
-      return {
-        filePath: path.resolve(__dirname, "node_modules/react-map-gl/dist/mapbox.js"),
-        type: "sourceFile",
-      };
-    }
-    if (moduleName === "react-map-gl/maplibre") {
-      return {
-        filePath: path.resolve(__dirname, "node_modules/react-map-gl/dist/maplibre.js"),
-        type: "sourceFile",
       };
     }
   }
