@@ -23,7 +23,7 @@ export default function MissionTitle() {
         placeholder={t("mission.creation.placeholder.description")}
         type="textarea"
       />
-      <Button className="mt-auto" label={t("action.next")} onPress={onNext} />
+      <Button label={t("action.next")} onPress={onNext} />
     </Container>
   );
 }

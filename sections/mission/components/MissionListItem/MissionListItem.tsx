@@ -67,7 +67,7 @@ const MissionListItem: React.FC<MissionListItemProps> = ({ mission, style, index
         )}
       >
         <View className="flex-row justify-between w-full gap-x-3">
-          <View className="max-h-full aspect-square rounded-2xl overflow-hidden my-auto">
+          <View className="max-h-full aspect-square rounded-2xl overflow-hidden self-center">
             <Image
               source={{ uri: images ? images[0] : user_profile?.images[0] }}
               className="flex-1"

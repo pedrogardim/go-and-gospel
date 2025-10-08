@@ -53,7 +53,7 @@ export const AuthModal = ({ open, onClose }: AuthModalProps) => {
             </View>
             <Image
               source={require("@/assets/images/illustration/auth.png")}
-              className="aspect-[1] mt-8 w-[40%] my-auto"
+              className="aspect-[1] mt-8 w-[40%] self-center"
               resizeMode="contain"
             />
           </View>

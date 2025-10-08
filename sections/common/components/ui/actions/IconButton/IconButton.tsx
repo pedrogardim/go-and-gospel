@@ -1,6 +1,7 @@
-import React from "react";
-import { TextStyle, TouchableOpacity } from "react-native";
+import React, { useMemo } from "react";
+import { TouchableOpacity, StyleSheet } from "react-native";
 import Icon, { MaterialIconType } from "../../foundation/Icon/Icon";
+import colors from "tailwindcss/colors";
 
 import clsx from "clsx";
 
@@ -21,59 +22,75 @@ const IconButton: React.FC<IconButtonProps> = ({
   icon,
   onPress = () => {},
   style,
+  className,
 }) => {
-  const containedStyling = {
-    primary: {
-      disabled: "bg-neutral-400",
-      enabled: "bg-indigo-500",
-    },
-    secondary: {
-      disabled: "bg-stone-950",
-      enabled: "bg-stone-500",
-    },
-    success: {
-      disabled: "bg-lime-950",
-      enabled: "bg-lime-500",
-    },
-    warning: {
-      disabled: "bg-yellow-950",
-      enabled: "bg-yellow-500",
-    },
-    danger: {
-      disabled: "bg-red-950",
-      enabled: "bg-red-500",
-    },
-    transparent: {
-      disabled: "bg-tranparent",
-      enabled: "",
-    },
-  }[variant][disabled ? "disabled" : "enabled"];
+  const variantStyles = useMemo(() => {
+    const bgColors = {
+      primary: {
+        disabled: colors.neutral[400],
+        enabled: colors.indigo[500],
+      },
+      secondary: {
+        disabled: colors.stone[950],
+        enabled: colors.stone[500],
+      },
+      success: {
+        disabled: colors.lime[950],
+        enabled: colors.lime[500],
+      },
+      warning: {
+        disabled: colors.yellow[950],
+        enabled: colors.yellow[500],
+      },
+      danger: {
+        disabled: colors.red[950],
+        enabled: colors.red[500],
+      },
+      transparent: {
+        disabled: "transparent",
+        enabled: "transparent",
+      },
+    };
 
-  const containedPaddingStyling =
-    variant === "transparent"
-      ? "h-8 w-8"
-      : {
-          small: "h-12 w-12",
-          medium: "h-14 w-14",
-        }[size];
+    const sizeValues = {
+      small: { width: 48, height: 48 },
+      medium: { width: 56, height: 56 },
+    };
+
+    return {
+      backgroundColor: bgColors[variant][disabled ? "disabled" : "enabled"],
+      ...(variant !== "transparent" ? sizeValues[size] : { width: 32, height: 32 }),
+    };
+  }, [variant, size, disabled]);
+
+  const shadowStyle = useMemo(() => {
+    if (variant !== "transparent" && variant !== "secondary") {
+      return {
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+        elevation: 2,
+      };
+    }
+    return {};
+  }, [variant]);
+
+  const flatStyle = useMemo(() => {
+    if (!style) return {};
+    return StyleSheet.flatten(style as any);
+  }, [style]);
 
   return (
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
       activeOpacity={0.6}
-      className={clsx(
-        containedStyling,
-        containedPaddingStyling,
-        "rounded-full aspect-square",
-        "flex justify-center flex-row items-center self-center",
-        variant !== "transparent" && variant !== "secondary" && "shadow-sm"
-      )}
-      style={style}
+      style={[styles.button, variantStyles, shadowStyle, flatStyle]}
+      className={className}
     >
       <Icon
         name={icon}
-        style={style?.find((e) => e.color)}
         className={clsx(
           size === "medium" ? "text-3xl" : "text-2xl",
           variant === "primary" && "text-white"
@@ -82,5 +99,16 @@ const IconButton: React.FC<IconButtonProps> = ({
     </TouchableOpacity>
   );
 };
+
+const styles = StyleSheet.create({
+  button: {
+    borderRadius: 9999,
+    aspectRatio: 1,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+  },
+});
 
 export default IconButton;

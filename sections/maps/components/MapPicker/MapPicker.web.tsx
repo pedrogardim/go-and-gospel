@@ -208,7 +208,7 @@ const MapPicker: React.FC<MapPickerProps> = ({ open, onClose, name, control, sty
               )}
             </View>
           </View>
-          <Button label={t("maps.picker.confirm")} className="mt-auto" onPress={onClose} />
+          <Button label={t("maps.picker.confirm")} onPress={onClose} />
         </View>
       </Container>
     </Modal>

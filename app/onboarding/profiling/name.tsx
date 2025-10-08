@@ -42,7 +42,7 @@ export default function Name() {
           control={form.control}
         />
       </View>
-      <Button label={t("action.next")} className="mt-auto" onPress={onNext} />
+      <Button label={t("action.next")} onPress={onNext} />
       <Button
         label={t("user.profile.options.logout")}
         className="mt-2"

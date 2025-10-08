@@ -45,10 +45,10 @@ export const NoResults = ({ type, ...props }: NoResultsProps) => {
         resizeMode="contain"
       />
       <View className="px-4">
-        <Text className="text-neutral-800 text-xl font-bold mt-2 mb-auto text-center">
+        <Text className="text-neutral-800 text-xl font-bold mt-2 text-center">
           {t(`noResults.${type}.title`)}
         </Text>
-        <Text className="text-neutral-500 font-bold mt-2 mb-auto text-center">
+        <Text className="text-neutral-500 font-bold mt-2 text-center">
           {t(`noResults.${type}.text`)}
         </Text>
         {noResultsLinks[type] && (
