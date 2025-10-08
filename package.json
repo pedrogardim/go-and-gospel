@@ -19,6 +19,8 @@
     "@expo-google-fonts/quicksand": "^0.2.3",
     "@expo/react-native-action-sheet": "^4.1.0",
     "@expo/vector-icons": "^14.0.0",
+    "@googlemaps/js-api-loader": "^2.0.1",
+    "@googlemaps/react-wrapper": "^1.2.0",
     "@gorhom/bottom-sheet": "^5.0.0-alpha.11",
     "@hookform/resolvers": "^3.6.0",
     "@miblanchard/react-native-slider": "^2.6.0",
