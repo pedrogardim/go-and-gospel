@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
 
 import { Button, Input, Text } from "@/components";
-import { useResetPasswordRequest } from "../../../shared/auth/application/useResetPassword";
+import { useResetPasswordRequest } from "@/auth/application/useResetPassword";
 import {
   resetPasswordRequestSchema,
   ResetPassowordRequestFields,

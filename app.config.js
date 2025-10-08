@@ -4,12 +4,12 @@ export default {
     slug: "gogospel-app",
     version: "1.0.1",
     orientation: "portrait",
-    icon: "./shared/assets/images/icon.png",
+    icon: "./sections/common/assets/images/icon.png",
     scheme: "gogospel",
     owner: "lightstand-io",
     userInterfaceStyle: "automatic",
     splash: {
-      image: "./shared/assets/images/splash.png",
+      image: "./sections/common/assets/images/splash.png",
       resizeMode: "contain",
       backgroundColor: "#ffffff",
     },
@@ -22,7 +22,7 @@ export default {
     },
     android: {
       adaptiveIcon: {
-        foregroundImage: "./shared/assets/images/adaptive-icon.png",
+        foregroundImage: "./sections/common/assets/images/adaptive-icon.png",
         backgroundColor: "#ffffff",
       },
       permissions: ["INTERNET"],
@@ -37,7 +37,7 @@ export default {
     web: {
       bundler: "metro",
       output: "static",
-      favicon: "./shared/assets/images/favicon.png",
+      favicon: "./sections/common/assets/images/favicon.png",
     },
     plugins: [
       "expo-router",
