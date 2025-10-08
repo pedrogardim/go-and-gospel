@@ -12,7 +12,18 @@ import en from "@/assets/locales/en.json";
 import es from "@/assets/locales/es.json";
 import pt from "@/assets/locales/pt.json";
 
-const language = getLocales()[0].languageCode as string;
+// Obtener idioma de forma segura (compatible con SSR)
+const getLanguageCode = () => {
+  try {
+    const locales = getLocales();
+    return locales?.[0]?.languageCode || "en";
+  } catch (error) {
+    // En el servidor o cuando getLocales falla, usar inglés por defecto
+    return "en";
+  }
+};
+
+const language = getLanguageCode();
 
 dayjs.extend(localizedFormat);
 dayjs.extend(duration);
@@ -24,7 +35,7 @@ i18n.use(initReactI18next).init({
   compatibilityJSON: "v3",
   resources: { en, es, pt },
   fallbackLng: "en",
-  lng: getLocales()[0].languageCode as string,
+  lng: language,
   interpolation: {
     prefix: "{",
     suffix: "}",

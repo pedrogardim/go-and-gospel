@@ -2,7 +2,7 @@ export default {
   expo: {
     name: "Go&Gospel",
     slug: "gogospel-app",
-    version: "2.0.0",
+    version: "1.0.1",
     orientation: "portrait",
     icon: "./shared/assets/images/icon.png",
     scheme: "gogospel",
@@ -32,6 +32,7 @@ export default {
         },
       },
       package: "io.lightstand.gogospel",
+      versionCode: 2,
     },
     web: {
       bundler: "metro",

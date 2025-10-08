@@ -10,10 +10,34 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Configure environment variables
+
+   Create a `.env` file in the root of the project with the following variables:
+
+   ```bash
+   # Google OAuth
+   EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=your_web_client_id.apps.googleusercontent.com
+   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID=your_ios_client_id.apps.googleusercontent.com
+
+   # Mapbox (Required for web)
+   EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN=pk.your_mapbox_token
+
+   # Google Maps (Required for iOS/Android)
+   EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
+   ```
+
+   See [WEB_SETUP.md](./WEB_SETUP.md) for detailed configuration instructions.
+
+3. Start the app
 
    ```bash
     npx expo start
+   ```
+
+   For web development:
+
+   ```bash
+   npx expo start --web
    ```
 
 In the output, you'll find options to open the app in a
