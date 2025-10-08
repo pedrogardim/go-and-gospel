@@ -23,8 +23,8 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: indigo[500],
-        tabBarStyle: { borderTopColor: neutral[300], borderTopWidth: 1 },
+        // tabBarActiveTintColor: indigo[500],
+        // tabBarStyle: { borderTopColor: neutral[300], borderTopWidth: 1 },
       }}
     >
       {navigationOptions.map((option) => (

@@ -5,6 +5,7 @@ module.exports = {
     "./common/**/*.{js,jsx,ts,tsx}",
     "./sections/**/*.{js,jsx,ts,tsx}",
   ],
+  presets: [require("nativewind/preset")],
   theme: {
     extend: {
       fontFamily: {
