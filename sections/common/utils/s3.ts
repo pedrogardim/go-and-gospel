@@ -1,27 +1,11 @@
-import { PutObjectCommand, S3Client, DeleteObjectCommand } from "@aws-sdk/client-s3";
-import "react-native-get-random-values";
-import "react-native-url-polyfill/auto";
-import { ReadableStream } from "web-streams-polyfill";
-//@ts-ignore
-globalThis.ReadableStream = ReadableStream;
+import { createClient } from "@supabase/supabase-js";
 
-const options = {
-  keyPrefix: "uploads",
-  bucket: process.env.EXPO_PUBLIC_S3_BUCKET,
-  region: process.env.EXPO_PUBLIC_S3_REGION,
-};
+const supabaseUrl = process.env.EXPO_PUBLIC_SB_API_REST_URL as string;
+const supabaseKey = process.env.EXPO_PUBLIC_SB_API_KEY as string;
+const bucketName = process.env.EXPO_PUBLIC_S3_BUCKET || "uploads";
 
-const client = new S3Client({
-  forcePathStyle: true,
-  region: process.env.EXPO_PUBLIC_S3_REGION,
-  endpoint: process.env.EXPO_PUBLIC_S3_URL,
-  credentials: {
-    accessKeyId: process.env.EXPO_PUBLIC_S3_ACCESS_ID as string,
-    secretAccessKey: process.env.EXPO_PUBLIC_S3_SECRET as string,
-  },
-});
-
-const BASE_URL = `${process.env.EXPO_PUBLIC_SB_API_REST_URL}/storage/v1/object/public/${options.bucket}/`;
+// Cliente de Supabase para Storage (funciona en web, iOS y Android)
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 export type S3File = {
   uri: string;
@@ -33,29 +17,44 @@ export const uploadFile = async (file: S3File) => {
   try {
     const resp = await fetch(file.uri);
     const imageBody = await resp.blob();
-    const key = `${options.keyPrefix}/${file.name}`;
-    await client.send(
-      new PutObjectCommand({
-        Bucket: options.bucket,
-        Key: key,
-        Body: imageBody,
-        ACL: "public-read",
-      })
-    );
-    return `${BASE_URL}${key}`;
+    const filePath = `uploads/${file.name}`;
+
+    const { data, error } = await supabase.storage.from(bucketName).upload(filePath, imageBody, {
+      contentType: file.type,
+      upsert: true,
+    });
+
+    if (error) {
+      console.error("Error uploading file:", error);
+      throw error;
+    }
+
+    // Obtener URL pública del archivo
+    const { data: publicData } = supabase.storage.from(bucketName).getPublicUrl(filePath);
+
+    return publicData.publicUrl;
   } catch (err) {
-    console.log(err);
+    console.error("Upload error:", err);
+    throw err;
   }
 };
 
 export const deleteFile = async (url: string) => {
   try {
-    const command = new DeleteObjectCommand({
-      Bucket: options.bucket,
-      Key: url.replace(BASE_URL, ""),
-    });
-    return await client.send(command);
+    // Extraer el path del archivo de la URL
+    const urlParts = url.split(`/storage/v1/object/public/${bucketName}/`);
+    const filePath = urlParts[1] || url;
+
+    const { data, error } = await supabase.storage.from(bucketName).remove([filePath]);
+
+    if (error) {
+      console.error("Error deleting file:", error);
+      throw error;
+    }
+
+    return data;
   } catch (err) {
-    console.error(err);
+    console.error("Delete error:", err);
+    throw err;
   }
 };
