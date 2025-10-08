@@ -15,7 +15,7 @@ export default function Bio() {
         className="min-h-32"
         control={form.control}
       />
-      <Button label={t("action.next")} className="mt-auto" onPress={onNext} />
+      <Button label={t("action.next")} onPress={onNext} />
     </Container>
   );
 }

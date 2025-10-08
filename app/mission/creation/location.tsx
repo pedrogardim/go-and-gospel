@@ -29,8 +29,8 @@ export default function MissionLocation() {
         label={location?.locationName || t("mission.creation.location.pick")}
         onPress={() => setOpen((p) => !p)}
       />
-      {error && <Text className="text-center mt-2 mb-auto text-xs text-red-500">{error}</Text>}
-      <Button className="mt-auto" label={t("action.next")} onPress={onNext} />
+      {error && <Text className="text-center mt-2 text-xs text-red-500">{error}</Text>}
+      <Button label={t("action.next")} onPress={onNext} />
       <MapPicker
         open={open}
         onClose={() => setOpen(false)}

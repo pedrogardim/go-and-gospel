@@ -41,7 +41,7 @@ export default function MissionRequest() {
         })}
       </Text>
       <Input type="textarea" control={control} name="message" />
-      <Button label={t("action.send")} className="mt-auto" onPress={handleSubmit(sendSubmission)} />
+      <Button label={t("action.send")} onPress={handleSubmit(sendSubmission)} />
     </Container>
   );
 }

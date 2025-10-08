@@ -26,7 +26,7 @@ const Collapsable: React.FC<CollapsableProps> = ({ children, height = 200, style
       >
         <IconButton
           icon={collapsed ? "chevron-down" : "chevron-up"}
-          className="text-neutral-500 mt-auto"
+          className="text-neutral-500 self-end"
           size="medium"
           onPress={() => setCollapsed((p) => !p)}
         />

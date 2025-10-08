@@ -29,7 +29,7 @@ export default function MissionCategory() {
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         <TagCloud name="categories" control={form.control} options={options} hasMain />
       </ScrollView>
-      <Button className="mt-auto" label={t("action.next")} onPress={onNext} />
+      <Button label={t("action.next")} onPress={onNext} />
     </Container>
   );
 }

@@ -18,7 +18,7 @@ export default function MissionCreation() {
         className="w-full aspect-[1.6] mt-8"
         resizeMode="contain"
       />
-      <Text className="text-neutral-500 font-bold mt-2 mb-auto text-center">
+      <Text className="text-neutral-500 font-bold mt-2 text-center">
         {t("mission.creation.helper.start", { ministry: profile.name })}
       </Text>
       <Button label={t("action.next")} onPress={onNext} />

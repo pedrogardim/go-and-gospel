@@ -46,7 +46,7 @@ export default function Explore() {
             selected
             label={filtersCount.toString()}
             color="red"
-            className="px-3 mr-1 my-auto"
+            className="px-3 mr-1 self-center"
             icon="filter-off"
             onPress={() => filters.reset(defaultFilters)}
           />

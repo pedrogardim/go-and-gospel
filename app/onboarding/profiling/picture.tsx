@@ -9,7 +9,7 @@ export default function Picture() {
     <Container showBack>
       <Text className="font-bold text-3xl mb-10">{t("profiling.titles.image")}</Text>
       <ImagePicker icon="camera" name="picture" control={form.control} />
-      <Button label={t("action.next")} className="mt-auto" onPress={onNext} />
+      <Button label={t("action.next")} onPress={onNext} />
     </Container>
   );
 }

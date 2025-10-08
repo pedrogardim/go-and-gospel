@@ -58,7 +58,7 @@ export default function MissionDuration() {
         control={form.control}
         label={t("mission.creation.fields.noDuration")}
       />
-      <Button className="mt-auto" label={t("action.next")} onPress={onNext} />
+      <Button label={t("action.next")} onPress={onNext} />
     </Container>
   );
 }
