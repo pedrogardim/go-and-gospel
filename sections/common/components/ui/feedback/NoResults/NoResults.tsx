@@ -12,6 +12,10 @@ export type NoResultsType =
   | "favorites"
   | "involved"
   | "connections"
+  | "opportunities"
+  | "myOpportunities"
+  | "applied"
+  | "applications"
   | "feedbackReceived"
   | "feedbackGiven";
 
@@ -25,12 +29,17 @@ const noResultsIllustration = {
   favorites: require("@/assets/images/illustration/favorite.png"),
   involved: require("@/assets/images/illustration/collab.png"),
   connections: require("@/assets/images/illustration/chatting.png"),
+  opportunities: require("@/assets/images/illustration/empty.png"),
+  myOpportunities: require("@/assets/images/illustration/fitting.png"),
+  applied: require("@/assets/images/illustration/collab.png"),
+  applications: require("@/assets/images/illustration/chatting.png"),
   feedbackReceived: require("@/assets/images/illustration/feedback.png"),
   feedbackGiven: require("@/assets/images/illustration/feedback2.png"),
 };
 
 const noResultsLinks: Partial<Record<NoResultsType, Href>> = {
   myMissions: "/mission/creation",
+  myOpportunities: "/opportunity/creation",
 };
 
 export const NoResults = ({ type, ...props }: NoResultsProps) => {

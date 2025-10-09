@@ -6,7 +6,7 @@ import { ProfileOptions } from "@/user/components/ProfileOptions";
 import { getPublicProfileOptions } from "@/user/domain/profileOptions";
 import { useUserProfile } from "@/user/application/useUserProfile";
 import { useLocalSearchParams } from "expo-router";
-import { missionTypes } from "@/mission/domain/MissionType";
+import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
 import { ministryTypes } from "@/user/domain/MinistryType";
 
 export default function Profile() {
@@ -40,10 +40,10 @@ export default function Profile() {
         compact
         allSelected
         options={interests?.map((category) => ({
-          label: t(`mission.types.${category}`),
+          label: t(`opportunity.types.${category}`),
           value: category,
-          color: missionTypes[category].color,
-          icon: missionTypes[category].icon,
+          color: opportunityTypes[category].color,
+          icon: opportunityTypes[category].icon,
         }))}
         className="mt-4"
       />

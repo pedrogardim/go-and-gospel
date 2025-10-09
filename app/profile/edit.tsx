@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button, Collapsable, Container, ImagePicker, Input, TagCloud, Text } from "@/components";
-import { missionTypes } from "@/mission/domain/MissionType";
+import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
 import { useEditProfile } from "@/user/application/useEditProfile";
 import { ministryTypes } from "@/user/domain/MinistryType";
 
@@ -20,10 +20,10 @@ export default function EditProfile() {
 
   const options = useMemo(
     () =>
-      Object.entries(missionTypes).map(([key, value]) => ({
+      Object.entries(opportunityTypes).map(([key, value]) => ({
         ...value,
         value: key,
-        label: t(`mission.types.${key}`),
+        label: t(`opportunity.types.${key}`),
       })),
     [t]
   );

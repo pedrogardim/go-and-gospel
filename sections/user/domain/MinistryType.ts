@@ -1,47 +1,43 @@
-import { MaterialIconType } from "@/components/ui";
+import { MaterialIconType } from "@/components/ui/foundation/Icon";
 import colors from "tailwindcss/colors";
+import { t } from "i18next";
 
-type CategoryValues =
-  | "individual"
-  | "mission-spiritual"
-  | "organization-community"
-  | "health-wellness"
-  | "media-communication"
-  | "education-literature"
-  | "arts-entertainment"
-  | "business-science"
-  | "sports";
-
-export type MissionTypeData = {
+export type MinistryTypeData = {
   color: keyof typeof colors;
   icon: MaterialIconType;
-  category: CategoryValues;
 };
 
 export const ministryTypes = {
-  volunteer: { icon: "account", color: "green", category: "individual" },
-  missionary: { icon: "earth", color: "cyan", category: "individual" },
-  evangelist: { icon: "bullhorn", color: "red", category: "individual" },
-  church: { icon: "church", color: "blue", category: "mission-spiritual" },
-  association: { icon: "account-group", color: "green", category: "organization-community" },
-  foundation: { icon: "domain", color: "teal", category: "organization-community" },
-  ngo: { icon: "charity", color: "purple", category: "organization-community" },
-  ministry: { icon: "cross", color: "red", category: "mission-spiritual" },
-  rehab: { icon: "hospital", color: "orange", category: "health-wellness" },
-  women: { icon: "face-woman", color: "pink", category: "health-wellness" },
-  media: { icon: "radio", color: "amber", category: "media-communication" },
-  "mission-agency": { icon: "earth", color: "cyan", category: "mission-spiritual" },
-  fraternity: { icon: "account-multiple", color: "pink", category: "organization-community" },
-  denomination: { icon: "church", color: "blue", category: "mission-spiritual" },
-  organization: { icon: "domain", color: "red", category: "organization-community" },
-  bookstore: { icon: "book-open", color: "amber", category: "education-literature" },
-  "record-label": { icon: "music-note", color: "purple", category: "arts-entertainment" },
-  business: { icon: "storefront", color: "blue", category: "business-science" },
-  "school-university": { icon: "school", color: "indigo", category: "education-literature" },
-  seminary: { icon: "library", color: "orange", category: "education-literature" },
-  sports: { icon: "soccer", color: "lime", category: "sports" },
+  volunteer: { icon: "hand-heart", color: "blue" },
+  missionary: { icon: "airplane", color: "indigo" },
+  evangelist: { icon: "bullhorn", color: "purple" },
+  church: { icon: "church", color: "red" },
+  association: { icon: "account-group", color: "orange" },
+  foundation: { icon: "hand-coin-outline", color: "amber" },
+  ngo: { icon: "earth", color: "green" },
+  ministry: { icon: "cross", color: "teal" },
+  rehab: { icon: "hospital-building", color: "cyan" },
+  women: { icon: "human-female", color: "pink" },
+  media: { icon: "television", color: "sky" },
+  "mission-agency": { icon: "map-marker-multiple", color: "violet" },
+  fraternity: { icon: "handshake", color: "fuchsia" },
+  denomination: { icon: "church", color: "rose" },
+  organization: { icon: "office-building", color: "lime" },
+  bookstore: { icon: "book-open-variant", color: "emerald" },
+  "record-label": { icon: "album", color: "yellow" },
+  business: { icon: "briefcase", color: "neutral" },
+  "school-university": { icon: "school", color: "blue" },
+  seminary: { icon: "book-education", color: "indigo" },
+  sports: { icon: "soccer", color: "green" },
 } as const;
 
 export type MinistryType = keyof typeof ministryTypes;
 
-const missionTypeArray: MissionTypeData[] = Object.values(ministryTypes);
+export const ministryTypesWithLocale = Object.entries(ministryTypes).map(([key, value]) => ({
+  ...value,
+  value: key,
+  label: t(`ministry.types.${key}`),
+}));
+
+// This is a type checker of all the values in the ministryTypes object
+const ministryTypeArray: MinistryTypeData[] = Object.values(ministryTypes);

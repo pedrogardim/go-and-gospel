@@ -1,0 +1,56 @@
+import { SupabaseClient } from "@supabase/supabase-js";
+import { Repository, SupabaseFilter } from "@/interface/repository";
+
+import { Opportunity, OpportunityViewInput } from "../domain/Opportunity";
+import { ExploreFiltersInput } from "../domain/ExploreFilters";
+import { OpportunityListTypes } from "../domain/OpportunityListType";
+
+export class OpportunityRepository extends Repository<Opportunity> {
+  constructor(client: SupabaseClient) {
+    super("opportunity_view", client);
+  }
+
+  // Apply filters and location
+  exploreOpportunities = async (input: ExploreFiltersInput): Promise<Opportunity[]> => {
+    const { data, error } = await this.client
+      .rpc("explore_opportunities", {
+        p_lat: input.lat,
+        p_long: input.long,
+        p_max_distance: input.distance,
+        p_requirements: input.interests,
+      })
+      .select("*,profiles_organizations!org_user_id(*)");
+    if (error) throw error;
+    return data as Opportunity[];
+  };
+
+  // for when we have millions of opportunities :)
+  getOpportunitiesOnView = async (view: OpportunityViewInput): Promise<Opportunity[]> => {
+    const { data, error } = await this.client.rpc("opportunities_in_view", view);
+    if (error) {
+      console.error("Error fetching data:", error);
+      throw error;
+    }
+
+    return data as Opportunity[];
+  };
+
+  list = async (mode: OpportunityListTypes, userId: string) => {
+    const listOpportunityFilters = {
+      myOpportunities: [["org_user_id", "eq", userId]],
+      applied: [
+        ["approved", "eq", true],
+        ["active", "eq", true],
+        ["applications.user_id", "eq", userId],
+      ],
+    }[mode] as SupabaseFilter | SupabaseFilter[];
+
+    const select = `*, profiles_organizations!org_user_id(org_name, photo_url),${
+      mode === "applied" ? "applications!inner(*)" : "applications(*)"
+    }`;
+
+    return await this.get(listOpportunityFilters, select);
+  };
+}
+
+

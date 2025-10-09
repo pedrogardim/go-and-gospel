@@ -3,7 +3,7 @@ import { ScrollView } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { Button, Container, TagCloud, Text } from "@/components";
-import { missionTypes } from "@/mission/domain/MissionType";
+import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
 import { useProfilingStep } from "@/profiling/hooks/useProfilingStep";
 
 export default function Interests() {
@@ -12,10 +12,10 @@ export default function Interests() {
 
   const options = useMemo(
     () =>
-      Object.entries(missionTypes).map(([key, value]) => ({
+      Object.entries(opportunityTypes).map(([key, value]) => ({
         ...value,
         value: key,
-        label: t(`mission.types.${key}`),
+        label: t(`opportunity.types.${key}`),
       })),
     [t]
   );
