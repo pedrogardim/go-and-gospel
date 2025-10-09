@@ -17,8 +17,8 @@ export const subscribe =
         {
           event: "INSERT",
           schema: "public",
-          table: "message",
-          filter: `connection_id=eq.${room}`,
+          table: "messages",
+          filter: `application_id=eq.${room}`,
         },
         onMessage
       )
@@ -33,7 +33,7 @@ export const unsubscribe = (client: ApiConnection["client"]) => (channel: Realti
 export const sendMessage =
   (client: ApiConnection["client"]) => async (message: Omit<Message, "id">) => {
     if (!client) return;
-    const { data, error } = await client.from<string, Message>("message").insert(message as any);
+    const { data, error } = await client.from<string, Message>("messages").insert(message as any);
     if (error) throw error;
   };
 
@@ -41,9 +41,9 @@ export const getMessages =
   (client: ApiConnection["client"]) => async (channelId: string | number) => {
     if (!client) return [];
     const { data, error } = await client
-      .from<string, Message>("message")
+      .from<string, Message>("messages")
       .select("*")
-      .eq("connection_id", channelId)
+      .eq("application_id", channelId)
       .order("created_at", { ascending: false });
     if (error) throw error;
     return data as Message[];

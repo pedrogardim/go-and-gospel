@@ -1,12 +1,12 @@
 import { TouchableOpacity } from "react-native";
 import { Tabs, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { indigo, neutral } from "tailwindcss/colors";
 
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useModal } from "@/auth/context/ModalContext";
 import { navigationOptions } from "@/navigation/domain/NavigationOptions";
+import { CustomTabBar } from "@/navigation/components/CustomTabBar";
 
 export default function TabLayout() {
   const { t } = useTranslation();
@@ -21,10 +21,9 @@ export default function TabLayout() {
 
   return (
     <Tabs
+      tabBar={(props) => <CustomTabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        // tabBarActiveTintColor: indigo[500],
-        // tabBarStyle: { borderTopColor: neutral[300], borderTopWidth: 1 },
       }}
     >
       {navigationOptions.map((option) => (
@@ -39,16 +38,9 @@ export default function TabLayout() {
             tabBarIcon: ({ color, focused }) => (
               <TabBarIcon name={focused ? option.activeIcon : option.icon} color={color} />
             ),
-            tabBarLabelStyle: { marginBottom: 3 },
           }}
         />
       ))}
-      <Tabs.Screen
-        name="index"
-        options={{
-          href: null, // Remove completamente do Tab.Navigator
-        }}
-      />
     </Tabs>
   );
 }

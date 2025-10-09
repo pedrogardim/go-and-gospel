@@ -113,24 +113,24 @@
         "text": "Agora seu perfil está completo. Você já pode começar a se conectar com ministérios e voluntários, criar missões e muito mais. Bem-vindo ao Go&Gospel!"
       }
     },
-    "mission": {
+    "opportunity": {
       "creation": {
         "titles": {
-          "start": "Criar uma Missão",
+          "start": "Criar uma Oportunidade",
           "location": "Localização",
           "title": "Estamos procurando...",
           "duration": "Duração",
           "categories": "Categorias",
           "image": "Uma foto",
-          "summary": "Sua missão"
+          "summary": "Sua oportunidade"
         },
         "helper": {
-          "categories": "Selecione uma ou mais categorias que melhor descrevem sua missão. Pressione e segure para selecionar a categoria principal.",
-          "start": "Olá {ministry}, obrigado por fazer parte do Go&Gospel! Agora você será guiado pelos passos para criar sua própria missão, na qual voluntários e missionários poderão colaborar. Vamos começar!",
-          "duration": "Quando sua missão começa e quanto tempo ela durará?",
-          "location": "Selecione o local onde sua missão acontecerá",
-          "image": "Adicione uma imagem que represente sua missão. É opcional, mas recomendado. Você pode alterá-la mais tarde, se desejar.",
-          "summary": "Sua missão está prestes a ser criada. Por favor, revise as informações antes de continuar."
+          "categories": "Selecione uma ou mais categorias que melhor descrevem sua oportunidade. Pressione e segure para selecionar a categoria principal.",
+          "start": "Olá {ministry}, obrigado por fazer parte do Go&Gospel! Agora você será guiado pelos passos para criar sua própria oportunidade, na qual voluntários e missionários poderão colaborar. Vamos começar!",
+          "duration": "Quando sua oportunidade começa e quanto tempo ela durará?",
+          "location": "Selecione o local onde sua oportunidade acontecerá",
+          "image": "Adicione uma imagem que represente sua oportunidade. É opcional, mas recomendado. Você pode alterá-la mais tarde, se desejar.",
+          "summary": "Sua oportunidade está prestes a ser criada. Por favor, revise as informações antes de continuar."
         },
         "fields": {
           "title": "Título",
@@ -146,7 +146,7 @@
         },
         "placeholder": {
           "title": "Ex.: Voluntário para um acampamento de verão",
-          "description": "Ex.: Precisamos de voluntários para um acampamento de verão em Valência. A missão durará 2 semanas e acontecerá na comunidade local.",
+          "description": "Ex.: Precisamos de voluntários para um acampamento de verão em Valência. A oportunidade durará 2 semanas e acontecerá na comunidade local.",
           "startDate": "Selecione uma data"
         },
         "error": {
@@ -166,20 +166,19 @@
         }
       },
       "edit": {
-        "title": "Editar missão"
+        "title": "Editar oportunidade"
       },
       "delete": {
-        "title": "Excluir missão",
-        "text": "Tem certeza de que deseja excluir esta missão?",
+        "title": "Excluir oportunidade",
+        "text": "Tem certeza de que deseja excluir esta oportunidade?",
         "confirm": "Excluir"
       },
       "status": {
         "pending": "Aguardando revisão do Go&Gospel",
-        "approved": "Revisado e aprovado"
+        "approved": "Oportunidade revisada e aprovada"
       },
       "actions": {
         "join": "Participar",
-        "favorite": "Favoritar",
         "give": "Doar"
       },
       "types": {
@@ -228,7 +227,7 @@
         "worship": "Adoração"
       },
       "errors": {
-        "notFound": "Missão não encontrada"
+        "notFound": "Oportunidade não encontrada"
       },
       "explore": {
         "filters": {
@@ -242,9 +241,8 @@
       },
       "list": {
         "types": {
-          "myMissions": "Minhas missões",
-          "favorites": "Favoritos",
-          "involved": "Envolvido"
+          "myOpportunities": "Minhas oportunidades",
+          "applied": "Candidatado"
         }
       }
     },
@@ -273,33 +271,33 @@
         "sports": "Esportes"
       }
     },
-    "connections": {
+    "applications": {
       "submission": {
-        "title": "Você quer se juntar a {name}?",
-        "text": "{ministry} receberá uma notificação e poderá aceitar ou rejeitar seu pedido. Você pode escrever uma mensagem para {ministry} se apresentando e explicando por que deseja se juntar à missão deles.",
+        "title": "Você quer se candidatar a {name}?",
+        "text": "{ministry} receberá uma notificação e poderá aceitar ou rejeitar sua candidatura. Você pode escrever uma mensagem para {ministry} se apresentando e explicando por que deseja participar desta oportunidade.",
         "errors": {
           "message": "A mensagem é obrigatória e deve ter pelo menos 40 caracteres",
-          "alreadySent": "Você já enviou um pedido para esta missão",
-          "unknown": "Erro ao enviar o pedido",
-          "notAccepted": "O pedido ainda não foi aceito. Você poderá abrir o chat assim que o pedido for aceito."
+          "alreadySent": "Você já enviou uma candidatura para esta oportunidade",
+          "unknown": "Erro ao enviar a candidatura",
+          "notAccepted": "A candidatura ainda não foi aceita. Você poderá abrir o chat assim que a candidatura for aceita."
         },
         "manage": {
           "popup": {
             "title": {
-              "accepted": "Aceitar pedido?",
-              "rejected": "Rejeitar pedido?",
-              "pending": "Reabrir pedido?"
+              "approved": "Aprovar candidatura?",
+              "denied": "Rejeitar candidatura?",
+              "pending": "Reabrir candidatura?"
             },
             "text": {
-              "accepted": "O voluntário poderá entrar em contato com você",
-              "rejected": "O voluntário não poderá entrar em contato com você ou reenviar o pedido. Você pode desfazer essa ação a qualquer momento.",
-              "pending": "Você poderá aceitar ou rejeitar este voluntário novamente."
+              "approved": "O voluntário poderá entrar em contato com você",
+              "denied": "O voluntário não poderá entrar em contato com você ou reenviar a candidatura. Você pode desfazer essa ação a qualquer momento.",
+              "pending": "Você poderá aprovar ou rejeitar este voluntário novamente."
             }
           }
         },
         "actions": {
           "delete": "Excluir",
-          "addFeedback": "Adicionar feedback"
+          "viewDetails": "Ver detalhes"
         }
       },
       "chat": {
@@ -318,9 +316,8 @@
     "user": {
       "profile": {
         "edit": "Editar perfil",
-        "favorites": "Favoritos",
         "joined": "Participações",
-        "myMissions": "Minhas missões",
+        "myOpportunities": "Minhas oportunidades",
         "options": {
           "profile": "Perfil",
           "done": "Missões concluídas",
@@ -403,30 +400,26 @@
     },
     "screen": {
       "explore": "Início",
-      "connections": "Conexões",
+      "applications": "Candidaturas",
       "profile": "Perfil",
-      "missions": "Missões"
+      "opportunities": "Oportunidades"
     },
     "noResults": {
-      "missions": {
-        "title": "Nenhuma missão encontrada",
-        "text": "Não há missões que correspondam aos seus critérios de pesquisa. Tente novamente com filtros diferentes."
+      "opportunities": {
+        "title": "Nenhuma oportunidade encontrada",
+        "text": "Não há oportunidades que correspondam aos seus critérios de pesquisa. Tente novamente com filtros diferentes."
       },
-      "myMissions": {
-        "title": "Nenhuma missão ainda",
-        "text": "Você ainda não criou nenhuma missão. Crie uma agora!",
-        "button": "Criar uma missão"
+      "myOpportunities": {
+        "title": "Nenhuma oportunidade ainda",
+        "text": "Você ainda não criou nenhuma oportunidade. Crie uma agora!",
+        "button": "Criar uma oportunidade"
       },
-      "favorites": {
-        "title": "Nenhum favorito ainda",
-        "text": "Você ainda não favoritou nenhuma missão. Encontre uma agora!"
+      "applied": {
+        "title": "Nenhuma candidatura ainda",
+        "text": "Você ainda não se candidatou a nenhuma oportunidade. Encontre uma agora!"
       },
-      "involved": {
-        "title": "Nenhuma missão ainda",
-        "text": "Você ainda não se juntou a nenhuma missão. Encontre uma agora!"
-      },
-      "connections": {
-        "title": "Nenhuma conexão ainda",
+      "applications": {
+        "title": "Nenhuma candidatura ainda",
         "text": "Você ainda não se conectou com nenhum ministério ou voluntário. Encontre um agora!"
       },
       "feedbackReceived": {

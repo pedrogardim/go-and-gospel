@@ -3,34 +3,43 @@ import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { IconButton, Tag } from "@/components";
-import { MissionMap } from "@/mission/components/MissionMap";
-import { defaultFilters, useExploreMissions } from "@/mission/application/useExploreMissions";
-import { MissionSheet } from "@/mission/components/MissionSheet";
-import { ExploreFilters } from "@/mission/components/ExploreFilters";
-import { MissionList } from "@/mission/components/MissionList";
+import {
+  defaultFilters,
+  useExploreOpportunities,
+} from "@/opportunity/application/useExploreOpportunities";
 import { getLocation } from "@/maps/utils/location";
+import {
+  OpportunityMap,
+  OpportunitySheet,
+  OpportunitySwiper,
+  OpportunityList,
+  ExploreFilters,
+} from "@/opportunity/components";
 
 export default function Explore() {
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const [showFilters, setShowFilters] = useState(false);
-  const [location, setLocation] = useState({ lat: 0, long: 0 });
+  const [location, setLocation] = useState<{ lat: number; long: number } | undefined>();
   const [mode, setMode] = useState<"list" | "map">("map");
-  const { focused, missions, setFocused, filters, mission } = useExploreMissions(location);
+  const { focused, opportunities, setFocused, filters, opportunity } =
+    useExploreOpportunities(location);
 
   const filtersCount = Object.entries(filters.getValues()).filter(
     (filter) => !!filter[1] && (!Array.isArray(filter[1]) || filter[1].length)
   ).length;
 
-  // TODO: Move to a custom hook / store
   useEffect(() => {
-    getLocation().then((location) => {
-      location &&
+    getLocation().then((loc) => {
+      if (loc && typeof loc === "object" && "latitude" in loc && "longitude" in loc) {
         setLocation({
-          lat: location.latitude,
-          long: location.longitude,
+          lat: loc.latitude,
+          long: loc.longitude,
         });
+      }
     });
   }, []);
+
+  const userLocation = location ? { latitude: location.lat, longitude: location.long } : undefined;
 
   return (
     <>
@@ -58,20 +67,35 @@ export default function Explore() {
           onPress={() => setShowFilters(true)}
         />
       </View>
-      {mode === "map" && (
+
+      {mode === "map" ? (
         <>
-          <MissionMap missions={missions} focused={focused} setFocused={setFocused} />
-          {mission && <MissionSheet mission={mission} />}
+          <OpportunityMap
+            opportunities={opportunities || []}
+            focused={focused}
+            onMarkerPress={(opp) => setFocused(opp.id)}
+            onMapPress={() => setFocused(null)}
+            userLocation={userLocation}
+          />
+          <OpportunitySwiper
+            opportunities={opportunities || []}
+            focused={focused}
+            onSnapToItem={(index) => opportunities && setFocused(opportunities[index]?.id)}
+            className="absolute bottom-4 left-0 right-0"
+            style={{ marginBottom: bottom }}
+          />
+          {opportunity && <OpportunitySheet opportunity={opportunity} />}
         </>
+      ) : (
+        <View className="flex-1" style={[{ marginTop: top + 64 }]}>
+          <OpportunityList
+            opportunities={opportunities || []}
+            mode="opportunities"
+            isLoading={false}
+          />
+        </View>
       )}
-      {mode === "list" && (
-        <MissionList
-          className="flex-1 bg-neutral-100"
-          missions={missions || []}
-          contentContainerStyle={{ paddingTop: top + 80, paddingBottom: 64 }}
-          mode="missions"
-        />
-      )}
+
       <ExploreFilters open={showFilters} onClose={() => setShowFilters(false)} filters={filters} />
     </>
   );

@@ -1,10 +1,11 @@
 import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
-import { MissionRepository } from "@/mission/interface/missionRepository";
-import { UserProfileRepository } from "@/user/interface/userProfileRepository";
-import { ConnectionRepository } from "@/connections/interface/connectionRepository";
-import { FeedbackRepository } from "@/feedback/interface/feedbackRepository";
+import { OpportunityRepository } from "@/opportunity/interface/opportunityRepository";
+import { ProfileVolunteerRepository } from "@/user/interface/profileVolunteerRepository";
+import { ProfileOrganizationRepository } from "@/user/interface/profileOrganizationRepository";
+import { ApplicationRepository } from "@/application/interface/applicationRepository";
+import { VerificationCodeRepository } from "@/user/interface/verificationCodeRepository";
 
 export enum SupabaseError {
   Duplicated = "23505",
@@ -13,10 +14,11 @@ export enum SupabaseError {
 export type ApiConnection = {
   client: SupabaseClient;
   repo: {
-    userProfile: UserProfileRepository;
-    mission: MissionRepository;
-    connection: ConnectionRepository;
-    feedback: FeedbackRepository;
+    profileVolunteer: ProfileVolunteerRepository;
+    profileOrganization: ProfileOrganizationRepository;
+    opportunity: OpportunityRepository;
+    application: ApplicationRepository;
+    verificationCode: VerificationCodeRepository;
   };
 };
 
@@ -43,10 +45,11 @@ export const initializeApiConnection: () => ApiConnection = () => {
   });
 
   const repo = {
-    userProfile: new UserProfileRepository(client),
-    connection: new ConnectionRepository(client),
-    mission: new MissionRepository(client),
-    feedback: new FeedbackRepository(client),
+    profileVolunteer: new ProfileVolunteerRepository(client),
+    profileOrganization: new ProfileOrganizationRepository(client),
+    application: new ApplicationRepository(client),
+    opportunity: new OpportunityRepository(client),
+    verificationCode: new VerificationCodeRepository(client),
   };
 
   return { client, repo };

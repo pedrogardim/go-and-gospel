@@ -3,7 +3,7 @@ export type Message = {
   text: string;
   user_id: string;
   created_at: Date;
-  connection_id: number;
+  application_id: string;
   sent?: boolean; // Local only
   pending?: boolean; // Local only
 };

@@ -113,7 +113,7 @@
         "text": "Your profile is now complete. You can now start connecting with other ministries and volunteers, creating missions, and much more. Welcome to Go&Gospel!"
       }
     },
-    "mission": {
+    "opportunity": {
       "creation": {
         "titles": {
           "start": "Create a Mission",
@@ -228,7 +228,7 @@
         "worship": "Worship"
       },
       "errors": {
-        "notFound": "Mission not found"
+        "notFound": "Opportunity not found"
       },
       "explore": {
         "filters": {
@@ -242,9 +242,8 @@
       },
       "list": {
         "types": {
-          "myMissions": "My missions",
-          "favorites": "Favorites",
-          "involved": "Involved"
+          "myOpportunities": "My opportunities",
+          "applied": "Applied"
         }
       }
     },
@@ -403,9 +402,9 @@
     },
     "screen": {
       "explore": "Home",
-      "connections": "Connections",
+      "applications": "Applications",
       "profile": "Profile",
-      "missions": "Missions"
+      "opportunities": "Opportunities"
     },
     "noResults": {
       "missions": {

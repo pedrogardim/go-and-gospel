@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button, Container, Icon, IconButton, Input, Text } from "@/components";
 import { autoComplete, AutoCompleteResult, getPlaceDetails } from "@/maps/interface/mapsApi";
-import { mapSettings } from "@/mission/components/MissionMap/settings";
+import { mapSettings } from "@/opportunity/components/OpportunityMap/settings";
 
 export interface MapPickerProps {
   open?: boolean;
