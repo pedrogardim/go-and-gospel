@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View } from "react-native";
+import { Alert, View } from "react-native";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 
@@ -11,6 +11,7 @@ import { ProfileOptions } from "@/user/components/ProfileOptions";
 import VerifyCodeSheet from "@/user/components/VerifyCodeSheet";
 import { useUserProfile } from "@/user/application/useUserProfile";
 import { useModal } from "@/auth/context/ModalContext";
+import { Redirect } from "expo-router";
 
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
@@ -25,6 +26,11 @@ export default function MyProfile() {
     openVerificationCode: () => setVerifyCodeOpen(true),
     openHelp: () => openModal("help"),
   };
+
+  logout();
+  console.log("profile", profile);
+  Alert.alert("Logged out");
+  return <Redirect href="/onboarding/auth/login" />;
 
   const { name, images, created_at, is_verified } = profile;
 

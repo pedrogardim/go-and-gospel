@@ -44,8 +44,8 @@ export const GoogleLoginButton = () => {
     <Button
       icon="google"
       label={t("auth.messages.googleSignIn")}
-      variant="secondary"
-      className="w-full mt-4 bg-white border-neutral-300"
+      variant="primary"
+      className="w-full"
       onPress={handleGoogleSignIn}
     />
   );
