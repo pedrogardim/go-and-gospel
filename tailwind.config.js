@@ -19,7 +19,7 @@ module.exports = {
         },
         accent: {
           DEFAULT: "#F59E0B",
-          amber: "#F59E0B",
+          dark: "#D97706",
         },
         muted: {
           DEFAULT: "#6B7280",

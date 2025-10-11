@@ -9,7 +9,7 @@ export const useSignup = () => {
   const { client } = useApi();
 
   const onSuccess = async () => {
-    router.push("/onboarding/profiling/name");
+    router.push("/onboarding/profile-type");
   };
 
   const loginMutation = useMutation(signup(client), { onSuccess });

@@ -64,6 +64,114 @@
       }
     },
     "onboarding": {
+      "progress": "{current} of {total}",
+      "profileType": {
+        "title": "How do you want to participate?",
+        "subtitle": "Choose the option that best fits you",
+        "volunteer": {
+          "title": "I Want to Serve",
+          "description": "Offer your skills for missions and ministries"
+        },
+        "organization": {
+          "title": "I Need Help",
+          "description": "Find volunteers for your ministry or organization"
+        },
+        "skip": "Decide later"
+      },
+      "volunteer": {
+        "skills": {
+          "title": "What can you do?",
+          "subtitle": "Select the areas where you can serve",
+          "label": "Select your skills (up to 5)"
+        },
+        "location": {
+          "title": "Where are you?",
+          "label": "Location",
+          "placeholder": "Type your city or address",
+          "loading": "Getting your location...",
+          "city": "City",
+          "state": "State",
+          "cityPlaceholder": "e.g. São Paulo",
+          "statePlaceholder": "e.g. SP"
+        },
+        "permissions": {
+          "title": "Let's find missions for you!",
+          "subtitle": "To connect you with missions that match you, we'll need two authorizations:",
+          "location": {
+            "title": "Location",
+            "benefit": "Location",
+            "description": "Find missions 5 minutes from you",
+            "denied": {
+              "title": "Oops! No location...",
+              "message": "Without location, you'll see all missions nationwide. Want to enable it to see only nearby ones?",
+              "settings": "Go to Settings",
+              "continue": "Continue Anyway"
+            }
+          },
+          "notifications": {
+            "title": "Notifications",
+            "benefit": "Real-Time Alerts",
+            "description": "Be the first to know about new missions",
+            "denied": {
+              "title": "Notification Permission Denied",
+              "message": "Please enable notifications in your device settings to receive updates about new opportunities."
+            }
+          },
+          "motivation": "You're ready to transform lives! ✨",
+          "finish": "Start Serving"
+        }
+      },
+      "organization": {
+        "info": {
+          "title": "Tell us about your organization",
+          "subtitle": "Basic information to get started",
+          "name": {
+            "label": "Organization Name",
+            "placeholder": "e.g. Hope Community Church"
+          },
+          "type": {
+            "label": "Organization Type"
+          },
+          "location": {
+            "title": "Where are you located?",
+            "label": "Location",
+            "placeholder": "Type your organization address",
+            "loading": "Getting your location...",
+            "city": "City",
+            "state": "State",
+            "cityPlaceholder": "e.g. Rio de Janeiro",
+            "statePlaceholder": "e.g. RJ"
+          }
+        },
+        "permissions": {
+          "title": "Final details before you start!",
+          "subtitle": "To connect you with dedicated volunteers, we'll need two authorizations:",
+          "location": {
+            "title": "Location",
+            "benefit": "Location",
+            "description": "Volunteers find your organization easily",
+            "denied": {
+              "title": "Oops! No location...",
+              "message": "Without location, volunteers will have difficulty finding you. Want to enable it?",
+              "settings": "Go to Settings",
+              "continue": "Continue Anyway"
+            }
+          },
+          "notifications": {
+            "title": "Notifications",
+            "benefit": "Instant Alerts",
+            "description": "Know when volunteers apply",
+            "denied": {
+              "title": "Notification Permission Denied",
+              "message": "Please enable notifications in your device settings to receive updates about new applications."
+            }
+          },
+          "motivation": "Ready to make a difference! 🙌",
+          "welcome": "Welcome to the Ide family! 🎉",
+          "message": "You can now create opportunities and start receiving volunteers",
+          "finish": "Get Started"
+        }
+      },
       "modal": {
         "subtitle": "«Go and make disciples» (Matthew 28:19)",
         "description": "Here faith turns into action. Explore missions, connect with other believers, and live the Gospel by serving. Your journey to impact the world starts now!",
@@ -404,13 +512,15 @@
     },
     "action": {
       "next": "Continue",
+      "continue": "Continue",
       "cancel": "Cancel",
       "save": "Save",
       "later": "Later",
       "done": "Done",
       "send": "Send",
       "delete": "Delete",
-      "back": "Back"
+      "back": "Back",
+      "skip": "Skip for now"
     },
     "media": {
       "launchCamera": "Launch Camera",
@@ -431,7 +541,7 @@
     "home": {
       "header": {
         "login": "Login",
-        "greeting": "Hello, {{name}}!",
+        "greeting": "Hello, {name}!",
         "volunteer": "Volunteer",
         "organization": "Organization",
         "newMatches": "New opportunities for you!",

@@ -40,6 +40,7 @@ const TagCloud: React.FC<TagCloudProps> = ({
   name = "",
   control,
   hasMain,
+  className,
   style,
 }) => {
   const { field, fieldState } = control
@@ -71,7 +72,7 @@ const TagCloud: React.FC<TagCloudProps> = ({
   };
 
   return (
-    <View style={style}>
+    <View style={style} className={className}>
       {(!!error || label) && (
         <Text className={clsx("text-xs text-gray-500 mb-2 font-medium", error && "text-red-500")}>
           {error || label}

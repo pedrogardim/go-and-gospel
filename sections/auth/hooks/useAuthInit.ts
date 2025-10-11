@@ -9,7 +9,10 @@ export const useAuthInit = ({ client, repo }: ApiConnection) => {
   const router = useRouter();
   const navigationState = useRootNavigationState();
   const { session, setSession } = useAuthStore();
-  useUserInit(repo?.userProfile);
+  useUserInit({
+    profileVolunteerRepository: repo?.profileVolunteer,
+    profileOrganizationRepository: repo?.profileOrganization,
+  });
 
   const isRouterInitialized = navigationState?.key;
 

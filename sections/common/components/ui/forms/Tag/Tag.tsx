@@ -1,5 +1,5 @@
 import React from "react";
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import clsx from "clsx";
 import colors from "tailwindcss/colors";
 import Text from "../../foundation/Text/Text";
@@ -26,57 +26,62 @@ const Tag: React.FC<TagProps> = ({
   color,
   icon,
   style,
+  className,
 }) => {
   return (
     <TouchableOpacity
       onPress={onPress && onPress}
       onLongPress={onLongPress && onLongPress}
       disabled={!onPress}
-      className={clsx(
-        "flex flex-row rounded-lg items-center",
-        "self-start",
-        compact ? "px-2 py-[2px]" : "py-1 px-2"
-      )}
-      style={[
-        style,
-        color && {
-          backgroundColor: colors[selected ? color : "neutral"][selected ? 200 : 200],
-          borderColor: colors[selected ? color : "neutral"][selected ? 400 : 600],
-          shadowColor: colors[selected ? color : "neutral"][selected ? 400 : 600],
-        },
-      ]}
     >
-      {icon && (
-        <Icon
-          name={icon}
-          className={clsx(
-            "mr-1",
-            selected ? "text-neutral-700" : "text-neutral-400",
-            compact ? "text-xs" : "text-sm"
-          )}
-          style={[
-            {
-              ...(color && {
-                color: colors[selected ? color : "neutral"][selected ? 600 : 500],
-              }),
-            },
-          ]}
-        />
-      )}
-      <Text
+      <View
         className={clsx(
-          selected ? "text-neutral-700" : "text-neutral-400",
-          compact ? "text-xs" : "text-md"
+          "flex-row rounded-full items-center",
+          "self-start gap-x-1",
+          className,
+          compact ? "px-2 py-[2px]" : "py-2 px-3"
         )}
-        numberOfLines={1}
-        style={{
-          ...(color && {
-            color: colors[selected ? color : "neutral"][selected ? 600 : 500],
-          }),
-        }}
+        style={[
+          style,
+          color && {
+            backgroundColor: colors[selected ? color : "neutral"][selected ? 200 : 200],
+            borderColor: colors[selected ? color : "neutral"][selected ? 400 : 600],
+            shadowColor: colors[selected ? color : "neutral"][selected ? 400 : 600],
+          },
+        ]}
       >
-        {label}
-      </Text>
+        {icon && (
+          <Icon
+            name={icon}
+            className={clsx(
+              "mr-1",
+              selected ? "text-neutral-700" : "text-neutral-400",
+              compact ? "text-xs" : "text-sm"
+            )}
+            style={[
+              {
+                ...(color && {
+                  color: colors[selected ? color : "neutral"][selected ? 600 : 500],
+                }),
+              },
+            ]}
+          />
+        )}
+        <Text
+          className={clsx(
+            selected ? "text-neutral-700" : "text-neutral-400",
+            compact ? "text-xs" : "text-md"
+          )}
+          numberOfLines={1}
+          style={{
+            ...(color && {
+              color: colors[selected ? color : "neutral"][selected ? 600 : 500],
+            }),
+          }}
+        >
+          {label}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
 };

@@ -3,7 +3,7 @@ import { Alert, View } from "react-native";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 
-import { Container, Icon, Text } from "@/components";
+import { Button, Container, Icon, Text } from "@/components";
 import { UserPhoto } from "@/components/ui/structure/UserPhoto";
 import { getProfileOptions, ProfileActions } from "@/user/domain/profileOptions";
 import { useLogout } from "@/auth/application/useLogout";
@@ -12,12 +12,14 @@ import VerifyCodeSheet from "@/user/components/VerifyCodeSheet";
 import { useUserProfile } from "@/user/application/useUserProfile";
 import { useModal } from "@/auth/context/ModalContext";
 import { Redirect } from "expo-router";
+import { useAuthStore } from "@/auth/store/useAuthStore";
 
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
   const { t } = useTranslation();
   const logout = useLogout();
   const { openModal } = useModal();
+  const { session } = useAuthStore();
 
   const profile = useUserProfile();
 
@@ -27,10 +29,12 @@ export default function MyProfile() {
     openHelp: () => openModal("help"),
   };
 
-  logout();
-  console.log("profile", profile);
-  Alert.alert("Logged out");
-  return <Redirect href="/onboarding/auth/login" />;
+  return (
+    <Container style={{ padding: 16 }}>
+      <Text className="my-4 font-bold">{session?.user.email || "No email"}</Text>
+      <Button label="Logout" onPress={logout} />
+    </Container>
+  );
 
   const { name, images, created_at, is_verified } = profile;
 

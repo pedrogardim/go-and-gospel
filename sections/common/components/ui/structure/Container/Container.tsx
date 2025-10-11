@@ -8,7 +8,7 @@ import {
 
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { IconButton } from "@/components/ui/actions/IconButton";
-
+import clsx from "clsx";
 import { useRouter } from "expo-router";
 
 export interface ContainerProps extends SafeAreaViewProps, ScrollViewProps {
@@ -18,16 +18,17 @@ export interface ContainerProps extends SafeAreaViewProps, ScrollViewProps {
   scroll?: boolean;
   style?: any[];
   showBack?: boolean;
+  onBack?: () => void;
   className?: string;
   children?: React.ReactNode;
 }
 
-const BackButton = () => {
+const BackButton = ({ onPress }: { onPress?: () => void }) => {
   const router = useRouter();
 
   return (
-    <View className="p-0 self-start mb-4">
-      <IconButton icon="arrow-left" onPress={router.back} />
+    <View className="p-0 self-start">
+      <IconButton icon="arrow-left" onPress={onPress || router.back} />
     </View>
   );
 };
@@ -40,6 +41,8 @@ const Container: React.FC<ContainerProps> = ({
   style,
   children,
   showBack,
+  onBack,
+  className,
   ...props
 }) => {
   const { top } = useSafeAreaInsets();
@@ -50,7 +53,7 @@ const Container: React.FC<ContainerProps> = ({
 
     return (
       <WrapperComponent
-        className="flex-1 bg-neutral-100"
+        className={clsx("flex-1 bg-neutral-100", className)}
         behavior="height"
         style={[style?.find((e) => e["backgroundColor"])]}
       >
@@ -61,7 +64,7 @@ const Container: React.FC<ContainerProps> = ({
           style={[style?.find((e) => e["backgroundColor"])]}
           {...props}
         >
-          {showBack && <BackButton />}
+          {showBack && <BackButton onPress={onBack} />}
           {children}
         </ScrollViewComponent>
       </WrapperComponent>
@@ -77,9 +80,9 @@ const Container: React.FC<ContainerProps> = ({
   const WrapperComponent = avoidKeyboard ? KeyboardAvoidingView : View;
 
   return (
-    <WrapperComponent className="flex-1 bg-neutral-100" behavior="padding">
-      <ViewComponent style={style} className={"flex-1 bg-neutral-100 p-4 flex"} {...props}>
-        {showBack && <BackButton />}
+    <WrapperComponent className={clsx("flex-1 bg-neutral-100", className)} behavior="padding">
+      <ViewComponent style={style} className="flex-1 bg-neutral-100 p-4 flex" {...props}>
+        {showBack && <BackButton onPress={onBack} />}
         {children}
       </ViewComponent>
     </WrapperComponent>

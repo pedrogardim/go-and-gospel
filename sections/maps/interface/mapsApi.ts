@@ -24,7 +24,12 @@ export const reverseGeocode = async (coords: LatLng) => {
 export const autoComplete = async (input: string) => {
   if (!input || input.length < 3) return [];
   const response = await axios.get("https://maps.googleapis.com/maps/api/place/autocomplete/json", {
-    params: { key, input },
+    params: {
+      key,
+      input,
+      language: "pt",
+      types: "geocode", // Restrict to geographic locations only (no businesses)
+    },
   });
   return response.data.predictions as AutoCompleteResult[];
 };
@@ -35,6 +40,7 @@ export const getPlaceDetails = async (placeId: string) => {
       key,
       placeid: placeId,
       fields: "geometry,address_components",
+      language: "pt",
     },
   });
   return response.data.result;
