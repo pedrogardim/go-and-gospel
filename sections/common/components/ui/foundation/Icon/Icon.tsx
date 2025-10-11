@@ -86,6 +86,7 @@ const Icon: React.FC<IconProps> = ({ style, name, onPress, className }) => {
 
   return (
     <MaterialCommunityIcons
+      className={className}
       onPress={onPress}
       name={name}
       size={flatStyle.fontSize || size}

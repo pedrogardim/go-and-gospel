@@ -64,6 +64,114 @@
       }
     },
     "onboarding": {
+      "progress": "{current} de {total}",
+      "profileType": {
+        "title": "¿Cómo quieres participar?",
+        "subtitle": "Elige la opción que mejor se adapte a ti",
+        "volunteer": {
+          "title": "Quiero Servir",
+          "description": "Ofrece tus habilidades para misiones y ministerios"
+        },
+        "organization": {
+          "title": "Necesito Ayuda",
+          "description": "Encuentra voluntarios para tu ministerio u organización"
+        },
+        "skip": "Decidir después"
+      },
+      "volunteer": {
+        "skills": {
+          "title": "¿Qué sabes hacer?",
+          "subtitle": "Selecciona las áreas donde puedes servir",
+          "label": "Selecciona tus habilidades (hasta 5)"
+        },
+        "location": {
+          "title": "¿Dónde estás?",
+          "label": "Ubicación",
+          "placeholder": "Escribe tu ciudad o dirección",
+          "loading": "Obteniendo tu ubicación...",
+          "city": "Ciudad",
+          "state": "Estado/Provincia",
+          "cityPlaceholder": "ej: Madrid",
+          "statePlaceholder": "ej: Madrid"
+        },
+        "permissions": {
+          "title": "¡Vamos a encontrar misiones para ti!",
+          "subtitle": "Para conectarte con misiones que encajan contigo, necesitaremos dos autorizaciones:",
+          "location": {
+            "title": "Ubicación",
+            "benefit": "Ubicación",
+            "description": "Encuentra misiones a 5 minutos de ti",
+            "denied": {
+              "title": "¡Ups! Sin ubicación...",
+              "message": "Sin ubicación, verás todas las misiones de España. ¿Quieres activarla para ver solo las cercanas?",
+              "settings": "Ir a Configuración",
+              "continue": "Continuar Así"
+            }
+          },
+          "notifications": {
+            "title": "Notificaciones",
+            "benefit": "Avisos en Tiempo Real",
+            "description": "Sé el primero en saber de nuevas misiones",
+            "denied": {
+              "title": "Permiso de Notificación Denegado",
+              "message": "Por favor, habilita las notificaciones en la configuración de tu dispositivo para recibir actualizaciones sobre nuevas oportunidades."
+            }
+          },
+          "motivation": "¡Estás listo para transformar vidas! ✨",
+          "finish": "Comenzar a Servir"
+        }
+      },
+      "organization": {
+        "info": {
+          "title": "Cuéntanos sobre tu organización",
+          "subtitle": "Información básica para empezar",
+          "name": {
+            "label": "Nombre de la Organización",
+            "placeholder": "ej: Iglesia Comunidad Esperanza"
+          },
+          "type": {
+            "label": "Tipo de Organización"
+          },
+          "location": {
+            "title": "¿Dónde estás ubicado?",
+            "label": "Ubicación",
+            "placeholder": "Escribe la dirección de tu organización",
+            "loading": "Obteniendo tu ubicación...",
+            "city": "Ciudad",
+            "state": "Estado/Provincia",
+            "cityPlaceholder": "ej: Buenos Aires",
+            "statePlaceholder": "ej: Buenos Aires"
+          }
+        },
+        "permissions": {
+          "title": "¡Últimos detalles antes de empezar!",
+          "subtitle": "Para conectarte con voluntarios dedicados, necesitaremos dos autorizaciones:",
+          "location": {
+            "title": "Ubicación",
+            "benefit": "Ubicación",
+            "description": "Los voluntarios encuentran tu organización fácilmente",
+            "denied": {
+              "title": "¡Ups! Sin ubicación...",
+              "message": "Sin ubicación, los voluntarios tendrán dificultad para encontrarte. ¿Quieres activarla?",
+              "settings": "Ir a Configuración",
+              "continue": "Continuar Así"
+            }
+          },
+          "notifications": {
+            "title": "Notificaciones",
+            "benefit": "Avisos Instantáneos",
+            "description": "Sabrás cuando los voluntarios se postulen",
+            "denied": {
+              "title": "Permiso de Notificación Denegado",
+              "message": "Por favor, habilita las notificaciones en la configuración de tu dispositivo para recibir actualizaciones sobre nuevas solicitudes."
+            }
+          },
+          "motivation": "¡Listo para hacer la diferencia! 🙌",
+          "welcome": "¡Bienvenido a la familia Ide! 🎉",
+          "message": "Ya puedes crear oportunidades y comenzar a recibir voluntarios",
+          "finish": "Comenzar"
+        }
+      },
       "modal": {
         "subtitle": "«Vayan y hagan discípulos» (Mateo 28:19)",
         "description": "Aquí la fe se convierte en acción. Explora misiones, conéctate con otros creyentes y vive el Evangelio sirviendo. ¡Tu viaje para impactar el mundo comienza ahora!",
@@ -402,13 +510,15 @@
     },
     "action": {
       "next": "Continuar",
+      "continue": "Continuar",
       "cancel": "Cancelar",
       "save": "Guardar",
       "later": "Más tarde",
       "done": "Listo",
       "send": "Enviar",
       "delete": "Eliminar",
-      "back": "Volver"
+      "back": "Volver",
+      "skip": "Saltar por ahora"
     },
     "media": {
       "launchCamera": "Abrir cámara",
@@ -429,7 +539,7 @@
     "home": {
       "header": {
         "login": "Iniciar Sesión",
-        "greeting": "¡Hola, {{name}}!",
+        "greeting": "¡Hola, {name}!",
         "volunteer": "Voluntario",
         "organization": "Organización",
         "newMatches": "¡Nuevas oportunidades para ti!",

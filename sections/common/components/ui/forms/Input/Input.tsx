@@ -43,6 +43,7 @@ const Input: React.FC<InputProps> = ({
   error: globalError,
   control,
   style,
+  className,
   ...props
 }) => {
   const [textInputHeight, setTextInputHeight] = useState(0);
@@ -154,7 +155,7 @@ const Input: React.FC<InputProps> = ({
   });
 
   return (
-    <View style={style}>
+    <View style={style} className={className}>
       {label && <Text className={labelClasses}>{label}</Text>}
 
       <View className={containerClasses}>
