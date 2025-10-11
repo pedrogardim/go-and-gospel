@@ -8,6 +8,24 @@ module.exports = {
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
+      colors: {
+        primary: {
+          DEFAULT: "#1E3A8A",
+          dark: "#1E3A8A",
+        },
+        secondary: {
+          DEFAULT: "#0EA5E9",
+          sky: "#0EA5E9",
+        },
+        accent: {
+          DEFAULT: "#F59E0B",
+          amber: "#F59E0B",
+        },
+        muted: {
+          DEFAULT: "#6B7280",
+          gray: "#6B7280",
+        },
+      },
       fontFamily: {
         light: ["Quicksand_300Light", "sans-serif"],
         regular: ["Quicksand_400Regular", "sans-serif"],

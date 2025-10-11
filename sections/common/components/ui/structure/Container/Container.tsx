@@ -26,12 +26,9 @@ const BackButton = () => {
   const router = useRouter();
 
   return (
-    <IconButton
-      icon="chevron-left"
-      onPress={router.back}
-      size="medium"
-      className="p-0 mr-auto mb-4"
-    />
+    <View className="p-0 self-start mb-4">
+      <IconButton icon="arrow-left" onPress={router.back} />
+    </View>
   );
 };
 

@@ -1,8 +1,7 @@
 import React from "react";
-import { TouchableOpacity, ViewProps } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { Text } from "../../foundation/Text/Text";
 import Icon, { MaterialIconType } from "../../foundation/Icon/Icon";
-
 import clsx from "clsx";
 
 export interface ButtonProps {
@@ -13,7 +12,6 @@ export interface ButtonProps {
   label: string | React.ReactNode | null;
   block?: boolean;
   onPress?: () => void;
-  style?: ViewProps["style"];
   className?: string;
 }
 
@@ -25,92 +23,102 @@ const Button: React.FC<ButtonProps> = ({
   label,
   block = true,
   onPress = () => {},
-  style,
+  className,
 }) => {
-  const containedStyling = {
-    primary: {
-      disabled: "bg-indigo-950",
-      enabled: "bg-indigo-500",
-    },
-    secondary: {
-      disabled: "bg-stone-950",
-      enabled: "border border-indigo-500",
-    },
-    success: {
-      disabled: "bg-lime-950",
-      enabled: "bg-lime-500",
-    },
-    warning: {
-      disabled: "bg-yellow-950",
-      enabled: "bg-yellow-500",
-    },
-    danger: {
-      disabled: "bg-red-950",
-      enabled: "bg-red-500",
-    },
-    text: {
-      disabled: "bg-transparent",
-      enabled: "bg-transparent",
-    },
-  }[variant][disabled ? "disabled" : "enabled"];
+  const buttonClasses = clsx(
+    // Base styles
+    "rounded-full flex justify-center flex-row items-center",
 
-  const containedPaddingStyling = {
-    small: {
-      label: "px-6 py-2",
-      labelIcon: "pl-6 pr-5 py-2",
+    // Block vs inline
+    {
+      "self-stretch": block && label,
+      "self-center": !block || !label,
     },
-    medium: {
-      label: "px-9 py-3",
-      labelIcon: "pl-9 pr-7 py-3",
+
+    // Padding based on size and icon presence
+    {
+      // Small size
+      "px-6 py-2": size === "small" && (!icon || !label),
+      "pl-6 pr-5 py-2": size === "small" && icon && label,
+
+      // Medium size
+      "px-9 py-3": (size === "medium" || size === "large") && (!icon || !label),
+      "pl-9 pr-7 py-3": (size === "medium" || size === "large") && icon && label,
     },
-    large: {
-      label: "px-9 py-3",
-      labelIcon: "pl-9 pr-7 py-3",
+
+    // Background colors - enabled state
+    {
+      "bg-primary": variant === "primary" && !disabled,
+      "border border-primary border-2": variant === "secondary" && !disabled,
+      "bg-lime-500": variant === "success" && !disabled,
+      "bg-yellow-500": variant === "warning" && !disabled,
+      "bg-red-500": variant === "danger" && !disabled,
+      "bg-transparent": variant === "text",
     },
-  }[size][icon && label ? "labelIcon" : "label"];
+
+    // Background colors - disabled state
+    {
+      "bg-primary-dark": variant === "primary" && disabled,
+      "bg-secondary-dark": variant === "secondary" && disabled,
+      "bg-lime-950": variant === "success" && disabled,
+      "bg-yellow-950": variant === "warning" && disabled,
+      "bg-red-950": variant === "danger" && disabled,
+    },
+
+    // Shadow
+    {
+      "shadow-sm": variant !== "text" && variant !== "secondary",
+    },
+
+    // Opacity for disabled
+    {
+      "opacity-60": disabled && variant !== "text",
+    },
+
+    // Custom className
+    className
+  );
+
+  const iconClasses = clsx("text-xl", {
+    "text-white":
+      variant === "primary" ||
+      variant === "success" ||
+      variant === "warning" ||
+      variant === "danger",
+    "text-primary": variant === "secondary",
+    "text-neutral-500": variant === "text",
+  });
+
+  const textClasses = clsx(
+    "font-bold",
+    {
+      "text-base": size === "small" || size === "medium",
+      "text-lg": size === "large",
+    },
+    {
+      "text-white":
+        variant === "primary" ||
+        variant === "success" ||
+        variant === "warning" ||
+        variant === "danger",
+      "text-primary": variant === "secondary",
+      "text-neutral-500": variant === "text",
+    },
+    {
+      "ml-2": icon && label,
+    }
+  );
 
   return (
-    <TouchableOpacity
-      activeOpacity={0.8}
-      onPress={onPress}
-      disabled={disabled}
-      className={clsx(
-        containedStyling,
-        containedPaddingStyling,
-        variant !== "text" && variant !== "secondary" && "shadow-sm",
-        "rounded-lg",
-        "flex justify-center flex-row items-center",
-        block && label ? "self-stretch" : "self-center"
-      )}
-      style={style}
-    >
-      <>
-        {icon && (
-          <Icon
-            name={icon}
-            className={clsx(
-              "text-white text-xl",
-              variant === "secondary" && "text-indigo-500",
-              variant === "text" && "text-neutral-500"
-            )}
-            style={[(style as any[])?.find((e) => e.fontSize || e.color || e.fontFamily)]}
-          />
-        )}
+    <TouchableOpacity activeOpacity={0.8} onPress={onPress} disabled={disabled}>
+      <View className={buttonClasses}>
+        {icon && <Icon name={icon} className={iconClasses} />}
         {label && (
-          <Text
-            className={clsx(
-              "text-base text-white font-bold ml-2",
-              variant === "text" && "text-neutral-500",
-              size === "large" && "text-lg",
-              variant === "secondary" && "text-indigo-500"
-            )}
-            numberOfLines={1}
-            style={[(style as any[])?.find((e) => e.fontSize || e.color || e.fontFamily)]}
-          >
+          <Text className={textClasses} numberOfLines={1}>
             {label}
           </Text>
         )}
-      </>
+      </View>
     </TouchableOpacity>
   );
 };

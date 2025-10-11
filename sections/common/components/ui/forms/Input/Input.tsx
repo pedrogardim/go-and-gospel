@@ -38,12 +38,15 @@ const Input: React.FC<InputProps> = ({
   helperText,
   icon,
   onLayout,
+  onFocus,
+  onBlur,
   error: globalError,
   control,
   style,
   ...props
 }) => {
   const [textInputHeight, setTextInputHeight] = useState(0);
+  const [isFocused, setIsFocused] = useState(false);
 
   const { field, fieldState, formState } =
     control && name
@@ -69,53 +72,100 @@ const Input: React.FC<InputProps> = ({
     onChange && onChange(value);
   };
 
+  const handleFocus = () => {
+    setIsFocused(true);
+    onFocus && onFocus();
+  };
+
+  const handleBlur = () => {
+    setIsFocused(false);
+    field.onBlur();
+    onBlur && onBlur();
+  };
+
+  const labelClasses = clsx("text-xs mb-1 font-medium", {
+    "text-gray-500": !error && !valid,
+    "text-green-600": valid,
+    "text-red-500": error,
+  });
+
+  const containerClasses = clsx(
+    // Base styles
+    "rounded-full flex-row items-center border-2",
+
+    // Border styles
+    // {
+    //   border: !isFocused,
+    //   "border-2": isFocused,
+    // },
+
+    // Border colors
+    {
+      "border-gray-200": disabled && !error,
+      "border-gray-400": !disabled && !error && !valid && !isFocused,
+      "border-primary": isFocused && !valid && !error,
+      "border-green-600": valid && !error,
+      "border-red-500": error,
+    },
+
+    // Background colors
+    {
+      "bg-gray-200": disabled,
+      "bg-white": !disabled,
+    },
+
+    // Textarea specific styles
+    {
+      "h-28 items-start max-h-32": type === "textarea",
+    },
+
+    // Shadow
+    {
+      "shadow-sm": isFocused && !error,
+    }
+  );
+
+  const inputClasses = clsx(
+    // Base styles
+    "font-medium py-3 px-4 w-full",
+
+    // Icon padding
+    {
+      "pl-10": icon,
+    },
+
+    // Text colors
+    {
+      "text-gray-900": !disabled && !error && !valid,
+      "text-gray-500": disabled,
+      "text-green-600": valid,
+      "text-red-600": error,
+    },
+
+    // Textarea specific
+    {
+      "h-full": type === "textarea",
+    }
+  );
+
+  const helperTextClasses = clsx("mt-1 text-xs", {
+    "text-gray-500": !error,
+    "text-red-500": error,
+  });
+
   return (
     <View style={style}>
-      {label && (
-        <Text
-          className={clsx(
-            "text-xs text-gray-500 mb-1 font-medium",
-            valid && "text-green-600",
-            error && "text-red-500"
-          )}
-        >
-          {label}
-        </Text>
-      )}
-      <View
-        className={clsx(
-          "rounded-lg",
-          "border",
-          disabled ? "border-gray-200" : "border-gray-400",
-          "focus:border-indigo-500 focus:shadow-sm focus:border-2",
-          error && "border-danger",
-          "my-[1px] focus:my-[0px]",
-          "flex-row items-center",
-          type === "textarea" && "h-28 items-start max-h-32",
-          valid && "border-green-600",
-          error && "border-red-500",
-          disabled ? "bg-gray-200" : "bg-white"
-        )}
-      >
-        {icon && <Icon name={icon as any} className="absolute left-3" />}
+      {label && <Text className={labelClasses}>{label}</Text>}
+
+      <View className={containerClasses}>
+        {icon && <Icon name={icon as any} className="absolute left-3 text-gray-500" />}
         <TextInput
-          className={clsx(
-            "font-medium",
-            "text-gray-5",
-            disabled && "text-gray-2",
-            "py-3 px-4",
-            icon && "pl-10",
-            "w-full",
-            type === "textarea" && "h-full",
-            valid && "text-green-600",
-            error && "text-red-600",
-            disabled && "text-gray-500"
-          )}
+          className={inputClasses}
           onChangeText={onChangeText}
           value={`${field.value}`}
           multiline={type === "textarea"}
           numberOfLines={type === "textarea" ? 4 : undefined}
-          // placeholderTextColor={theme?.colors?.gray[3]}
+          placeholderTextColor="#9CA3AF"
           underlineColorAndroid="transparent"
           autoCorrect={false}
           spellCheck={false}
@@ -130,18 +180,19 @@ const Input: React.FC<InputProps> = ({
             setTextInputHeight(event.nativeEvent.contentSize.height);
           }}
           style={
-            //Android textarea height workaround
-            Platform.OS === "android" && type === "textarea" && { height: textInputHeight }
+            // Android textarea height workaround
+            Platform.OS === "android" && type === "textarea"
+              ? { height: textInputHeight }
+              : undefined
           }
-          onBlur={field.onBlur}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           {...props}
         />
       </View>
 
       {(helperText || fieldError?.message) && (
-        <Text className={clsx("mt-1 text-xs", "text-gray-2", error && "text-red-500")}>
-          {helperText || fieldError?.message}
-        </Text>
+        <Text className={helperTextClasses}>{helperText || fieldError?.message}</Text>
       )}
     </View>
   );
