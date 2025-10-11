@@ -1,5 +1,12 @@
 export const navigationOptions = [
   {
+    title: "screen.home",
+    url: "/index",
+    icon: "home-outline",
+    activeIcon: "home",
+    key: "index",
+  },
+  {
     title: "screen.explore",
     url: "/explore",
     icon: "compass-outline",

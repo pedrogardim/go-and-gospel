@@ -23,10 +23,31 @@
         "forgotPassword": "Esqueceu sua senha?",
         "resetPassword": "Redefinir Senha"
       },
+      "login": {
+        "subtitle": "Bem-vindo!",
+        "description": "Crie sua conta em segundos e encontre oportunidades missionárias perto de você."
+      },
+      "emailOtp": {
+        "sendCode": "Enviar código",
+        "codeSentTo": "Código enviado para",
+        "enterCode": "Código de verificação",
+        "resendCode": "Reenviar código",
+        "changeEmail": "Alterar e-mail",
+        "instructions": {
+          "email": "Digite seu e-mail e enviaremos um código de verificação para você fazer login ou criar sua conta automaticamente.",
+          "code": "Digite o código de 6 dígitos que enviamos para seu e-mail. Se não receber em alguns minutos, verifique sua pasta de spam."
+        },
+        "feedback": {
+          "codeSentSuccess": "Código enviado com sucesso!",
+          "verifyingCode": "Verificando código...",
+          "codeVerifiedSuccess": "Código verificado com sucesso!"
+        }
+      },
       "messages": {
         "dontHaveAccount": "Não tem uma conta?",
         "forgotPassword": "Esqueceu sua senha?",
-        "googleSignIn": "Entrar com o Google"
+        "googleSignIn": "Entrar com o Google",
+        "emailSignIn": "Entrar com Email"
       },
       "resetPassword": {
         "enterEmail": "Digite seu e-mail e enviaremos um link para redefinir sua senha",
@@ -399,10 +420,80 @@
       "notMinistry": "Você precisa ser um ministério para fazer isso"
     },
     "screen": {
+      "home": "Início",
       "explore": "Início",
       "applications": "Candidaturas",
       "profile": "Perfil",
       "opportunities": "Oportunidades"
+    },
+    "home": {
+      "header": {
+        "login": "Entrar",
+        "greeting": "Olá, {{name}}!",
+        "volunteer": "Voluntário",
+        "organization": "Organização",
+        "newMatches": "Novas oportunidades para você!",
+        "notifications": "Notificações",
+        "messages": "Mensagens",
+        "profile": "Perfil"
+      },
+      "banner": {
+        "discover": "Descubra oportunidades missionárias perto de você",
+        "signupFree": "Cadastre-se grátis",
+        "seeMore": "Quer ver mais?",
+        "signupDescription": "Cadastre-se para descobrir todas as oportunidades",
+        "createAccount": "Criar Conta"
+      },
+      "filters": {
+        "upcoming": "Próximas",
+        "urgent": "Urgentes",
+        "favorites": "Favoritas",
+        "in": "Em"
+      },
+      "metrics": {
+        "activeOpportunities": "Oportunidades Ativas",
+        "pendingApplications": "Candidaturas Pendentes",
+        "volunteersToday": "Voluntários Hoje",
+        "impactHoursMonth": "Horas de Impacto (Mês)"
+      },
+      "card": {
+        "signupToView": "Cadastre-se para ver",
+        "signupToApply": "Cadastre-se para candidatar",
+        "mission": "Missão",
+        "fromYou": "de você",
+        "apply": "Candidatar-se",
+        "highMatch": "Alto Match",
+        "unfavorite": "Remover dos favoritos",
+        "favorite": "Favorito",
+        "share": "Compartilhar",
+        "active": "Ativa",
+        "inactive": "Inativa",
+        "applicants": "Candidatos",
+        "new": "novos",
+        "filled": "preenchidos",
+        "viewApplicants": "Ver Candidatos",
+        "edit": "Editar",
+        "pause": "Pausar",
+        "candidatesList": "A lista de candidatos apareceria aqui",
+        "dateNotSet": "Data a definir"
+      },
+      "empty": {
+        "visitor": {
+          "title": "Descubra oportunidades missionárias",
+          "subtitle": "Cadastre-se para ver oportunidades perto de você",
+          "action": "Cadastrar"
+        },
+        "volunteer": {
+          "title": "Sem oportunidades agora",
+          "subtitle": "Tente ajustar suas habilidades ou localização",
+          "action": "Atualizar Perfil"
+        },
+        "organization": {
+          "title": "Sem oportunidades ativas",
+          "subtitle": "Crie sua primeira oportunidade",
+          "action": "Criar Oportunidade"
+        }
+      }
     },
     "noResults": {
       "opportunities": {

@@ -23,10 +23,31 @@
         "forgotPassword": "Forgot your password?",
         "resetPassword": "Reset Password"
       },
+      "login": {
+        "subtitle": "Welcome!",
+        "description": "Create your account in seconds and find missionary opportunities near you."
+      },
+      "emailOtp": {
+        "sendCode": "Send code",
+        "codeSentTo": "Code sent to",
+        "enterCode": "Verification code",
+        "resendCode": "Resend code",
+        "changeEmail": "Change email",
+        "instructions": {
+          "email": "Enter your email and we'll send you a verification code to log in or automatically create your account.",
+          "code": "Enter the 6-digit code we sent to your email. If you don't receive it within a few minutes, check your spam folder."
+        },
+        "feedback": {
+          "codeSentSuccess": "Code sent successfully!",
+          "verifyingCode": "Verifying code...",
+          "codeVerifiedSuccess": "Code verified successfully!"
+        }
+      },
       "messages": {
         "dontHaveAccount": "Don't have an account?",
         "forgotPassword": "Forgot your password?",
-        "googleSignIn": "Sign in with Google"
+        "googleSignIn": "Sign in with Google",
+        "emailSignIn": "Sign in with Email"
       },
       "resetPassword": {
         "enterEmail": "Enter your email address and we will send you a link to reset your password",
@@ -401,10 +422,80 @@
       "notMinistry": "You have to be a ministry to do this"
     },
     "screen": {
+      "home": "Home",
       "explore": "Home",
       "applications": "Applications",
       "profile": "Profile",
       "opportunities": "Opportunities"
+    },
+    "home": {
+      "header": {
+        "login": "Login",
+        "greeting": "Hello, {{name}}!",
+        "volunteer": "Volunteer",
+        "organization": "Organization",
+        "newMatches": "New opportunities for you!",
+        "notifications": "Notifications",
+        "messages": "Messages",
+        "profile": "Profile"
+      },
+      "banner": {
+        "discover": "Discover missionary opportunities near you",
+        "signupFree": "Sign up for free",
+        "seeMore": "Want to see more?",
+        "signupDescription": "Sign up to discover all opportunities",
+        "createAccount": "Create Account"
+      },
+      "filters": {
+        "upcoming": "Upcoming",
+        "urgent": "Urgent",
+        "favorites": "Favorites",
+        "in": "In"
+      },
+      "metrics": {
+        "activeOpportunities": "Active Opportunities",
+        "pendingApplications": "Pending Applications",
+        "volunteersToday": "Volunteers Today",
+        "impactHoursMonth": "Impact Hours (Month)"
+      },
+      "card": {
+        "signupToView": "Sign up to view",
+        "signupToApply": "Sign up to apply",
+        "mission": "Mission",
+        "fromYou": "from you",
+        "apply": "Apply",
+        "highMatch": "High Match",
+        "unfavorite": "Unfavorite",
+        "favorite": "Favorite",
+        "share": "Share",
+        "active": "Active",
+        "inactive": "Inactive",
+        "applicants": "Applicants",
+        "new": "new",
+        "filled": "filled",
+        "viewApplicants": "View Applicants",
+        "edit": "Edit",
+        "pause": "Pause",
+        "candidatesList": "Candidates list would appear here",
+        "dateNotSet": "Date TBD"
+      },
+      "empty": {
+        "visitor": {
+          "title": "Discover missionary opportunities",
+          "subtitle": "Sign up to see opportunities near you",
+          "action": "Sign Up"
+        },
+        "volunteer": {
+          "title": "No opportunities right now",
+          "subtitle": "Try adjusting your skills or location",
+          "action": "Update Profile"
+        },
+        "organization": {
+          "title": "No active opportunities",
+          "subtitle": "Create your first opportunity",
+          "action": "Create Opportunity"
+        }
+      }
     },
     "noResults": {
       "missions": {

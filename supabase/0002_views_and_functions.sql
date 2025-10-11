@@ -57,7 +57,8 @@ RETURNS TABLE (
     contact_phone text,
     created_at timestamp with time zone,
     updated_at timestamp with time zone,
-    distance double precision
+    distance double precision,
+    profiles_organizations jsonb
 )
 LANGUAGE plpgsql
 AS $$
@@ -69,8 +70,8 @@ BEGIN
         o.title,
         o.description,
         o.location_address,
-        ST_Y(o.location_geography::geometry) as lat,
-        ST_X(o.location_geography::geometry) as long,
+        gis.ST_Y(o.location_geography::gis.geometry) as lat,
+        gis.ST_X(o.location_geography::gis.geometry) as long,
         o.requirements,
         o.start_date,
         o.end_date,
@@ -87,21 +88,31 @@ BEGIN
         o.updated_at,
         CASE 
             WHEN p_lat IS NOT NULL AND p_long IS NOT NULL THEN
-                ST_Distance(
+                gis.ST_Distance(
                     o.location_geography,
-                    ST_SetSRID(ST_MakePoint(p_long, p_lat), 4326)::geography
+                    gis.ST_SetSRID(gis.ST_MakePoint(p_long, p_lat), 4326)::gis.geography
                 ) / 1000.0
             ELSE NULL
-        END as distance
+        END as distance,
+        jsonb_build_object(
+            'user_id', po.user_id,
+            'org_name', po.org_name,
+            'photo_url', po.photo_url,
+            'is_verified', po.is_verified,
+            'website', po.website,
+            'description', po.description,
+            'location_address', po.location_address
+        ) as profiles_organizations
     FROM public.opportunities o
+    LEFT JOIN public.profiles_organizations po ON o.org_user_id = po.user_id
     WHERE o.approved = true
         AND o.active = true
         AND (p_max_distance IS NULL 
             OR p_lat IS NULL 
             OR p_long IS NULL
-            OR ST_DWithin(
+            OR gis.ST_DWithin(
                 o.location_geography,
-                ST_SetSRID(ST_MakePoint(p_long, p_lat), 4326)::geography,
+                gis.ST_SetSRID(gis.ST_MakePoint(p_long, p_lat), 4326)::gis.geography,
                 p_max_distance * 1000
             ))
         AND (p_requirements IS NULL 
@@ -111,9 +122,9 @@ BEGIN
     ORDER BY 
         CASE 
             WHEN p_lat IS NOT NULL AND p_long IS NOT NULL THEN
-                ST_Distance(
+                gis.ST_Distance(
                     o.location_geography,
-                    ST_SetSRID(ST_MakePoint(p_long, p_lat), 4326)::geography
+                    gis.ST_SetSRID(gis.ST_MakePoint(p_long, p_lat), 4326)::gis.geography
                 )
             ELSE 0
         END;
@@ -148,7 +159,8 @@ RETURNS TABLE (
     contact_email text,
     contact_phone text,
     created_at timestamp with time zone,
-    updated_at timestamp with time zone
+    updated_at timestamp with time zone,
+    profiles_organizations jsonb
 )
 LANGUAGE plpgsql
 AS $$
@@ -160,8 +172,8 @@ BEGIN
         o.title,
         o.description,
         o.location_address,
-        ST_Y(o.location_geography::geometry) as lat,
-        ST_X(o.location_geography::geometry) as long,
+        gis.ST_Y(o.location_geography::gis.geometry) as lat,
+        gis.ST_X(o.location_geography::gis.geometry) as long,
         o.requirements,
         o.start_date,
         o.end_date,
@@ -175,13 +187,23 @@ BEGIN
         o.contact_email,
         o.contact_phone,
         o.created_at,
-        o.updated_at
+        o.updated_at,
+        jsonb_build_object(
+            'user_id', po.user_id,
+            'org_name', po.org_name,
+            'photo_url', po.photo_url,
+            'is_verified', po.is_verified,
+            'website', po.website,
+            'description', po.description,
+            'location_address', po.location_address
+        ) as profiles_organizations
     FROM public.opportunities o
+    LEFT JOIN public.profiles_organizations po ON o.org_user_id = po.user_id
     WHERE o.approved = true
         AND o.active = true
-        AND ST_Within(
-            o.location_geography::geometry,
-            ST_MakeEnvelope(min_long, min_lat, max_long, max_lat, 4326)
+        AND gis.ST_Within(
+            o.location_geography::gis.geometry,
+            gis.ST_MakeEnvelope(min_long, min_lat, max_long, max_lat, 4326)
         );
 END;
 $$;

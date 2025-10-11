@@ -1,0 +1,15 @@
+import { Opportunity } from "@/opportunity/domain/Opportunity";
+
+export type OpportunityVariant = "visitor" | "volunteer" | "organization";
+
+export interface OpportunityFeedCardProps {
+  opportunity: Opportunity;
+  variant: OpportunityVariant;
+  matchScore?: number;
+  onFavorite?: (opportunityId: string) => void;
+  onApply?: (opportunityId: string) => void;
+  isFavorited?: boolean;
+  applicantsCount?: number;
+  newApplicantsCount?: number;
+  className?: string;
+}

@@ -12,14 +12,12 @@ export class OpportunityRepository extends Repository<Opportunity> {
 
   // Apply filters and location
   exploreOpportunities = async (input: ExploreFiltersInput): Promise<Opportunity[]> => {
-    const { data, error } = await this.client
-      .rpc("explore_opportunities", {
-        p_lat: input.lat,
-        p_long: input.long,
-        p_max_distance: input.distance,
-        p_requirements: input.interests,
-      })
-      .select("*,profiles_organizations!org_user_id(*)");
+    const { data, error } = await this.client.rpc("explore_opportunities", {
+      p_lat: input.lat,
+      p_long: input.long,
+      p_max_distance: input.distance,
+      p_requirements: input.interests,
+    });
     if (error) throw error;
     return data as Opportunity[];
   };
@@ -52,5 +50,3 @@ export class OpportunityRepository extends Repository<Opportunity> {
     return await this.get(listOpportunityFilters, select);
   };
 }
-
-

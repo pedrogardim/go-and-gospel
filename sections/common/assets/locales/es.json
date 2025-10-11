@@ -23,10 +23,31 @@
         "forgotPassword": "¿Olvidaste tu contraseña?",
         "resetPassword": "Restablecer contraseña"
       },
+      "login": {
+        "subtitle": "¡Bienvenido!",
+        "description": "Crea tu cuenta en segundos y encuentra oportunidades misioneras cerca de ti."
+      },
+      "emailOtp": {
+        "sendCode": "Enviar código",
+        "codeSentTo": "Código enviado a",
+        "enterCode": "Código de verificación",
+        "resendCode": "Reenviar código",
+        "changeEmail": "Cambiar email",
+        "instructions": {
+          "email": "Ingresa tu email y te enviaremos un código de verificación para iniciar sesión o crear tu cuenta automáticamente.",
+          "code": "Ingresa el código de 6 dígitos que enviamos a tu email. Si no lo recibes en unos minutos, revisa tu carpeta de spam."
+        },
+        "feedback": {
+          "codeSentSuccess": "¡Código enviado con éxito!",
+          "verifyingCode": "Verificando código...",
+          "codeVerifiedSuccess": "¡Código verificado con éxito!"
+        }
+      },
       "messages": {
         "dontHaveAccount": "¿No tienes una cuenta?",
         "forgotPassword": "¿Olvidaste tu contraseña?",
-        "googleSignIn": "Continuar con Google"
+        "googleSignIn": "Continuar con Google",
+        "emailSignIn": "Continuar con Email"
       },
       "resetPassword": {
         "enterEmail": "Introduce tu dirección de correo electrónico y te enviaremos un enlace para restablecer tu contraseña",
@@ -399,10 +420,80 @@
       "notMinistry": "Tienes que ser un ministerio para hacer esto"
     },
     "screen": {
+      "home": "Inicio",
       "explore": "Inicio",
       "applications": "Postulaciones",
       "profile": "Perfil",
       "opportunities": "Oportunidades"
+    },
+    "home": {
+      "header": {
+        "login": "Iniciar Sesión",
+        "greeting": "¡Hola, {{name}}!",
+        "volunteer": "Voluntario",
+        "organization": "Organización",
+        "newMatches": "¡Nuevas oportunidades para ti!",
+        "notifications": "Notificaciones",
+        "messages": "Mensajes",
+        "profile": "Perfil"
+      },
+      "banner": {
+        "discover": "Descubre oportunidades misioneras cerca de ti",
+        "signupFree": "Regístrate gratis",
+        "seeMore": "¿Quieres ver más?",
+        "signupDescription": "Regístrate para descubrir todas las oportunidades",
+        "createAccount": "Crear Cuenta"
+      },
+      "filters": {
+        "upcoming": "Próximas",
+        "urgent": "Urgentes",
+        "favorites": "Favoritas",
+        "in": "En"
+      },
+      "metrics": {
+        "activeOpportunities": "Oportunidades Activas",
+        "pendingApplications": "Solicitudes Pendientes",
+        "volunteersToday": "Voluntarios Hoy",
+        "impactHoursMonth": "Horas de Impacto (Mes)"
+      },
+      "card": {
+        "signupToView": "Regístrate para ver",
+        "signupToApply": "Regístrate para aplicar",
+        "mission": "Misión",
+        "fromYou": "de ti",
+        "apply": "Aplicar",
+        "highMatch": "Alta Compatibilidad",
+        "unfavorite": "Quitar de favoritos",
+        "favorite": "Favorito",
+        "share": "Compartir",
+        "active": "Activa",
+        "inactive": "Inactiva",
+        "applicants": "Solicitantes",
+        "new": "nuevos",
+        "filled": "cubiertos",
+        "viewApplicants": "Ver Solicitantes",
+        "edit": "Editar",
+        "pause": "Pausar",
+        "candidatesList": "La lista de candidatos aparecería aquí",
+        "dateNotSet": "Fecha por determinar"
+      },
+      "empty": {
+        "visitor": {
+          "title": "Descubre oportunidades misioneras",
+          "subtitle": "Regístrate para ver oportunidades cerca de ti",
+          "action": "Registrarse"
+        },
+        "volunteer": {
+          "title": "No hay oportunidades ahora mismo",
+          "subtitle": "Intenta ajustar tus habilidades o ubicación",
+          "action": "Actualizar Perfil"
+        },
+        "organization": {
+          "title": "Sin oportunidades activas",
+          "subtitle": "Crea tu primera oportunidad",
+          "action": "Crear Oportunidad"
+        }
+      }
     },
     "noResults": {
       "opportunities": {

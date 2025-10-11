@@ -1,8 +1,6 @@
-import React, { useMemo } from "react";
-import { TouchableOpacity, StyleSheet } from "react-native";
+import React from "react";
+import { TouchableOpacity } from "react-native";
 import Icon, { MaterialIconType } from "../../foundation/Icon/Icon";
-import colors from "tailwindcss/colors";
-
 import clsx from "clsx";
 
 export interface IconButtonProps {
@@ -11,7 +9,6 @@ export interface IconButtonProps {
   disabled?: boolean;
   icon: MaterialIconType;
   onPress?: () => void;
-  style?: any[];
   className?: string;
 }
 
@@ -21,94 +18,70 @@ const IconButton: React.FC<IconButtonProps> = ({
   disabled = false,
   icon,
   onPress = () => {},
-  style,
   className,
 }) => {
-  const variantStyles = useMemo(() => {
-    const bgColors = {
-      primary: {
-        disabled: colors.neutral[400],
-        enabled: colors.indigo[500],
-      },
-      secondary: {
-        disabled: colors.stone[950],
-        enabled: colors.stone[500],
-      },
-      success: {
-        disabled: colors.lime[950],
-        enabled: colors.lime[500],
-      },
-      warning: {
-        disabled: colors.yellow[950],
-        enabled: colors.yellow[500],
-      },
-      danger: {
-        disabled: colors.red[950],
-        enabled: colors.red[500],
-      },
-      transparent: {
-        disabled: "transparent",
-        enabled: "transparent",
-      },
-    };
+  const buttonClasses = clsx(
+    // Base styles
+    "rounded-full aspect-square flex justify-center items-center self-center",
+    // Size variants
+    {
+      "w-12 h-12": size === "small" && variant !== "transparent",
+      "w-14 h-14": size === "medium" && variant !== "transparent",
+      "w-8 h-8": variant === "transparent",
+    },
+    // Background color variants - enabled
+    {
+      "bg-indigo-500": variant === "primary" && !disabled,
+      "bg-stone-500": variant === "secondary" && !disabled,
+      "bg-lime-500": variant === "success" && !disabled,
+      "bg-yellow-500": variant === "warning" && !disabled,
+      "bg-red-500": variant === "danger" && !disabled,
+      "bg-transparent": variant === "transparent",
+    },
+    // Background color variants - disabled
+    {
+      "bg-neutral-400": variant === "primary" && disabled,
+      "bg-stone-950": variant === "secondary" && disabled,
+      "bg-lime-950": variant === "success" && disabled,
+      "bg-yellow-950": variant === "warning" && disabled,
+      "bg-red-950": variant === "danger" && disabled,
+    },
+    // Shadow for non-transparent and non-secondary variants
+    {
+      "shadow-sm": variant !== "transparent" && variant !== "secondary",
+    },
+    // Opacity for disabled state
+    {
+      "opacity-50": disabled && variant !== "transparent",
+    },
+    // Custom className
+    className
+  );
 
-    const sizeValues = {
-      small: { width: 48, height: 48 },
-      medium: { width: 56, height: 56 },
-    };
-
-    return {
-      backgroundColor: bgColors[variant][disabled ? "disabled" : "enabled"],
-      ...(variant !== "transparent" ? sizeValues[size] : { width: 32, height: 32 }),
-    };
-  }, [variant, size, disabled]);
-
-  const shadowStyle = useMemo(() => {
-    if (variant !== "transparent" && variant !== "secondary") {
-      return {
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 2,
-        elevation: 2,
-      };
+  const iconClasses = clsx(
+    // Size classes
+    size === "medium" ? "text-3xl" : "text-2xl",
+    // Color classes
+    {
+      "text-white":
+        (variant === "primary" && !disabled) ||
+        (variant === "success" && !disabled) ||
+        (variant === "warning" && !disabled) ||
+        (variant === "danger" && !disabled),
+      "text-gray-700": variant === "secondary" || variant === "transparent",
     }
-    return {};
-  }, [variant]);
-
-  const flatStyle = useMemo(() => {
-    if (!style) return {};
-    return StyleSheet.flatten(style as any);
-  }, [style]);
+  );
 
   return (
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
       activeOpacity={0.6}
-      style={[styles.button, variantStyles, shadowStyle, flatStyle]}
-      className={className}
+      className={buttonClasses}
     >
-      <Icon
-        name={icon}
-        className={clsx(
-          size === "medium" ? "text-3xl" : "text-2xl",
-          variant === "primary" && "text-white"
-        )}
-      />
+      <Icon name={icon} className={iconClasses} />
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  button: {
-    borderRadius: 9999,
-    aspectRatio: 1,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-  },
-});
 
 export default IconButton;
