@@ -1,11 +1,12 @@
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { Text } from "../../foundation/Text/Text";
 import Icon, { MaterialIconType } from "../../foundation/Icon/Icon";
 import clsx from "clsx";
 
 export interface ButtonProps {
-  variant?: "primary" | "secondary" | "success" | "warning" | "danger" | "text";
+  variant?: "primary" | "secondary" | "success" | "warning" | "danger" | "text" | "gradient";
   size?: "medium" | "small" | "large";
   disabled?: boolean;
   icon?: MaterialIconType | null;
@@ -13,6 +14,11 @@ export interface ButtonProps {
   block?: boolean;
   onPress?: () => void;
   className?: string;
+  /** Gradient colors (only used when variant="gradient"). Default: blue gradient */
+  gradientColors?: string[];
+  /** Gradient direction. Default: horizontal left to right */
+  gradientStart?: { x: number; y: number };
+  gradientEnd?: { x: number; y: number };
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -24,6 +30,9 @@ const Button: React.FC<ButtonProps> = ({
   block = true,
   onPress = () => {},
   className,
+  gradientColors = ["#0EA5E9", "#1E3A8A"],
+  gradientStart = { x: 0, y: -1 },
+  gradientEnd = { x: 0, y: 1 },
 }) => {
   const buttonClasses = clsx(
     // Base styles
@@ -53,7 +62,7 @@ const Button: React.FC<ButtonProps> = ({
       "bg-lime-500": variant === "success" && !disabled,
       "bg-yellow-500": variant === "warning" && !disabled,
       "bg-red-500": variant === "danger" && !disabled,
-      "bg-transparent": variant === "text",
+      "bg-transparent": variant === "text" || variant === "gradient",
     },
 
     // Background colors - disabled state
@@ -67,7 +76,7 @@ const Button: React.FC<ButtonProps> = ({
 
     // Shadow
     {
-      "shadow-sm": variant !== "text" && variant !== "secondary",
+      "shadow-sm": variant !== "text" && variant !== "secondary" && variant !== "gradient",
     },
 
     // Opacity for disabled
@@ -84,7 +93,8 @@ const Button: React.FC<ButtonProps> = ({
       variant === "primary" ||
       variant === "success" ||
       variant === "warning" ||
-      variant === "danger",
+      variant === "danger" ||
+      variant === "gradient",
     "text-primary": variant === "secondary",
     "text-neutral-500": variant === "text",
   });
@@ -100,7 +110,8 @@ const Button: React.FC<ButtonProps> = ({
         variant === "primary" ||
         variant === "success" ||
         variant === "warning" ||
-        variant === "danger",
+        variant === "danger" ||
+        variant === "gradient",
       "text-primary": variant === "secondary",
       "text-neutral-500": variant === "text",
     },
@@ -109,16 +120,41 @@ const Button: React.FC<ButtonProps> = ({
     }
   );
 
+  // Render gradient button
+  if (variant === "gradient" && !disabled) {
+    return (
+      <TouchableOpacity activeOpacity={0.8} onPress={onPress} disabled={disabled}>
+        <LinearGradient
+          colors={gradientColors}
+          start={gradientStart}
+          end={gradientEnd}
+          className={clsx(buttonClasses, "shadow-lg")}
+        >
+          {icon && <Icon name={icon} className={iconClasses} />}
+          {label && (
+            <Text className={textClasses} numberOfLines={1}>
+              {label}
+            </Text>
+          )}
+        </LinearGradient>
+      </TouchableOpacity>
+    );
+  }
+
+  // Render standard button
   return (
-    <TouchableOpacity activeOpacity={0.8} onPress={onPress} disabled={disabled}>
-      <View className={buttonClasses}>
-        {icon && <Icon name={icon} className={iconClasses} />}
-        {label && (
-          <Text className={textClasses} numberOfLines={1}>
-            {label}
-          </Text>
-        )}
-      </View>
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={onPress}
+      disabled={disabled}
+      className={buttonClasses}
+    >
+      {icon && <Icon name={icon} className={iconClasses} />}
+      {label && (
+        <Text className={textClasses} numberOfLines={1}>
+          {label}
+        </Text>
+      )}
     </TouchableOpacity>
   );
 };

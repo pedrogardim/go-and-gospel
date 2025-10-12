@@ -33,7 +33,7 @@ const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
   // Handlers
   const handlePress = useCallback(() => {
     if (variant === "visitor") {
-      return; // Show signup modal or limit interaction
+      //   return; // Show signup modal or limit interaction
     }
     router.push(`/opportunity/${opportunity.id}`);
   }, [variant, router, opportunity.id]);

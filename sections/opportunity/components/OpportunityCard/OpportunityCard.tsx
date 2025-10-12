@@ -3,10 +3,11 @@ import { TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { capitalize } from "lodash";
 import dayjs from "dayjs";
+import colors from "tailwindcss/colors";
 
 import { Icon, Text, Image, TagCloud } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useTranslation } from "react-i18next";
 
 interface OpportunityCardProps {
@@ -17,6 +18,7 @@ interface OpportunityCardProps {
 const OpportunityCard: React.FC<OpportunityCardProps> = ({ opportunity, className }) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const { skills } = useVolunteerSkills();
 
   const handlePress = () => {
     router.push(`/opportunity/${opportunity.id}`);
@@ -75,12 +77,20 @@ const OpportunityCard: React.FC<OpportunityCardProps> = ({ opportunity, classNam
         <TagCloud
           compact
           allSelected
-          options={requirements.slice(0, 3).map((requirement) => ({
-            label: t(`opportunity.types.${requirement}`),
-            value: requirement,
-            color: opportunityTypes[requirement].color,
-            icon: opportunityTypes[requirement].icon,
-          }))}
+          options={requirements
+            .slice(0, 3)
+            .map((reqId) => {
+              const skill = skills.find((s) => s.id === reqId);
+              return skill
+                ? {
+                    label: skill.skill_name,
+                    value: reqId.toString(),
+                    color: skill.color as keyof typeof colors,
+                    icon: skill.icon,
+                  }
+                : null;
+            })
+            .filter((item): item is NonNullable<typeof item> => item !== null)}
         />
       </View>
     </TouchableOpacity>

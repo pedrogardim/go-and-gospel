@@ -25,6 +25,38 @@ export class ApplicationRepository extends Repository<Application> {
 
     return data as unknown as Application[];
   };
+
+  getByOpportunityId = async (opportunityId: string): Promise<Application[]> => {
+    const query = this.client
+      .from<string, Application>(this.tableName)
+      .select(`*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name, user_id)`)
+      .eq("opportunity_id", opportunityId)
+      .neq("status", ApplicationStatus.Denied)
+      .order("applied_at", { ascending: false });
+
+    const { data, error } = await query;
+
+    if (error) throw error;
+
+    return data as unknown as Application[];
+  };
+
+  getUserApplicationForOpportunity = async (
+    userId: string,
+    opportunityId: string
+  ): Promise<Application | null> => {
+    const query = this.client
+      .from<string, Application>(this.tableName)
+      .select("*")
+      .eq("user_id", userId)
+      .eq("opportunity_id", opportunityId)
+      .neq("status", ApplicationStatus.Denied)
+      .single();
+
+    const { data, error } = await query;
+
+    if (error && error.code !== "PGRST116") throw error;
+
+    return data as unknown as Application | null;
+  };
 }
-
-

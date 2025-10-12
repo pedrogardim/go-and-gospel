@@ -2,10 +2,11 @@ import { TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
+import colors from "tailwindcss/colors";
 
 import { TagCloud, UserPhoto, Text } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 
 type OpportunitySheetTitleProps = {
   opportunity: Opportunity;
@@ -15,6 +16,7 @@ type OpportunitySheetTitleProps = {
 export const OpportunitySheetTitle = ({ opportunity, position }: OpportunitySheetTitleProps) => {
   const router = useRouter();
   const { t } = useTranslation();
+  const { skills } = useVolunteerSkills();
   const { title, requirements, profiles_organizations } = opportunity;
 
   return (
@@ -46,12 +48,19 @@ export const OpportunitySheetTitle = ({ opportunity, position }: OpportunityShee
               className="max-h-5 overflow-hidden"
               allSelected
               compact
-              options={requirements.map((requirement) => ({
-                label: t(`opportunity.types.${requirement}`),
-                value: requirement,
-                color: opportunityTypes[requirement].color,
-                icon: opportunityTypes[requirement].icon,
-              }))}
+              options={requirements
+                .map((reqId) => {
+                  const skill = skills.find((s) => s.id === reqId);
+                  return skill
+                    ? {
+                        label: skill.skill_name,
+                        value: reqId.toString(),
+                        color: skill.color as keyof typeof colors,
+                        icon: skill.icon,
+                      }
+                    : null;
+                })
+                .filter((item): item is NonNullable<typeof item> => item !== null)}
             />
           </Animated.View>
         )}

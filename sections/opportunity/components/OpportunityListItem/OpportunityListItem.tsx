@@ -4,10 +4,11 @@ import { ScrollView, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { capitalize } from "lodash";
 import clsx from "clsx";
+import colors from "tailwindcss/colors";
 
 import { Icon, Text, Image, TagCloud, MaterialIconType } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useTranslation } from "react-i18next";
 import { getLocation } from "@/maps/utils/location";
 import { haversineDistance } from "@/maps/utils/distance";
@@ -24,6 +25,7 @@ const OpportunityListItem: React.FC<OpportunityListItemProps> = ({ opportunity, 
   const router = useRouter();
   const { t } = useTranslation();
   const { user } = useUserStore();
+  const { skills } = useVolunteerSkills();
 
   const [distance, setDistance] = React.useState<number | null>(null);
 
@@ -107,12 +109,19 @@ const OpportunityListItem: React.FC<OpportunityListItemProps> = ({ opportunity, 
               <TagCloud
                 compact
                 allSelected
-                options={requirements.map((requirement) => ({
-                  label: t(`opportunity.types.${requirement}`),
-                  value: requirement,
-                  color: opportunityTypes[requirement].color,
-                  icon: opportunityTypes[requirement].icon,
-                }))}
+                options={requirements
+                  .map((reqId) => {
+                    const skill = skills.find((s) => s.id === reqId);
+                    return skill
+                      ? {
+                          label: skill.skill_name,
+                          value: reqId.toString(),
+                          color: skill.color as keyof typeof colors,
+                          icon: skill.icon,
+                        }
+                      : null;
+                  })
+                  .filter((item): item is NonNullable<typeof item> => item !== null)}
               />
             </ScrollView>
             {!!statusIcon && user.id === opportunity.org_user_id && (
