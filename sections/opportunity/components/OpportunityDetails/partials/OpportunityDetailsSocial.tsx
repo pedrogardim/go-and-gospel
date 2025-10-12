@@ -47,7 +47,7 @@ export const OpportunityDetailsSocial = ({ applications }: OpportunityDetailsSoc
   const message = getSmartMessage();
 
   return (
-    <View className="my-4">
+    <View className="my-2">
       <View
         className={`${message.bg} rounded-lg p-3`}
         style={{ borderLeftWidth: 4, borderLeftColor: message.borderColor }}

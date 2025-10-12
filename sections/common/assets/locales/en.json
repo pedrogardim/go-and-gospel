@@ -368,7 +368,7 @@
           "time": "Time",
           "spots": "Spots"
         },
-        "organization": "Organization",
+        "createdBy": "Created by",
         "fromYou": "from you",
         "today": "Today",
         "noDate": "Flexible date",

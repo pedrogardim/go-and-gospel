@@ -367,7 +367,7 @@
           "time": "Horário",
           "spots": "Vagas"
         },
-        "organization": "Organização",
+        "createdBy": "Criado por",
         "fromYou": "de você",
         "today": "Hoje",
         "noDate": "Data flexível",
