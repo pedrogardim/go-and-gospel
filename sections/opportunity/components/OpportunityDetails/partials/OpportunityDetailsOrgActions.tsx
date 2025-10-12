@@ -63,7 +63,7 @@ export const OpportunityDetailsOrgActions = ({
   const smartMessage = getSmartMessage();
 
   return (
-    <View className="my-4">
+    <View className="my-2">
       {/* Button Hierarchy - Buttons FIRST */}
       <View className="gap-y-3 mb-4">
         {/* Primary CTA - Full Width */}

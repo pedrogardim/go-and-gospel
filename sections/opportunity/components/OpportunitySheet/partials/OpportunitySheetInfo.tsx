@@ -20,7 +20,7 @@ export const OpportunitySheetInfo = ({ opportunity }: OpportunitySheetInfoProps)
     <View className="mb-4">
       {/* Requirements Tags */}
       <TagCloud
-        className="w-full mb-4"
+        className="w-full mb-2"
         allSelected
         options={requirements
           .map((reqId) => {

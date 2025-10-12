@@ -50,9 +50,8 @@ export const OpportunityDetailsHeader = ({
           onPress={() => router.push(`/profile/${profiles_organizations?.user_id}`)}
           className="flex-row items-center"
         >
-          <Icon name="domain" className="text-neutral-500 text-base mr-1.5" />
           <Text className="text-sm text-neutral-600 font-normal mr-1">
-            {t("opportunity.details.organization")}:
+            {t("opportunity.details.createdBy")}:
           </Text>
           <Text
             className="text-sm text-neutral-600 font-semibold"

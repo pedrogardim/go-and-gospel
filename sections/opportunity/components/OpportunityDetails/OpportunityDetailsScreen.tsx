@@ -8,7 +8,6 @@ import { useUserStore } from "@/user/store/useUserStore";
 
 import { OpportunitySheetCarousel } from "../OpportunitySheet/partials/OpportunitySheetCarousel";
 import { OpportunitySheetInfo } from "../OpportunitySheet/partials/OpportunitySheetInfo";
-import OpportunityApprovalStatus from "../OpportunityApprovalStatus";
 
 import {
   OpportunityDetailsHeader,

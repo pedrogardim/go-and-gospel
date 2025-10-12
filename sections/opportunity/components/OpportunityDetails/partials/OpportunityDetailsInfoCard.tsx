@@ -20,10 +20,10 @@ interface InfoCardItemProps {
 
 const InfoCardItem = ({ icon, label, value, valueColor, subtext }: InfoCardItemProps) => (
   <View
-    className="flex-1 bg-neutral-50 border border-neutral-200 rounded-lg p-3"
+    className="flex-1 bg-neutral-50 border border-neutral-200 rounded-lg p-2"
     style={{ minWidth: "48%" }}
   >
-    <Icon name={icon} className="text-neutral-500 text-2xl mb-1" />
+    <Icon name={icon} className="text-neutral-500 text-xl mb-1" />
     <Text className="text-xs font-medium text-neutral-600 uppercase mb-1">{label}</Text>
     <Text
       className={`text-base font-semibold ${valueColor || "text-neutral-900"}`}

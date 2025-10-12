@@ -32,7 +32,7 @@ export const CardActions = React.memo<CardActionsProps>(
       return (
         <TouchableOpacity
           disabled
-          className="bg-neutral-300 py-2 rounded-lg items-center"
+          className="bg-neutral-300 py-2 rounded-full items-center"
           accessibilityLabel={t("home.card.signupToApply", "Sign up to apply")}
         >
           <Text className="text-neutral-500 font-semibold">{t("home.card.apply", "Apply")}</Text>
@@ -45,7 +45,7 @@ export const CardActions = React.memo<CardActionsProps>(
         <View className="flex-row gap-2">
           <TouchableOpacity
             onPress={onApply}
-            className="flex-1 bg-secondary py-2 rounded-lg items-center"
+            className="flex-1 bg-secondary py-2 rounded-full items-center"
             accessibilityLabel={t("home.card.apply", "Apply")}
             accessibilityRole="button"
           >
@@ -54,7 +54,7 @@ export const CardActions = React.memo<CardActionsProps>(
 
           <TouchableOpacity
             onPress={onFavorite}
-            className="bg-neutral-100 w-10 h-10 rounded-lg items-center justify-center"
+            className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
             accessibilityLabel={
               isFavorited
                 ? t("home.card.unfavorite", "Unfavorite")
@@ -70,7 +70,7 @@ export const CardActions = React.memo<CardActionsProps>(
           </TouchableOpacity>
 
           <TouchableOpacity
-            className="bg-neutral-100 w-10 h-10 rounded-lg items-center justify-center"
+            className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
             accessibilityLabel={t("home.card.share", "Share")}
             accessibilityRole="button"
           >
@@ -85,7 +85,7 @@ export const CardActions = React.memo<CardActionsProps>(
       <View className="flex-row gap-2">
         <TouchableOpacity
           onPress={onViewCandidates}
-          className="flex-1 bg-secondary py-2 rounded-lg items-center"
+          className="flex-1 bg-secondary py-2 rounded-full items-center"
           accessibilityLabel={t("home.card.viewApplicants", "View Applicants")}
           accessibilityRole="button"
         >
@@ -96,7 +96,7 @@ export const CardActions = React.memo<CardActionsProps>(
 
         <TouchableOpacity
           onPress={onEdit}
-          className="bg-neutral-100 w-10 h-10 rounded-lg items-center justify-center"
+          className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
           accessibilityLabel={t("home.card.edit", "Edit")}
           accessibilityRole="button"
         >
@@ -105,7 +105,7 @@ export const CardActions = React.memo<CardActionsProps>(
 
         <TouchableOpacity
           onPress={onToggleActive}
-          className="bg-neutral-100 w-10 h-10 rounded-lg items-center justify-center"
+          className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
           accessibilityLabel={t("home.card.pause", "Pause")}
           accessibilityRole="button"
         >

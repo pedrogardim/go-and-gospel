@@ -367,7 +367,7 @@
           "time": "Horario",
           "spots": "Cupos"
         },
-        "organization": "Organización",
+        "createdBy": "Creado por",
         "fromYou": "de ti",
         "today": "Hoy",
         "noDate": "Fecha flexible",
