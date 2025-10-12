@@ -34,13 +34,27 @@ export const useVolunteerOnboarding = ({ onSuccess }: UseVolunteerOnboardingPara
 
   const createVolunteerProfile = async (data: VolunteerOnboardingFields) => {
     if (!session?.user?.id) throw new Error("No authenticated user");
-    console.log("data", data);
+
+    console.log("Creating volunteer profile with data:", data);
+    console.log("Session user ID:", session.user.id);
 
     // First, create or update the user record with user_type
-    await client.from("users").upsert({
-      id: session.user.id,
-      user_type: "volunteer",
-    });
+    const { data: userData, error: userError } = await client.from("users").upsert(
+      {
+        id: session.user.id,
+        user_type: "volunteer",
+      },
+      {
+        onConflict: "id",
+      }
+    );
+
+    console.log("User upsert result:", { userData, userError });
+
+    if (userError) {
+      console.error("Error creating user record:", userError);
+      throw userError;
+    }
 
     // Get the user's name from OAuth metadata
     const fullName =
@@ -59,6 +73,8 @@ export const useVolunteerOnboarding = ({ onSuccess }: UseVolunteerOnboardingPara
       photo_url: session.user.user_metadata?.avatar_url,
     };
 
+    console.log("Profile data to insert:", profileData);
+
     const profile = await repo.profileVolunteer.create(profileData);
 
     // Save skills to volunteer_skills_mapping table
@@ -68,7 +84,16 @@ export const useVolunteerOnboarding = ({ onSuccess }: UseVolunteerOnboardingPara
         skill_id: parseInt(skillId),
       }));
 
-      await client.from("volunteer_skills_mapping").insert(skillMappings);
+      console.log("Skill mappings to insert:", skillMappings);
+
+      const { error: mappingError } = await client
+        .from("volunteer_skills_mapping")
+        .insert(skillMappings);
+
+      if (mappingError) {
+        console.error("Error creating skill mappings:", mappingError);
+        // Don't throw - profile was created successfully
+      }
     }
 
     return profile;

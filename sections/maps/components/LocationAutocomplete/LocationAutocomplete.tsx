@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { View, TouchableOpacity, ScrollView } from "react-native";
 import { useQuery } from "react-query";
 import { Control, useController } from "react-hook-form";
@@ -32,7 +32,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
 }) => {
   const { field, fieldState } = useController({ control, name });
   const [searchValue, setSearchValue] = useState("");
-  const [isFocused, setIsFocused] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
   const [isSelecting, setIsSelecting] = useState(false);
   const location = field.value as LocationValue;
 
@@ -44,54 +44,52 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
 
   const onLocationPress = async ({ place_id, description }: AutoCompleteResult) => {
     setIsSelecting(true);
-    const placeInfo = await getPlaceDetails(place_id);
-    const coords = placeInfo.geometry.location;
+    setShowOptions(false); // Close options immediately
+    console.log("onLocationPress", place_id, description);
 
-    // Extract city, state, and country from address components
-    const addressComponents = placeInfo.address_components || [];
-    const city =
-      addressComponents.find(
-        (c: any) => c.types.includes("locality") || c.types.includes("administrative_area_level_2")
-      )?.long_name || "";
-    const state =
-      addressComponents.find((c: any) => c.types.includes("administrative_area_level_1"))
-        ?.long_name || "";
-    const country =
-      addressComponents.find((c: any) => c.types.includes("country"))?.short_name || "";
+    try {
+      const placeInfo = await getPlaceDetails(place_id);
+      const coords = placeInfo.geometry.location;
 
-    field.onChange({
-      locationName: description,
-      city,
-      state,
-      country,
-      latitude: coords.lat,
-      longitude: coords.lng,
-    });
+      // Extract city, state, and country from address components
+      const addressComponents = placeInfo.address_components || [];
+      const city =
+        addressComponents.find(
+          (c: any) =>
+            c.types.includes("locality") || c.types.includes("administrative_area_level_2")
+        )?.long_name || "";
+      const state =
+        addressComponents.find((c: any) => c.types.includes("administrative_area_level_1"))
+          ?.long_name || "";
+      const country =
+        addressComponents.find((c: any) => c.types.includes("country"))?.short_name || "";
 
-    setSearchValue("");
-    setIsFocused(false);
-    setIsSelecting(false);
+      field.onChange({
+        locationName: description,
+        city,
+        state,
+        country,
+        latitude: coords.lat,
+        longitude: coords.lng,
+      });
+
+      setSearchValue("");
+    } finally {
+      setIsSelecting(false);
+    }
   };
 
   const handleFocus = () => {
-    setIsFocused(true);
+    setShowOptions(true);
     // If there's a saved location, allow editing it
     if (location?.locationName) {
       setSearchValue(location.locationName);
     }
   };
 
-  const handleBlur = () => {
-    setTimeout(() => {
-      // Don't blur if we're in the middle of selecting
-      if (!isSelecting) {
-        setIsFocused(false);
-        // If no location was selected and search was canceled, clear search
-        if (!location?.locationName) {
-          setSearchValue("");
-        }
-      }
-    }, 200);
+  const handleChangeText = (text: string) => {
+    setSearchValue(text);
+    setShowOptions(true);
   };
 
   // Debounce the search value
@@ -109,20 +107,27 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
     <View className={className}>
       <Input
         label={label}
-        value={isFocused ? searchValue : displayValue}
-        onChangeText={setSearchValue}
+        value={displayValue || searchValue}
+        onChangeText={handleChangeText}
         onFocus={handleFocus}
-        onBlur={handleBlur}
         placeholder={placeholder}
         error={!!errorMessage}
         helperText={errorMessage}
         editable={!isSelecting}
       />
 
-      {isFocused && !isSelecting && !!autoCompleteOptions?.length && (
-        <View className="rounded-lg bg-white px-4 border border-neutral-300 mt-2 shadow-sm">
+      {showOptions && !isSelecting && !!autoCompleteOptions?.length && (
+        <ScrollView
+          className="rounded-lg bg-white px-4 border border-neutral-300 mt-2 shadow-sm max-h-60"
+          keyboardShouldPersistTaps="handled"
+          nestedScrollEnabled
+        >
           {autoCompleteOptions.slice(0, 4).map((option, index) => (
-            <TouchableOpacity key={index} onPress={() => onLocationPress(option)}>
+            <TouchableOpacity
+              key={index}
+              onPress={() => onLocationPress(option)}
+              activeOpacity={0.7}
+            >
               <View
                 className={clsx(
                   "py-3",
@@ -136,7 +141,7 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
               </View>
             </TouchableOpacity>
           ))}
-        </View>
+        </ScrollView>
       )}
     </View>
   );

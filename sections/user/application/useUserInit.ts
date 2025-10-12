@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useRouter } from "expo-router";
 import { useAuthStore } from "@/auth/store/useAuthStore";
-import { User } from "@/user/domain/User";
+import { User, UserType } from "@/user/domain/User";
 import { useUserStore } from "@/user/store/useUserStore";
 import { type ProfileVolunteerRepository } from "@/user/interface/profileVolunteerRepository";
 import { type ProfileOrganizationRepository } from "@/user/interface/profileOrganizationRepository";
@@ -44,6 +44,7 @@ export const useUserInit = ({
     const user: User = {
       id: session.user.id,
       email: session.user.email,
+      user_type: volunteerProfile ? UserType.Volunteer : UserType.Organization,
     };
 
     setUser(user);
