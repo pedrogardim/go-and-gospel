@@ -29,14 +29,15 @@ export default function Index() {
   const { session } = useAuthStore();
   const { user } = useUserStore();
 
-  // Determine user variant
-  //   const variant: "visitor" | "volunteer" | "organization" = !session
-  //     ? "visitor"
-  //     : user.user_type === UserType.Organization
-  //     ? "organization"
-  //     : "volunteer";
+  //   Determine user variant
 
-  const variant: "visitor" | "volunteer" | "organization" = "visitor";
+  console.log("user", user);
+
+  const variant: "visitor" | "volunteer" | "organization" = !session
+    ? "visitor"
+    : user.user_type === UserType.Organization
+    ? "organization"
+    : "volunteer";
 
   // State
   const [refreshing, setRefreshing] = useState(false);
@@ -203,7 +204,12 @@ export default function Index() {
         // ListHeaderComponent={}
         ListEmptyComponent={renderEmpty}
         ListFooterComponent={renderFooter}
-        contentContainerStyle={{ paddingBottom: bottom+8+72, gap: 16, paddingHorizontal: 8, paddingTop: 16 }}
+        contentContainerStyle={{
+          paddingBottom: bottom + 8 + 72,
+          gap: 16,
+          paddingHorizontal: 8,
+          paddingTop: 16,
+        }}
         onEndReached={handleEndReached}
         onEndReachedThreshold={0.8}
         onScroll={handleScroll}

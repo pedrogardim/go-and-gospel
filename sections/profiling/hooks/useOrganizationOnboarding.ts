@@ -36,21 +36,36 @@ export const useOrganizationOnboarding = ({ onSuccess }: UseOrganizationOnboardi
   const createOrganizationProfile = async (data: OrganizationOnboardingFields) => {
     if (!session?.user?.id) throw new Error("No authenticated user");
 
+    console.log("Creating organization profile with data:", data);
+    console.log("Session user ID:", session.user.id);
+
     // First, create or update the user record with user_type
-    await client.from("users").upsert({
-      id: session.user.id,
-      user_type: "organization",
-    });
+    const { data: userData, error: userError } = await client.from("users").upsert(
+      {
+        id: session.user.id,
+        user_type: "organization",
+      },
+      {
+        onConflict: "id",
+      }
+    );
+
+    console.log("User upsert result:", { userData, userError });
+
+    if (userError) {
+      console.error("Error creating user record:", userError);
+      throw userError;
+    }
 
     // Create organization profile
-    const profileData: Omit<ProfileOrganization, "created_at" | "updated_at"> = {
+    const profileData = {
       user_id: session.user.id,
       org_name: data.organizationName,
       location_address: data.location?.locationName,
-      lat: data.location?.latitude,
-      long: data.location?.longitude,
       is_verified: false,
     };
+
+    console.log("Profile data to insert:", profileData);
 
     const profile = await repo.profileOrganization.create(profileData);
 
@@ -61,7 +76,16 @@ export const useOrganizationOnboarding = ({ onSuccess }: UseOrganizationOnboardi
         area_id: parseInt(areaId),
       }));
 
-      await client.from("organization_areas_mapping").insert(areaMappings);
+      console.log("Area mappings to insert:", areaMappings);
+
+      const { error: mappingError } = await client
+        .from("organization_areas_mapping")
+        .insert(areaMappings);
+
+      if (mappingError) {
+        console.error("Error creating area mappings:", mappingError);
+        // Don't throw - profile was created successfully
+      }
     }
 
     return profile;
