@@ -92,7 +92,7 @@ const Input: React.FC<InputProps> = ({
 
   const containerClasses = clsx(
     // Base styles
-    "rounded-full flex-row items-center border-2",
+    "flex-row items-center border-2",
 
     // Border styles
     // {
@@ -117,7 +117,8 @@ const Input: React.FC<InputProps> = ({
 
     // Textarea specific styles
     {
-      "h-28 items-start max-h-32": type === "textarea",
+      "h-28 items-start max-h-32 rounded-3xl": type === "textarea",
+      "rounded-full": type !== "textarea",
     },
 
     // Shadow

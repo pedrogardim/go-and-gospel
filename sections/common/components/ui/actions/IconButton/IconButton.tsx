@@ -1,5 +1,5 @@
 import React from "react";
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import Icon, { MaterialIconType } from "../../foundation/Icon/Icon";
 import clsx from "clsx";
 
@@ -10,6 +10,7 @@ export interface IconButtonProps {
   icon: MaterialIconType;
   onPress?: () => void;
   className?: string;
+  style?: any;
 }
 
 const IconButton: React.FC<IconButtonProps> = ({
@@ -19,6 +20,7 @@ const IconButton: React.FC<IconButtonProps> = ({
   icon,
   onPress = () => {},
   className,
+  style,
 }) => {
   const buttonClasses = clsx(
     // Base styles
@@ -31,7 +33,7 @@ const IconButton: React.FC<IconButtonProps> = ({
     },
     // Background color variants - enabled
     {
-      "bg-indigo-500": variant === "primary" && !disabled,
+      "bg-primary": variant === "primary" && !disabled,
       "bg-stone-500": variant === "secondary" && !disabled,
       "bg-lime-500": variant === "success" && !disabled,
       "bg-yellow-500": variant === "warning" && !disabled,
@@ -73,13 +75,10 @@ const IconButton: React.FC<IconButtonProps> = ({
   );
 
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={disabled}
-      activeOpacity={0.6}
-      className={buttonClasses}
-    >
-      <Icon name={icon} className={iconClasses} />
+    <TouchableOpacity onPress={onPress} disabled={disabled} activeOpacity={0.6}>
+      <View className={buttonClasses}>
+        <Icon name={icon} className={iconClasses} />
+      </View>
     </TouchableOpacity>
   );
 };

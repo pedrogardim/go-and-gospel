@@ -18,14 +18,15 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
         }),
       }}
     >
-      <View className="flex-row bg-white rounded-full py-2 px-3 justify-between items-center"
-      style={{
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.25,
-        shadowRadius: 25,
-        elevation: 10,
-      }}
+      <View
+        className="flex-row bg-white rounded-full py-2 px-3 justify-between items-center"
+        style={{
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: 10 },
+          shadowOpacity: 0.25,
+          shadowRadius: 25,
+          elevation: 10,
+        }}
       >
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
@@ -65,32 +66,31 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
               testID={options.tabBarTestID}
               onPress={onPress}
               onLongPress={onLongPress}
+              className={`flex-row items-center rounded-full ${isFocused ? "shadow" : ""}`}
             >
-              <View className={`flex-row items-center rounded-full ${isFocused ? "shadow" : ""}`}>
-                {isFocused ? (
-                  <LinearGradient
-                    colors={["#0EA5E9", "#1E3A8A"]}
-                    start={{ x: 0, y: -1 }}
-                    end={{ x: 0, y: 1 }}
-                    style={{
-                      flexDirection: "row",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      paddingVertical: 12,
-                      paddingHorizontal: 12,
-                      borderRadius: 9999,
-                      gap: 6,
-                    }}
-                  >
-                    <MaterialCommunityIcons name={iconName} size={28} color="#FFFFFF" />
-                    <Text className="font-bold text-white">{options.title}</Text>
-                  </LinearGradient>
-                ) : (
-                  <>
-                    <MaterialCommunityIcons name={iconName} size={28} color="#9ca3af" />
-                  </>
-                )}
-              </View>
+              {isFocused ? (
+                <LinearGradient
+                  colors={["#0EA5E9", "#1E3A8A"]}
+                  start={{ x: 0, y: -1 }}
+                  end={{ x: 0, y: 1 }}
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    paddingVertical: 12,
+                    paddingHorizontal: 12,
+                    borderRadius: 9999,
+                    gap: 6,
+                  }}
+                >
+                  <MaterialCommunityIcons name={iconName} size={28} color="#FFFFFF" />
+                  <Text className="font-bold text-white">{options.title}</Text>
+                </LinearGradient>
+              ) : (
+                <>
+                  <MaterialCommunityIcons name={iconName} size={28} color="#9ca3af" />
+                </>
+              )}
             </TouchableOpacity>
           );
         })}

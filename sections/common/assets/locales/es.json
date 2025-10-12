@@ -244,8 +244,12 @@
     },
     "opportunity": {
       "creation": {
+        "progress": "{current} de {total}",
         "titles": {
           "start": "Crear una Oportunidad",
+          "basicInfo": "Información Básica",
+          "locationTime": "Ubicación y Horario",
+          "description": "Descripción",
           "location": "Ubicación",
           "title": "Buscamos...",
           "duration": "Duración",
@@ -254,6 +258,9 @@
           "summary": "Tu oportunidad"
         },
         "helper": {
+          "basicInfo": "Empecemos con lo esencial: un nombre claro y el tipo de ministerio.",
+          "locationTime": "¿Dónde y cuándo se llevará a cabo la misión?",
+          "description": "Cuéntanos brevemente sobre el propósito de esta misión.",
           "categories": "Selecciona una o más categorías que mejor describan tu oportunidad. Mantén presionado para seleccionar la categoria principal.",
           "start": "¡Hola {ministry}, gracias por ser parte de Go&Gospel! Ahora será guiado por los pasos para que puedas crear una oportunidad, a la cual voluntarios y misioneros podrán colaborar. ¡Vamos a empezar!",
           "duration": "¿Cuándo empieza y cuánto durará tu oportunidad?",
@@ -263,12 +270,33 @@
         },
         "fields": {
           "title": "Título",
+          "ministryType": "Tipo de Ministerio",
           "description": "Descripción",
+          "location": "Ubicación",
           "startDate": "Fecha de inicio",
+          "timePeriod": "Período del Día",
           "duration": "Duración",
           "noDuration": "No hay un duración determinada, o es flexible",
           "noStartDate": "No hay un fecha determinada, o es flexible",
           "active": "Oportunidad visible para todos / Activa"
+        },
+        "placeholders": {
+          "title": "Ej: Ayuda en Almuerzo Comunitario",
+          "description": "Ej: Necesitamos voluntarios para ayudar con la preparación y distribución de alimentos.",
+          "location": "Introduce o selecciona una ubicación",
+          "startDate": "Selecciona una fecha"
+        },
+        "timePeriods": {
+          "morning": "Mañana",
+          "afternoon": "Tarde",
+          "evening": "Noche"
+        },
+        "characters": "caracteres",
+        "saveAndPublish": "Guardar y Publicar",
+        "preview": {
+          "title": "Vista Previa",
+          "defaultTitle": "Tu Oportunidad",
+          "defaultDescription": "Introduce una descripción para ver la vista previa"
         },
         "location": {
           "pick": "Selecciona una ubicación"
@@ -279,8 +307,10 @@
           "startDate": "Selecciona una fecha"
         },
         "error": {
-          "title": "El títutlo es inválido",
-          "description": "La descripción es requerida y tiene que tener al menos 60 caracteres",
+          "title": "El título es requerido",
+          "description": "La descripción es requerida",
+          "descriptionMax": "La descripción debe tener como máximo 150 caracteres",
+          "requirements": "Selecciona al menos un tipo de ministerio",
           "startDate": "La fecha de inicio es requerida",
           "duration": "La duración tiene que ser mayor a 0",
           "durationMultiplier": "Una unidad de duración es requerida",
@@ -564,7 +594,11 @@
         "activeOpportunities": "Oportunidades Activas",
         "pendingApplications": "Solicitudes Pendientes",
         "volunteersToday": "Voluntarios Hoy",
-        "impactHoursMonth": "Horas de Impacto (Mes)"
+        "impactHoursMonth": "Horas de Impacto (Mes)",
+        "compact": {
+          "active": "activas",
+          "pending": "pendientes"
+        }
       },
       "card": {
         "signupToView": "Regístrate para ver",

@@ -35,6 +35,7 @@ const DatePicker = ({
   control,
   name,
   style,
+  className,
 }: DatePickerProps) => {
   const { t } = useTranslation();
   const { field, fieldState } = useController({
@@ -95,13 +96,11 @@ const DatePicker = ({
     );
   } else {
     content = (
-      <View style={style}>
+      <View style={style} className={className}>
         {label && <Text className={clsx("text-xs text-gray-500 mb-1 font-medium")}>{label}</Text>}
         <TouchableOpacity
           className={clsx(
-            "bg-gray-1",
-            "rounded-lg",
-            "border",
+            "bg-white rounded-full border-2",
             disabled ? "border-gray-200" : "border-gray-400",
             "focus:border-gray-500",
             error && "border-danger",
@@ -114,7 +113,7 @@ const DatePicker = ({
         >
           <Text
             className={clsx(
-              "font-sans text-gray-5 py-3 px-4 w-full",
+              "py-3 px-4 w-full",
               error && "text-red-500",
               disabled && "text-gray-500"
             )}
@@ -149,7 +148,7 @@ const DatePicker = ({
           </Modal>
         )}
         {(helperText || error) && (
-          <Text className={clsx("mt-1 text-xs", "text-gray-2", error && "text-red-500")}>
+          <Text className={clsx("mt-1 text-xs", "text-gray-400", error && "text-red-500")}>
             {helperText || error}
           </Text>
         )}

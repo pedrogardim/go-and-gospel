@@ -6,3 +6,4 @@ export * from "./UserPhoto";
 export * from "./Collapsable";
 export * from "./Spinner";
 export * from "./List";
+export * from "./FormStepper";

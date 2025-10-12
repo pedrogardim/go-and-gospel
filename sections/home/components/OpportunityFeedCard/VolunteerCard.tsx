@@ -4,6 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text } from "@/components";
 import { useTranslation } from "react-i18next";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { CardImage } from "./CardImage";
 import { OrganizationHeader } from "./OrganizationHeader";
 import { CardMetadata } from "./CardMetadata";
@@ -38,6 +39,7 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
     className = "",
   }) => {
     const { t } = useTranslation();
+    const { skills } = useVolunteerSkills();
     const isVolunteer = variant === "volunteer";
     const isVisitor = variant === "visitor";
 
@@ -53,20 +55,21 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
         accessibilityLabel={accessibilityLabel}
         accessibilityRole="button"
         style={{
-            shadowColor: "#000",
-            shadowOffset: { width: 0, height: 5 },
-            shadowOpacity: 0.1,
-            shadowRadius: 12,
-            elevation: 5,
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: 5 },
+          shadowOpacity: 0.1,
+          shadowRadius: 12,
+          elevation: 5,
         }}
       >
-        <View
-          className={`bg-white rounded-3xl overflow-hidden`}
-        >
+        <View className={`bg-white rounded-3xl overflow-hidden`}>
           <CardImage
             imageUri={opportunity.images?.[0] || opportunity.profiles_organizations?.photo_url}
             variant={variant}
             matchScore={isVolunteer ? matchScore : undefined}
+            requirements={opportunity.requirements}
+            organizationName={opportunity.profiles_organizations?.org_name}
+            skills={skills}
           />
 
           <View className="p-4">

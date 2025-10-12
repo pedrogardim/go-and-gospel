@@ -4,33 +4,20 @@ import { UseFormReturn } from "react-hook-form";
 import { OpportunityCreationForm } from "@/opportunity/domain/OpportunityCreationForm";
 import { useOpportunityCreationContext } from "@/opportunity/context/OpportunityCreationContext";
 
-export type OpportunityCreationScreen =
-  | "index"
-  | "details"
-  | "duration"
-  | "requirements"
-  | "location"
-  | "images"
-  | "summary";
+export type OpportunityCreationScreen = "index" | "basic-info" | "location-time" | "description";
 
 const opportunityCreationFlow: OpportunityCreationScreen[] = [
   "index",
-  "details",
-  "duration",
-  "requirements",
-  "location",
-  "images",
-  "summary",
+  "basic-info",
+  "location-time",
+  "description",
 ];
 
 const fieldsByScreen: Record<OpportunityCreationScreen, (keyof OpportunityCreationForm)[]> = {
   index: [],
-  details: ["title", "description"],
-  duration: ["duration", "start_date", "end_date"],
-  requirements: ["requirements"],
-  location: ["location"],
-  images: ["images"],
-  summary: [],
+  "basic-info": ["title", "requirements"],
+  "location-time": ["location", "start_date"],
+  description: ["description"],
 };
 
 export const getNextScreen = (current: OpportunityCreationScreen) => {
@@ -61,5 +48,3 @@ export const useOpportunityCreationStep = (screen: OpportunityCreationScreen) =>
 
   return { form, onNext };
 };
-
-

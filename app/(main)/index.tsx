@@ -20,6 +20,7 @@ import SkeletonCard from "@/home/components/SkeletonCard";
 import EmptyState from "@/home/components/EmptyState";
 import ConversionBottomSheet from "@/home/components/ConversionBottomSheet";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
+import { IconButton } from "@/common/components";
 
 const SCROLL_TRIGGER_CONVERSION = 3;
 
@@ -30,8 +31,6 @@ export default function Index() {
   const { user } = useUserStore();
 
   //   Determine user variant
-
-  console.log("user", user);
 
   const variant: "visitor" | "volunteer" | "organization" = !session
     ? "visitor"
@@ -135,7 +134,6 @@ export default function Index() {
     return (
       <>
         {variant === "visitor" && <HomeBanner variant="top" />}
-        {variant === "organization" && <MetricsGrid metrics={metrics} loading={metricsLoading} />}
         {variant === "volunteer" && (
           <FilterChips
             selectedFilter={selectedFilter}
@@ -192,6 +190,8 @@ export default function Index() {
           isVerified={false}
           hasNewMatches={false}
           notificationCount={0}
+          metrics={metrics}
+          metricsLoading={metricsLoading}
         />
       </View>
 
@@ -223,6 +223,15 @@ export default function Index() {
           ref={bottomSheetRef}
           onSignUp={handleSignUp}
           onClose={handleCloseConversionModal}
+        />
+      )}
+      {variant === "organization" && (
+        <IconButton
+          className="absolute bottom-24 right-4"
+          variant="primary"
+          size="medium"
+          icon="plus"
+          onPress={() => router.push("/opportunity/creation")}
         />
       )}
     </View>

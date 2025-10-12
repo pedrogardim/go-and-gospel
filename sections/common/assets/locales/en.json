@@ -244,8 +244,12 @@
     },
     "opportunity": {
       "creation": {
+        "progress": "{current} of {total}",
         "titles": {
           "start": "Create a Mission",
+          "basicInfo": "Basic Information",
+          "locationTime": "Location & Time",
+          "description": "Description",
           "location": "Location",
           "title": "We are looking for...",
           "duration": "Duration",
@@ -254,6 +258,9 @@
           "summary": "Your mission"
         },
         "helper": {
+          "basicInfo": "Let's start with the essentials: a clear name and ministry type.",
+          "locationTime": "Where and when will the mission take place?",
+          "description": "Tell us briefly about the purpose of this mission.",
           "categories": "Select one or more categories that best describe your mission. Long press to select the main category.",
           "start": "Hello {ministry}, thank you for being part of Go&Gospel! You will now be guided through the steps to create your own mission, to which volunteers and missionaries can collaborate. Let's get started!",
           "duration": "When does your mission start and how long will it last?",
@@ -263,12 +270,33 @@
         },
         "fields": {
           "title": "Title",
+          "ministryType": "Ministry Type",
           "description": "Description",
+          "location": "Location",
           "startDate": "Start Date",
+          "timePeriod": "Time Period",
           "duration": "Duration",
           "noDuration": "No duration, or is flexible",
           "noStartDate": "No start date, or is flexible",
           "active": "Active / Visible for everyone"
+        },
+        "placeholders": {
+          "title": "E.g. Help at Community Lunch",
+          "description": "E.g. We need volunteers to help with food preparation and distribution.",
+          "location": "Enter or select a location",
+          "startDate": "Select a date"
+        },
+        "timePeriods": {
+          "morning": "Morning",
+          "afternoon": "Afternoon",
+          "evening": "Evening"
+        },
+        "characters": "characters",
+        "saveAndPublish": "Save and Publish",
+        "preview": {
+          "title": "Preview",
+          "defaultTitle": "Your Opportunity",
+          "defaultDescription": "Enter a description to see the preview"
         },
         "location": {
           "pick": "Pick a location"
@@ -279,8 +307,10 @@
           "startDate": "Select a date"
         },
         "error": {
-          "title": "The title is invalid",
-          "description": "The description is required and must be at least 60 characters long",
+          "title": "The title is required",
+          "description": "The description is required",
+          "descriptionMax": "The description must be at most 150 characters",
+          "requirements": "Select at least one ministry type",
           "startDate": "The start date is required",
           "duration": "The duration must be greater than 0",
           "durationMultiplier": "A duration unit is required",
@@ -566,7 +596,11 @@
         "activeOpportunities": "Active Opportunities",
         "pendingApplications": "Pending Applications",
         "volunteersToday": "Volunteers Today",
-        "impactHoursMonth": "Impact Hours (Month)"
+        "impactHoursMonth": "Impact Hours (Month)",
+        "compact": {
+          "active": "active",
+          "pending": "pending"
+        }
       },
       "card": {
         "signupToView": "Sign up to view",

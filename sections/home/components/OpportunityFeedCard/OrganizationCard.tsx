@@ -4,6 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text } from "@/components";
 import { useTranslation } from "react-i18next";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { CardImage } from "./CardImage";
 import { CardActions } from "./CardActions";
 import { ProgressBar } from "./ProgressBar";
@@ -35,6 +36,7 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
     className = "",
   }) => {
     const { t } = useTranslation();
+    const { skills } = useVolunteerSkills();
 
     return (
       <TouchableOpacity
@@ -43,11 +45,11 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
         accessibilityLabel={opportunity.title}
         accessibilityRole="button"
         style={{
-            shadowColor: "#000",
-            shadowOffset: { width: 0, height: 5 },
-            shadowOpacity: 0.1,
-            shadowRadius: 12,
-            elevation: 5,
+          shadowColor: "#000",
+          shadowOffset: { width: 0, height: 5 },
+          shadowOpacity: 0.1,
+          shadowRadius: 12,
+          elevation: 5,
         }}
       >
         <View className={`bg-white rounded-3xl shadow-lg overflow-hidden ${className}`}>
@@ -55,6 +57,9 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
             imageUri={opportunity.images?.[0]}
             variant="organization"
             isActive={opportunity.active}
+            requirements={opportunity.requirements}
+            organizationName={opportunity.profiles_organizations?.org_name}
+            skills={skills}
           />
 
           <View className="p-4">

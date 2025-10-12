@@ -103,7 +103,7 @@ export const useOrganizationOnboarding = ({ onSuccess }: UseOrganizationOnboardi
         onSuccess();
       } else {
         // Redirect directly to create opportunity screen
-        router.replace("/opportunity/creation");
+        router.replace("/(main)/");
       }
     },
     onError: (error) => {
