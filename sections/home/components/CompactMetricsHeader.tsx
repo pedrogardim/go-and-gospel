@@ -22,6 +22,7 @@ const CompactMetricsHeader: React.FC<CompactMetricsHeaderProps> = ({ metrics, lo
       useNativeDriver: false,
       tension: 50,
       friction: 7,
+      overshootClamping: true, // Prevents bounce/overshoot that causes flicker
     }).start();
     setExpanded(!expanded);
   };
@@ -36,7 +37,8 @@ const CompactMetricsHeader: React.FC<CompactMetricsHeaderProps> = ({ metrics, lo
 
   const expandedHeight = animatedHeight.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 205], // Altura das métricas expandidas
+    outputRange: [0, 205], // Height of expanded metrics
+    extrapolate: "clamp", // Prevents values outside range that cause flicker
   });
 
   return (
