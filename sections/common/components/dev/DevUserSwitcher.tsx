@@ -1,0 +1,116 @@
+import React, { useState, useEffect } from "react";
+import { View, TouchableOpacity, Text as RNText } from "react-native";
+import { Text } from "@/common/components/ui";
+import { useDevUserMock, DevUserType } from "@/common/hooks/dev/useDevUserMock";
+import { UserType } from "@/user/domain/User";
+
+/**
+ * Development-only component for switching between user types.
+ * Only visible in __DEV__ mode.
+ */
+export const DevUserSwitcher = () => {
+  const { switchUserType, getCurrentMockType, currentUserType } = useDevUserMock();
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [activeMock, setActiveMock] = useState<DevUserType | null>(null);
+  const [isSwitching, setIsSwitching] = useState(false);
+
+  useEffect(() => {
+    loadCurrentMock();
+  }, []);
+
+  const loadCurrentMock = async () => {
+    const mockType = await getCurrentMockType();
+    setActiveMock(mockType);
+  };
+
+  const handleSwitch = async (type: DevUserType) => {
+    setIsSwitching(true);
+    await switchUserType(type);
+    setActiveMock(type);
+
+    // Give a brief moment for queries to refetch
+    setTimeout(() => {
+      setIsSwitching(false);
+    }, 500);
+  };
+
+  // Only render in development mode
+  if (!__DEV__) {
+    return null;
+  }
+
+  const userTypes: { label: string; value: DevUserType }[] = [
+    { label: "👤 Visitor", value: "visitor" },
+    { label: "🙋 Volunteer", value: UserType.Volunteer },
+    { label: "🏢 Organization", value: UserType.Organization },
+  ];
+
+  const getCurrentLabel = () => {
+    if (activeMock === "visitor") return "👤";
+    if (activeMock === UserType.Volunteer) return "🙋";
+    if (activeMock === UserType.Organization) return "🏢";
+
+    // Fallback to actual user type
+    if (currentUserType === UserType.Volunteer) return "🙋";
+    if (currentUserType === UserType.Organization) return "🏢";
+    return "👤";
+  };
+
+  return (
+    <View className="absolute bottom-1/2 right-5 z-[9999]">
+      {!isExpanded ? (
+        <TouchableOpacity
+          className="bg-[#FF6B6B] w-14 h-14 rounded-full justify-center items-center shadow-lg"
+          onPress={() => setIsExpanded(true)}
+          activeOpacity={0.8}
+        >
+          <RNText className="text-2xl">{getCurrentLabel()}</RNText>
+          <RNText className="text-[8px] font-bold text-white -mt-1">DEV</RNText>
+        </TouchableOpacity>
+      ) : (
+        <View className="bg-white rounded-xl p-4 min-w-[220px] shadow-2xl">
+          <View className="flex-row justify-between items-center mb-3">
+            <Text className="text-sm font-bold text-gray-800">Dev User Switcher</Text>
+            <TouchableOpacity onPress={() => setIsExpanded(false)}>
+              <RNText className="text-xl text-gray-600 p-1">✕</RNText>
+            </TouchableOpacity>
+          </View>
+
+          <View className="gap-2">
+            {userTypes.map((type) => (
+              <TouchableOpacity
+                key={type.value}
+                className={`bg-gray-100 p-3 rounded-lg border-2 ${
+                  activeMock === type.value ? "bg-blue-50 border-blue-500" : "border-transparent"
+                }`}
+                onPress={() => handleSwitch(type.value)}
+                activeOpacity={0.7}
+                disabled={isSwitching}
+              >
+                <Text
+                  className={`text-sm ${
+                    activeMock === type.value
+                      ? "text-blue-500 font-bold"
+                      : "text-gray-800 font-medium"
+                  }`}
+                >
+                  {type.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          {isSwitching && (
+            <Text className="mt-2 text-xs text-orange-500 text-center font-semibold">
+              ⏳ Updating...
+            </Text>
+          )}
+
+          <Text className="mt-3 text-[11px] text-gray-400 text-center">
+            Current: {currentUserType || "None"}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+};

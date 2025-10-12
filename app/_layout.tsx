@@ -13,6 +13,7 @@ import useAppSetup from "@/common/hooks/setup/useAppSetup";
 import { queryClient } from "@/interface/queryClient";
 import { ModalProvider } from "@/auth/context/ModalContext";
 import { ApiClientProvider } from "@/common/context/ApiContext";
+import { DevUserSwitcher } from "@/common/components";
 
 export default function RootLayout() {
   const { loaded } = useAppSetup();
@@ -25,6 +26,7 @@ export default function RootLayout() {
           <ModalProvider>
             <QueryClientProvider client={queryClient}>
               <Stack screenOptions={{ headerShown: false }} />
+              <DevUserSwitcher />
             </QueryClientProvider>
           </ModalProvider>
         </ActionSheetProvider>
