@@ -28,7 +28,7 @@ const SkeletonCard: React.FC = () => {
   });
 
   return (
-    <View className="bg-white rounded-2xl shadow-lg overflow-hidden mx-5 mb-4">
+    <View className="bg-white rounded-2xl shadow-lg overflow-hidden mb-4">
       <Animated.View style={{ opacity }}>
         {/* Image skeleton */}
         <View className="w-full h-40 bg-neutral-200" />

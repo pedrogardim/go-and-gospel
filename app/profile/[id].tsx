@@ -1,18 +1,20 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
+import colors from "tailwindcss/colors";
 
 import { Container, Icon, Tag, TagCloud, Text, UserPhoto } from "@/components";
 import { ProfileOptions } from "@/user/components/ProfileOptions";
 import { getPublicProfileOptions } from "@/user/domain/profileOptions";
 import { useUserProfile } from "@/user/application/useUserProfile";
 import { useLocalSearchParams } from "expo-router";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { ministryTypes } from "@/user/domain/MinistryType";
 
 export default function Profile() {
   const { t } = useTranslation();
   const id = useLocalSearchParams().id as string;
   const user = useUserProfile(id);
+  const { skills } = useVolunteerSkills();
   const { name, is_verified, images, description, type, interests } = user;
 
   return (
@@ -39,12 +41,19 @@ export default function Profile() {
       <TagCloud
         compact
         allSelected
-        options={interests?.map((category) => ({
-          label: t(`opportunity.types.${category}`),
-          value: category,
-          color: opportunityTypes[category].color,
-          icon: opportunityTypes[category].icon,
-        }))}
+        options={interests
+          ?.map((skillId) => {
+            const skill = skills.find((s) => s.id === skillId);
+            return skill
+              ? {
+                  label: skill.skill_name,
+                  value: skillId.toString(),
+                  color: skill.color as keyof typeof colors,
+                  icon: skill.icon,
+                }
+              : null;
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null)}
         className="mt-4"
       />
       <ProfileOptions options={getPublicProfileOptions(user)} className="mt-4" />

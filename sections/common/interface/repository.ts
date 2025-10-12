@@ -16,12 +16,16 @@ export class Repository<T> {
   }
 
   get = async (filters: SupabaseFilter | SupabaseFilter[], select = "*"): Promise<T[]> => {
-    const query = this.client.from<string, T>(this.tableName).select(select);
+    let query = this.client.from<string, T>(this.tableName).select(select);
 
     if (Array.isArray(filters[0])) {
-      filters.forEach((filter: SupabaseFilter) => query.filter(...filter));
+      (filters as SupabaseFilter[]).forEach((filter) => {
+        const [column, operator, value] = filter;
+        query = (query as any)[operator](column, value);
+      });
     } else if (filters.length === 3) {
-      query.filter(...(filters as SupabaseFilter));
+      const [column, operator, value] = filters as SupabaseFilter;
+      query = (query as any)[operator](column, value);
     }
 
     const { data, error } = await query;

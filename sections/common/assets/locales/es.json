@@ -340,6 +340,93 @@
         "join": "Apuntarme",
         "give": "Donar"
       },
+      "details": {
+        "status": {
+          "active": "Activo",
+          "inactive": "Inactivo",
+          "filled": "Lleno",
+          "lastDays": "Últimos Días",
+          "pending": "Pendiente",
+          "approved": "Aprobado"
+        },
+        "sections": {
+          "details": "Detalles",
+          "about": "Sobre Esta Oportunidad",
+          "social": "Voluntarios",
+          "contact": "Información de Contacto",
+          "applicants": "Postulantes Recientes"
+        },
+        "labels": {
+          "vacancies": "Cupos Disponibles",
+          "startDate": "Fecha de Inicio",
+          "duration": "Duración",
+          "location": "Ubicación",
+          "fullLocation": "Dirección Completa",
+          "fullAddress": "Cómo Llegar",
+          "date": "Fecha",
+          "time": "Horario",
+          "spots": "Cupos"
+        },
+        "organization": "Organización",
+        "fromYou": "de ti",
+        "today": "Hoy",
+        "noDate": "Fecha flexible",
+        "flexible": "Flexible",
+        "remote": "Remoto",
+        "unlimited": "Ilimitado",
+        "noVacancies": "Lleno",
+        "noDescription": "No hay descripción disponible para esta oportunidad.",
+        "vacanciesCount": "{count, plural, =1 {1 cupo} other {# cupos}}",
+        "period": {
+          "morning": "Mañana",
+          "afternoon": "Tarde",
+          "evening": "Noche"
+        },
+        "vacancies": "{count, plural, =0 {No hay cupos disponibles} one {1 cupo disponible} other {# cupos disponibles}}",
+        "social": {
+          "volunteersJoined": "{count, plural, =0 {Aún no hay voluntarios} one {1 voluntario se unió} other {# voluntarios se unieron}}",
+          "beFirst": "¡Sé el primer voluntario!",
+          "peopleInterested": "{count} {count, plural, =1 {persona interesada} other {personas interesadas}}",
+          "manyVolunteers": "¡Más de {count} voluntarios interesados!"
+        },
+        "org": {
+          "noApplicants": "Aún no hay postulantes. ¡Comparte esta oportunidad!",
+          "noApplicantsShort": "🎯 ¡Sé el primero! Comparte esta oportunidad para llegar a más voluntarios.",
+          "fewApplicants": "👥 {count} {count, plural, =1 {persona se postuló} other {personas se postularon}}",
+          "manyApplicants": "🔥 ¡Genial! {count} personas se postularon",
+          "slotsRemaining": "{count} {count, plural, =1 {cupo} other {cupos}} restantes"
+        },
+        "actions": {
+          "apply": "Postularme Ahora",
+          "applicationPending": "Postulación Pendiente",
+          "applicationApproved": "¡Estás Aprobado!",
+          "save": "Guardar",
+          "saved": "Guardado",
+          "share": "Compartir",
+          "edit": "Editar",
+          "pause": "Pausar",
+          "activate": "Activar",
+          "duplicate": "Duplicar",
+          "viewApplicants": "Ver Postulantes",
+          "seeAll": "Ver Todos",
+          "more": "Más opciones"
+        },
+        "metrics": {
+          "applicants": "Postulantes",
+          "approved": "Aprobados",
+          "remaining": "Restantes"
+        },
+        "messages": {
+          "applicationPending": "Tu postulación está siendo revisada por la organización. Te notificaremos cuando haya una actualización.",
+          "noApplicants": "Aún no hay postulantes. ¡Comparte esta oportunidad para llegar a más voluntarios!",
+          "comingSoon": "¡Esta función estará disponible pronto!"
+        },
+        "guest": {
+          "title": "Crea tu cuenta para continuar",
+          "message": "Regístrate para ver los detalles completos, postularte y conectar con esta oportunidad.",
+          "action": "Registrarse / Iniciar Sesión"
+        }
+      },
       "types": {
         "categories": {
           "mission": "Misión",

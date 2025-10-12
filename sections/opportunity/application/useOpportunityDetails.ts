@@ -23,6 +23,21 @@ export const useOpportunityDetails = (
     enabled: !!client,
   });
 
+  // Get user's application status for this opportunity
+  const { data: userApplication } = useQuery({
+    queryKey: ["userApplication", id, user?.id],
+    queryFn: () => repo?.application.getUserApplicationForOpportunity(user?.id as string, id),
+    enabled: !!client && !!user?.id && !!id,
+  });
+
+  // Get all applications for this opportunity (only for organization owners)
+  const isOwner = opportunity?.org_user_id === user?.id;
+  const { data: applications = [] } = useQuery({
+    queryKey: ["opportunityApplications", id],
+    queryFn: () => repo?.application.getByOpportunityId(id),
+    enabled: !!client && !!id && isOwner,
+  });
+
   const getOpportunityDistance = async () => {
     if (!location || !opportunity?.lat || !opportunity?.long) return;
     const distance = haversineDistance(
@@ -39,7 +54,5 @@ export const useOpportunityDetails = (
     getOpportunityDistance();
   }, [opportunity]);
 
-  return { opportunity, isLoading };
+  return { opportunity, isLoading, userApplication, applications, isOwner };
 };
-
-

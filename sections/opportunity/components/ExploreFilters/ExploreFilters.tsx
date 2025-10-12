@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import colors from "tailwindcss/colors";
 
 import { Collapsable, Slider, TagCloud, Text } from "@/components";
 import { useTranslation } from "react-i18next";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { ministryTypes } from "@/user/domain/MinistryType";
 import { UseFormReturn } from "react-hook-form";
 import { ExploreFilters as IExploreFilters } from "@/opportunity/domain/ExploreFilters";
@@ -21,6 +22,7 @@ const ExploreFilters: React.FC<ExploreFiltersProps> = ({ open, onClose, filters 
   const { t } = useTranslation();
   const { top } = useSafeAreaInsets();
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const { skills } = useVolunteerSkills();
 
   const onSheetChange = useCallback((index: number) => {
     if (index === -1) onClose();
@@ -28,12 +30,14 @@ const ExploreFilters: React.FC<ExploreFiltersProps> = ({ open, onClose, filters 
 
   const opportunityTypesOptions = useMemo(
     () =>
-      Object.entries(opportunityTypes).map(([key, value]) => ({
-        ...value,
-        value: key,
-        label: t(`opportunity.types.${key}`),
+      skills.map((skill) => ({
+        value: skill.id.toString(),
+        label: skill.skill_name,
+        icon: skill.icon,
+        color: skill.color as keyof typeof colors,
+        category: skill.category,
       })),
-    [t]
+    [skills]
   );
 
   const ministryTypesOptions = useMemo(

@@ -5,7 +5,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ProfilingFields, profilingSchema } from "@/profiling/domain/ProfilingForm";
 import { useAuthStore } from "@/auth/store/useAuthStore";
 import { useUserStore } from "@/user/store/useUserStore";
-import { OpportunityType } from "@/opportunity/domain/OpportunityType";
 import { MinistryType } from "@/user/domain/MinistryType";
 import { UserProfile } from "@/user/domain/User";
 import { useApi } from "@/common/context/ApiContext";
@@ -49,7 +48,7 @@ export const useProfiling = ({ onSuccess: successCallback }: UseProfilingParams)
       images: [PLACEHOLDER_PIC],
       is_verified: false,
       type: values.ministryType[0] as MinistryType,
-      interests: values.interests as OpportunityType[],
+      interests: values.interests,
     });
   };
 

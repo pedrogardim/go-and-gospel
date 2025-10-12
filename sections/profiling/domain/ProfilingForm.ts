@@ -1,6 +1,5 @@
 import * as z from "zod";
 import { t } from "i18next";
-import { OpportunityType, opportunityTypes } from "@/opportunity/domain/OpportunityType";
 import { ministryTypes, MinistryType } from "@/user/domain/MinistryType";
 
 export const profilingSchema = z.object({
@@ -9,11 +8,9 @@ export const profilingSchema = z.object({
   bio: z.string().min(60, t("profiling.fields.bio.error")),
   picture: z.string().min(64, t("profiling.fields.image.error")),
   interests: z
-    .array(
-      z.enum(Object.keys(opportunityTypes) as [OpportunityType, ...OpportunityType[]], {
-        message: t("profiling.fields.interests.error"),
-      })
-    )
+    .array(z.number(), {
+      message: t("profiling.fields.interests.error"),
+    })
     .min(4, t("profiling.fields.interests.error"))
     .max(10, t("profiling.fields.interests.error")),
   ministryType: z

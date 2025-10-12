@@ -3,15 +3,17 @@ import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import colors from "tailwindcss/colors";
 
 import { Button, Collapsable, Container, ImagePicker, Input, TagCloud, Text } from "@/components";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useEditProfile } from "@/user/application/useEditProfile";
 import { ministryTypes } from "@/user/domain/MinistryType";
 
 export default function EditProfile() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { skills } = useVolunteerSkills();
 
   const { form, onSubmit } = useEditProfile({
     onSuccess: () => router.back(),
@@ -20,12 +22,13 @@ export default function EditProfile() {
 
   const options = useMemo(
     () =>
-      Object.entries(opportunityTypes).map(([key, value]) => ({
-        ...value,
-        value: key,
-        label: t(`opportunity.types.${key}`),
+      skills.map((skill) => ({
+        value: skill.id.toString(),
+        label: skill.skill_name,
+        icon: skill.icon,
+        color: skill.color as keyof typeof colors,
       })),
-    [t]
+    [skills]
   );
 
   const ministryTypesOptions = useMemo(

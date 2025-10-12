@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import colors from "tailwindcss/colors";
 
 import {
   Button,
@@ -15,7 +16,7 @@ import {
   TagCloud,
   Text,
 } from "@/components";
-import { opportunityTypes } from "@/opportunity/domain/OpportunityType";
+import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useOpportunityEdit } from "@/opportunity/application/useOpportunityEdit";
 import { MapPicker } from "@/maps/components/MapPicker";
 import { useOpportunityDelete } from "@/opportunity/application/useOpportunityDelete";
@@ -28,6 +29,7 @@ export default function OpportunityEdit() {
   const id = useLocalSearchParams().id as string;
   const queryClient = useQueryClient();
   const router = useRouter();
+  const { skills } = useVolunteerSkills();
 
   const [mapOpen, setMapOpen] = useState(false);
 
@@ -44,12 +46,13 @@ export default function OpportunityEdit() {
 
   const types = useMemo(
     () =>
-      Object.entries(opportunityTypes).map(([key, value]) => ({
-        ...value,
-        value: key,
-        label: t(`opportunity.types.${key}`),
+      skills.map((skill) => ({
+        value: skill.id.toString(),
+        label: skill.skill_name,
+        icon: skill.icon,
+        color: skill.color as keyof typeof colors,
       })),
-    [t]
+    [skills]
   );
 
   const handleDeletePress = () => {

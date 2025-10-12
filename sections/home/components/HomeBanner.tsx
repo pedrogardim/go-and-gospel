@@ -18,7 +18,7 @@ const HomeBanner: React.FC<HomeBannerProps> = ({ variant = "top" }) => {
 
   if (variant === "top") {
     return (
-      <View className="bg-primary-dark px-5 pb-3 pt-3">
+      <View className="bg-primary-dark px-5 py-3">
         <Text className="text-md text-white text-center mb-1">
           {t("home.banner.discover", "Discover missionary opportunities near you")}
         </Text>
