@@ -31,13 +31,13 @@ export default function Index() {
   const { user } = useUserStore();
 
   //   Determine user variant
-
-  const variant: "visitor" | "volunteer" | "organization" = !session
+  const variant: "visitor" | "volunteer" | "organization" = !user?.id
     ? "visitor"
     : user.user_type === UserType.Organization
     ? "organization"
     : "volunteer";
 
+  console.log("variant", variant);
   // State
   const [refreshing, setRefreshing] = useState(false);
   const [scrollCount, setScrollCount] = useState(0);
