@@ -82,5 +82,3 @@ export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) 
 
   return { form, onSubmit, isLoading, opportunity };
 };
-
-

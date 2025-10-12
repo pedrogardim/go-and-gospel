@@ -1,4 +1,3 @@
-import { OpportunityType } from "./OpportunityType";
 import { ProfileOrganization } from "@/user/domain/ProfileOrganization";
 
 export type Opportunity = {
@@ -7,11 +6,12 @@ export type Opportunity = {
   title: string;
   description: string;
   start_date?: Date | null;
+  period?: "morning" | "afternoon" | "evening";
   end_date?: string;
   images?: string[];
   location_address?: string;
   profiles_organizations?: ProfileOrganization;
-  requirements: OpportunityType[];
+  requirements: number[];
   duration?: number | null;
   distance?: number;
   lat?: number;
@@ -33,5 +33,3 @@ export type OpportunityViewInput = {
   max_lat: number;
   max_long: number;
 };
-
-

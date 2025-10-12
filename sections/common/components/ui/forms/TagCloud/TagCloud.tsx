@@ -7,15 +7,15 @@ import Text from "../../foundation/Text/Text";
 import { MaterialIconType } from "../../foundation/Icon/Icon";
 import { Control, useController } from "react-hook-form";
 
-type Option = {
+export type TagCloudOption = {
   label: string;
-  value: string;
+  value: string | number;
   icon?: MaterialIconType;
   color?: keyof typeof colors;
 };
 
 export interface TagCloudProps {
-  options: Option[];
+  options: TagCloudOption[];
   allSelected?: boolean;
   selection?: string[];
   onSelect?: (value: string) => void;
@@ -51,22 +51,22 @@ const TagCloud: React.FC<TagCloudProps> = ({
   const { error: fieldError } = fieldState;
   const error = fieldError?.message;
 
-  const onPressHandler = (value: string) => {
+  const onPressHandler = (value: string | number) => {
     if (onSelect) {
-      onSelect(value);
+      onSelect(value as string);
     } else if (field) {
       field.onChange(
         field.value.includes(value)
-          ? field.value.filter((v: string) => v !== value)
+          ? field.value.filter((v: string | number) => v !== value)
           : [...(max ? field.value.reverse().slice(0, max - 1) : field.value), value]
       );
     }
   };
 
-  const onLongPressHandler = (value: string) => {
+  const onLongPressHandler = (value: string | number) => {
     if (!field) return;
     // Move the value to the beginning
-    let data = [...field.value].filter((item) => item !== value);
+    let data = [...field.value].filter((item: string | number) => item !== value);
     data.unshift(value);
     field.onChange(data);
   };
@@ -79,7 +79,7 @@ const TagCloud: React.FC<TagCloudProps> = ({
         </Text>
       )}
       <View className={clsx("flex flex-row flex-wrap")}>
-        {options.map((item: Option, index: number) => (
+        {options.map((item: TagCloudOption, index: number) => (
           <Tag
             key={index}
             label={item.label}

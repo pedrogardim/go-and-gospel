@@ -11,11 +11,11 @@ import { Skeleton } from "../Skeleton";
 
 export interface ImageProps extends RNImageProps {}
 
-const Image: React.FC<ImageProps> = ({ style, ...props }) => {
+const Image: React.FC<ImageProps> = ({ style, className, ...props }) => {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <View style={style} className={clsx("overflow-hidden")}>
+    <View style={style} className={clsx("overflow-hidden", className)}>
       {!loaded && <Skeleton />}
       <RNImage onLoadEnd={() => setLoaded(true)} className={clsx("w-full h-full")} {...props} />
     </View>

@@ -1,1 +1,1 @@
-export { default as TagCloud } from './TagCloud';
+export { default as TagCloud, type TagCloudOption } from "./TagCloud";

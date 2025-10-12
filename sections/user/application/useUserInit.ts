@@ -31,9 +31,6 @@ export const useUserInit = ({
       profileOrganizationRepository.getByUserId(session.user.id),
     ]);
 
-    console.log("volunteerProfile", volunteerProfile);
-    console.log("organizationProfile", organizationProfile);
-
     // If user doesn't have any profile, redirect to onboarding
     if (!volunteerProfile && !organizationProfile) {
       router.replace("/onboarding/profile-type");

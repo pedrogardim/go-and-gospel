@@ -7,6 +7,7 @@ import "../global.css";
 
 import "@/utils/axios";
 import "@/utils/i18n";
+import "@/utils/nativewind";
 
 import useAppSetup from "@/common/hooks/setup/useAppSetup";
 import { queryClient } from "@/interface/queryClient";

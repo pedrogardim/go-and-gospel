@@ -7,8 +7,31 @@ import { OpportunityListTypes } from "../domain/OpportunityListType";
 
 export class OpportunityRepository extends Repository<Opportunity> {
   constructor(client: SupabaseClient) {
-    super("opportunity_view", client);
+    super("opportunities", client);
   }
+
+  // Override get method to use view for reads
+  get = async (filters?: SupabaseFilter | SupabaseFilter[], select?: string) => {
+    const { data, error } = await this.client
+      .from("opportunity_view")
+      .select(select || "*")
+      .or(filters ? this.buildFilterString(filters) : undefined);
+
+    if (error) throw error;
+    return data as Opportunity[];
+  };
+
+  // Override getById method to use view for reads
+  getById = async (id: string, select?: string) => {
+    const { data, error } = await this.client
+      .from("opportunity_view")
+      .select(select || "*")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+    return data as Opportunity;
+  };
 
   // Apply filters and location
   exploreOpportunities = async (input: ExploreFiltersInput): Promise<Opportunity[]> => {
