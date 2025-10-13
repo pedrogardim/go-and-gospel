@@ -2,10 +2,11 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useMutation } from "react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslation } from "react-i18next";
 
 import {
   OpportunityCreationForm,
-  opportunityCreationSchema,
+  createOpportunityCreationSchema,
 } from "@/opportunity/domain/OpportunityCreationForm";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useOpportunityDetails } from "@/opportunity/application/useOpportunityDetails";
@@ -18,12 +19,13 @@ type UseOpportunityEditParams = {
 };
 
 export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) => {
+  const { t } = useTranslation();
   const { repo } = useApi();
   const { user } = useUserStore();
   const { opportunity } = useOpportunityDetails(id);
 
   const form = useForm<OpportunityCreationForm>({
-    resolver: zodResolver(opportunityCreationSchema),
+    resolver: zodResolver(createOpportunityCreationSchema(t)),
     mode: "onChange",
   });
 
@@ -36,24 +38,26 @@ export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) 
     const valid = await trigger();
     if (valid) {
       const opportunity = getValues();
+      // Filter out empty strings from images array
+      const images = opportunity.images?.filter((img) => img && img.trim() !== "") || [];
+
       updateOpportunity({
         id,
         org_user_id: user?.id,
         title: opportunity.title,
         description: opportunity.description,
         start_date: opportunity.start_date,
-        end_date: opportunity.end_date,
+        end_date: opportunity.end_date ? opportunity.end_date.toISOString() : undefined,
+        period: opportunity.period,
         duration: opportunity.duration,
         requirements: opportunity.requirements,
-        location_geography: `POINT(${opportunity.location.long} ${opportunity.location.lat})`,
-        location_address: opportunity.location.name,
+        location_geography: `POINT(${opportunity.location.longitude} ${opportunity.location.latitude})`,
+        location_address: opportunity.location.locationName,
         country: opportunity.location.country,
         vacancies: opportunity.vacancies,
-        contact_name: opportunity.contact_name,
-        contact_email: opportunity.contact_email,
-        contact_phone: opportunity.contact_phone,
-        images: opportunity.images,
-      });
+        images: images.length > 0 ? images : undefined,
+        active: opportunity.active,
+      } as any);
     }
   };
 
@@ -64,19 +68,20 @@ export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) 
       description: opportunity.description,
       start_date: opportunity.start_date ? new Date(opportunity.start_date) : undefined,
       end_date: opportunity.end_date ? new Date(opportunity.end_date) : undefined,
+      period: opportunity.period,
       duration: opportunity.duration || undefined,
       requirements: opportunity.requirements,
-      images: opportunity.images || [],
+      images: opportunity.images && opportunity.images.length > 0 ? opportunity.images : [""],
       location: {
-        lat: opportunity.lat || 0,
-        long: opportunity.long || 0,
-        name: opportunity.location_address || "",
+        locationName: opportunity.location_address || "",
+        city: "",
+        state: "",
         country: opportunity.country || "",
+        latitude: opportunity.lat || 0,
+        longitude: opportunity.long || 0,
       },
-      vacancies: opportunity.vacancies,
-      contact_name: opportunity.contact_name,
-      contact_email: opportunity.contact_email,
-      contact_phone: opportunity.contact_phone,
+      vacancies: opportunity.vacancies ?? undefined,
+      active: opportunity.active,
     });
   }, [opportunity, form]);
 

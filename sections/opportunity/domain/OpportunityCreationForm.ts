@@ -25,6 +25,7 @@ export const createOpportunityCreationSchema = (t: (key: string) => string) =>
     contact_name: z.string().optional(),
     contact_email: z.string().email().optional(),
     contact_phone: z.string().optional(),
+    active: z.boolean().optional(),
   });
 
 export type OpportunityCreationForm = {
@@ -48,4 +49,5 @@ export type OpportunityCreationForm = {
   contact_name?: string;
   contact_email?: string;
   contact_phone?: string;
+  active?: boolean;
 };

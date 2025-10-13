@@ -325,7 +325,25 @@
         }
       },
       "edit": {
-        "title": "Editar oportunidad"
+        "title": "Editar oportunidad",
+        "status": {
+          "published": "Publicado",
+          "draft": "Borrador"
+        },
+        "fields": {
+          "imageOptional": "Imagen de la Oportunidad (Opcional)",
+          "moreOptions": "Más Opciones",
+          "vacancies": "Número de Cupos"
+        },
+        "placeholders": {
+          "titleExample": "Ej: Refuerzo Escolar para Niños",
+          "vacanciesExample": "Ej: 5"
+        },
+        "actions": {
+          "delete": "Eliminar",
+          "saveAsDraft": "Borrador",
+          "update": "Actualizar"
+        }
       },
       "delete": {
         "title": "Eliminar oportunidad",

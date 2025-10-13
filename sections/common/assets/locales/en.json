@@ -325,7 +325,25 @@
         }
       },
       "edit": {
-        "title": "Edit mission"
+        "title": "Edit opportunity",
+        "status": {
+          "published": "Published",
+          "draft": "Draft"
+        },
+        "fields": {
+          "imageOptional": "Opportunity Image (Optional)",
+          "moreOptions": "More Options",
+          "vacancies": "Number of Spots"
+        },
+        "placeholders": {
+          "titleExample": "E.g: Tutoring for Children",
+          "vacanciesExample": "E.g: 5"
+        },
+        "actions": {
+          "delete": "Delete",
+          "saveAsDraft": "Draft",
+          "update": "Update"
+        }
       },
       "delete": {
         "title": "Delete mission",
