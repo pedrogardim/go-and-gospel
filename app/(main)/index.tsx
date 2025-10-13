@@ -10,6 +10,8 @@ import { UserType } from "@/user/domain/User";
 import { useGeolocation } from "@/home/application/useGeolocation";
 import { useHomeOpportunities } from "@/home/application/useHomeOpportunities";
 import { useHomeMetrics } from "@/home/application/useHomeMetrics";
+import { useOpportunityApplicationsCount } from "@/application/application/useOpportunityApplicationsCount";
+import { useToggleOpportunityActive } from "@/opportunity/application/useToggleOpportunityActive";
 
 import HomeHeader from "@/home/components/HomeHeader";
 import HomeBanner from "@/home/components/HomeBanner";
@@ -55,6 +57,13 @@ export default function Index() {
   const { metrics, loading: metricsLoading } = useHomeMetrics(
     variant === "organization" ? user.id : undefined
   );
+
+  // Organization-specific hooks
+  const opportunityIds = opportunities.map((opp) => opp.id);
+  const { data: applicantsCounts } = useOpportunityApplicationsCount(
+    variant === "organization" ? opportunityIds : []
+  );
+  const toggleActiveMutation = useToggleOpportunityActive();
 
   // Handlers
   const handleRefresh = useCallback(async () => {
@@ -112,6 +121,13 @@ export default function Index() {
     router.push("/onboarding/auth/signup");
   }, [router]);
 
+  const handleToggleActive = useCallback(
+    (opportunityId: string, currentActive: boolean) => {
+      toggleActiveMutation.mutate({ opportunityId, currentActive });
+    },
+    [toggleActiveMutation]
+  );
+
   // Render item
   const renderItem = useCallback(
     ({ item }: { item: Opportunity }) => (
@@ -121,11 +137,12 @@ export default function Index() {
         matchScore={(item as any).matchScore}
         onFavorite={handleFavorite}
         onApply={handleApply}
-        applicantsCount={0} // TODO: Get real count
+        onToggleActive={handleToggleActive}
+        applicantsCount={applicantsCounts?.[item.id] || 0}
         newApplicantsCount={0}
       />
     ),
-    [variant, handleFavorite, handleApply]
+    [variant, handleFavorite, handleApply, handleToggleActive, applicantsCounts]
   );
 
   // List header
@@ -205,10 +222,10 @@ export default function Index() {
         ListFooterComponent={renderFooter}
         contentContainerStyle={{
           paddingBottom: bottom + 8 + 72,
-          gap: 16,
           paddingHorizontal: 8,
           paddingTop: 16,
         }}
+        ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
         onEndReached={handleEndReached}
         onEndReachedThreshold={0.8}
         onScroll={handleScroll}

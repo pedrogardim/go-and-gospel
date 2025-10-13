@@ -15,6 +15,7 @@ interface CardImageProps {
   requirements?: number[];
   organizationName?: string;
   skills?: VolunteerSkillDB[];
+  size?: "default" | "compact";
 }
 
 export const CardImage = React.memo<CardImageProps>(
@@ -27,8 +28,10 @@ export const CardImage = React.memo<CardImageProps>(
     requirements,
     organizationName,
     skills = [],
+    size = "default",
   }) => {
     const { t } = useTranslation();
+    const isCompact = size === "compact";
 
     // Get primary requirement for fallback display
     const primaryRequirementId = requirements?.[0];
@@ -38,31 +41,44 @@ export const CardImage = React.memo<CardImageProps>(
 
     // Render fallback when no image
     const renderFallback = (showCategoryBadge = true) => {
+      const containerClass = isCompact ? "w-[60px] h-[60px] rounded-xl" : "w-full h-40";
+      const iconSize = isCompact ? "text-3xl" : "text-5xl";
+      const textSize = isCompact ? "text-xs" : "text-lg";
+
       return (
         <View className="relative">
           <LinearGradient
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             colors={["#0EA5E9", "#1E3A8A"]}
-            className="w-full h-40 items-center justify-center"
+            className={`${containerClass} items-center justify-center`}
           >
             {/* Icon */}
             {requirementData && (
               <View className="items-center mb-2">
-                <Icon name={requirementData.icon} className="text-white text-5xl" />
+                <Icon name={requirementData.icon} className={`text-white ${iconSize}`} />
               </View>
             )}
 
-            {/* Organization Name */}
-            {organizationName && (
-              <Text className="text-white text-lg font-bold text-center px-4" numberOfLines={2}>
+            {/* Label/Type - compact shows requirement name under icon; default shows org name */}
+            {isCompact && requirementData && (
+              <Text className="text-white text-[10px] font-normal" numberOfLines={1}>
+                {requirementData.skill_name}
+              </Text>
+            )}
+            {/* Organization Name - only show in default size */}
+            {!isCompact && organizationName && (
+              <Text
+                className={`text-white ${textSize} font-bold text-center px-4`}
+                numberOfLines={2}
+              >
                 {organizationName}
               </Text>
             )}
           </LinearGradient>
 
-          {/* Category Badge - only show if requested */}
-          {showCategoryBadge && requirementData && (
+          {/* Category Badge - only show if requested and not compact */}
+          {!isCompact && showCategoryBadge && requirementData && (
             <View className="absolute top-2 right-2">
               <View className="bg-white/90 px-3 py-1 rounded-full">
                 <Text className="text-xs font-semibold text-primary">
@@ -90,36 +106,51 @@ export const CardImage = React.memo<CardImageProps>(
     }
 
     if (variant === "organization") {
+      const imageClass = isCompact ? "w-[60px] h-[60px] rounded-lg" : "w-full h-40";
+      const badgePadding = isCompact ? "px-2 py-0.5" : "px-3 py-1";
+      const badgeTextSize = isCompact ? "text-[8px]" : "text-xs";
+      const badgePosition = isCompact ? "top-1 right-1" : "top-2 right-2";
+
       if (!imageUri) {
         return (
           <View className="relative">
             {renderFallback(false)}
-            {/* Active/inactive status badge */}
-            <View className="absolute top-2 right-2">
-              <View
-                className={`px-3 py-1 rounded-full ${isActive ? "bg-green-500" : "bg-neutral-400"}`}
-              >
-                <Text className="text-white text-xs font-bold">
-                  {isActive ? t("home.card.active", "Active") : t("home.card.inactive", "Inactive")}
-                </Text>
+            {/* Do not overlay status badge on compact thumbnail */}
+            {!isCompact && (
+              <View className={`absolute ${badgePosition}`}>
+                <View
+                  className={`${badgePadding} rounded-full ${
+                    isActive ? "bg-green-500" : "bg-neutral-400"
+                  }`}
+                >
+                  <Text className={`text-white ${badgeTextSize} font-bold`}>
+                    {isActive
+                      ? t("home.card.active", "Active")
+                      : t("home.card.inactive", "Inactive")}
+                  </Text>
+                </View>
               </View>
-            </View>
+            )}
           </View>
         );
       }
 
       return (
         <View className="relative">
-          <Image source={{ uri: imageUri }} className="w-full h-40" />
-          <View className="absolute top-2 right-2">
-            <View
-              className={`px-3 py-1 rounded-full ${isActive ? "bg-green-500" : "bg-neutral-400"}`}
-            >
-              <Text className="text-white text-xs font-bold">
-                {isActive ? t("home.card.active", "Active") : t("home.card.inactive", "Inactive")}
-              </Text>
+          <Image source={{ uri: imageUri }} className={imageClass} />
+          {!isCompact && (
+            <View className={`absolute ${badgePosition}`}>
+              <View
+                className={`${badgePadding} rounded-full ${
+                  isActive ? "bg-green-500" : "bg-neutral-400"
+                }`}
+              >
+                <Text className={`text-white ${badgeTextSize} font-bold`}>
+                  {isActive ? t("home.card.active", "Active") : t("home.card.inactive", "Inactive")}
+                </Text>
+              </View>
             </View>
-          </View>
+          )}
         </View>
       );
     }
