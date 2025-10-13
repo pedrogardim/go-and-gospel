@@ -12,10 +12,21 @@ export class OpportunityRepository extends Repository<Opportunity> {
 
   // Override get method to use view for reads
   get = async (filters?: SupabaseFilter | SupabaseFilter[], select?: string) => {
-    const { data, error } = await this.client
-      .from("opportunity_view")
-      .select(select || "*")
-      .or(filters ? this.buildFilterString(filters) : undefined);
+    let query = this.client.from("opportunity_view").select(select || "*");
+
+    if (filters) {
+      if (Array.isArray(filters[0])) {
+        (filters as SupabaseFilter[]).forEach((filter) => {
+          const [column, operator, value] = filter;
+          query = (query as any)[operator](column, value);
+        });
+      } else if (filters.length === 3) {
+        const [column, operator, value] = filters as SupabaseFilter;
+        query = (query as any)[operator](column, value);
+      }
+    }
+
+    const { data, error } = await query;
 
     if (error) throw error;
     return data as Opportunity[];

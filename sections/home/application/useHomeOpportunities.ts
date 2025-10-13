@@ -15,19 +15,22 @@ interface UseHomeOpportunitiesParams {
   location: { lat: number; long: number } | null;
   userSkills?: VolunteerSkill[];
   maxDistance?: number;
+  organizationId?: string;
 }
 
 // Create query key based on parameters
 const createQueryKey = (
   location: { lat: number; long: number } | null,
   maxDistance: number,
-  userSkills: VolunteerSkill[]
+  userSkills: VolunteerSkill[],
+  organizationId?: string
 ) => [
   "home-opportunities",
   location?.lat,
   location?.long,
   maxDistance,
   userSkills.sort().join(","), // Ensure consistent order for caching
+  organizationId,
 ];
 
 // Fetch opportunities function for useQuery
@@ -35,12 +38,21 @@ const fetchHomeOpportunities = async (
   location: { lat: number; long: number },
   maxDistance: number,
   userSkills: VolunteerSkill[],
-  repo: any
+  repo: any,
+  organizationId?: string
 ): Promise<Opportunity[]> => {
   if (!repo?.opportunity) {
     throw new Error("Repository not initialized");
   }
 
+  console.log("fetchHomeOpportunities", location, maxDistance, userSkills, organizationId);
+
+  // If organizationId is provided, fetch organization's opportunities
+  if (organizationId) {
+    return await repo.opportunity.list("myOpportunities", organizationId);
+  }
+
+  // Otherwise, fetch explore opportunities
   return await repo.opportunity.exploreOpportunities({
     lat: location.lat,
     long: location.long,
@@ -54,6 +66,7 @@ export const useHomeOpportunities = ({
   location,
   userSkills = [],
   maxDistance = 999999,
+  organizationId,
 }: UseHomeOpportunitiesParams) => {
   const { repo, client } = useApi();
   const [currentPage, setCurrentPage] = useState(0);
@@ -98,8 +111,8 @@ export const useHomeOpportunities = ({
 
   // Query key for caching
   const queryKey = useMemo(
-    () => createQueryKey(location, maxDistance, userSkills),
-    [location, maxDistance, userSkills]
+    () => createQueryKey(location, maxDistance, userSkills, organizationId),
+    [location, maxDistance, userSkills, organizationId]
   );
 
   // Main query for fetching opportunities
@@ -111,11 +124,17 @@ export const useHomeOpportunities = ({
     isRefetching,
   } = useQuery({
     queryKey,
-    queryFn: () =>
-      location
+    queryFn: () => {
+      // For organizations, location is not required
+      if (organizationId) {
+        return fetchHomeOpportunities(location!, maxDistance, userSkills, repo, organizationId);
+      }
+      // For others, location is required
+      return location
         ? fetchHomeOpportunities(location, maxDistance, userSkills, repo)
-        : Promise.resolve([]),
-    enabled: !!location && !!repo?.opportunity,
+        : Promise.resolve([]);
+    },
+    enabled: organizationId ? !!repo?.opportunity : !!location && !!repo?.opportunity,
     staleTime: 5 * 60 * 1000, // 5 minutes
     cacheTime: 10 * 60 * 1000, // 10 minutes
     retry: 3,
