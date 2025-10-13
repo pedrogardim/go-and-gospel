@@ -325,7 +325,25 @@
         }
       },
       "edit": {
-        "title": "Editar oportunidade"
+        "title": "Editar oportunidade",
+        "status": {
+          "published": "Publicado",
+          "draft": "Rascunho"
+        },
+        "fields": {
+          "imageOptional": "Imagem da Oportunidade (Opcional)",
+          "moreOptions": "Mais Opções",
+          "vacancies": "Número de Vagas"
+        },
+        "placeholders": {
+          "titleExample": "Ex: Reforço Escolar para Crianças",
+          "vacanciesExample": "Ex: 5"
+        },
+        "actions": {
+          "delete": "Excluir",
+          "saveAsDraft": "Rascunho",
+          "update": "Atualizar"
+        }
       },
       "delete": {
         "title": "Excluir oportunidade",

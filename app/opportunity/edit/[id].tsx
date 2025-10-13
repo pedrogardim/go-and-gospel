@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
-import { Alert, View } from "react-native";
+import { Alert, View, TouchableOpacity, ScrollView } from "react-native";
 import { useTranslation } from "react-i18next";
-import colors from "tailwindcss/colors";
+import clsx from "clsx";
 
 import {
   Button,
@@ -12,26 +12,32 @@ import {
   Input,
   Picker,
   Spinner,
-  Switch,
   TagCloud,
   Text,
 } from "@/components";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useOpportunityEdit } from "@/opportunity/application/useOpportunityEdit";
-import { MapPicker } from "@/maps/components/MapPicker";
 import { useOpportunityDelete } from "@/opportunity/application/useOpportunityDelete";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQueryClient } from "react-query";
-import { OpportunityApprovalStatus } from "@/opportunity/components/OpportunityApprovalStatus";
+import LocationAutocomplete from "@/maps/components/LocationAutocomplete/LocationAutocomplete";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+const TIME_PERIODS = [
+  { label: "Morning", value: "morning", time: "09:00" },
+  { label: "Afternoon", value: "afternoon", time: "14:00" },
+  { label: "Evening", value: "evening", time: "18:00" },
+] as const;
 
 export default function OpportunityEdit() {
   const { t } = useTranslation();
   const id = useLocalSearchParams().id as string;
+  const { bottom } = useSafeAreaInsets();
   const queryClient = useQueryClient();
   const router = useRouter();
   const { skills } = useVolunteerSkills();
 
-  const [mapOpen, setMapOpen] = useState(false);
+  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
 
   const { opportunity, form, onSubmit, isLoading } = useOpportunityEdit({
     id,
@@ -42,15 +48,13 @@ export default function OpportunityEdit() {
   });
   const { onDelete, isLoading: isDeleteLoading } = useOpportunityDelete();
 
-  const { location, noDuration, noStartDate } = form.getValues();
-
-  const types = useMemo(
+  const skillOptions = useMemo(
     () =>
       skills.map((skill) => ({
-        value: skill.id.toString(),
+        value: skill.id,
         label: skill.skill_name,
         icon: skill.icon,
-        color: skill.color as keyof typeof colors,
+        color: skill.color as any,
       })),
     [skills]
   );
@@ -62,109 +66,217 @@ export default function OpportunityEdit() {
     ]);
   };
 
+  const handlePeriodSelect = (period: string, time: string) => {
+    setSelectedPeriod(period);
+    form.setValue("period", period as "morning" | "afternoon" | "evening");
+    const currentDate = form.getValues("start_date") || new Date();
+    const [hours, minutes] = time.split(":").map(Number);
+    currentDate.setHours(hours, minutes, 0, 0);
+    form.setValue("start_date", currentDate);
+  };
+
+  const handleSaveAsDraft = async () => {
+    form.setValue("active", false);
+    await onSubmit();
+  };
+
+  const handleSaveAndPublish = async () => {
+    form.setValue("active", true);
+    await onSubmit();
+  };
+
+  const isActive = opportunity?.active ?? false;
+
   return (
-    <Container showBack scroll className="pb-12">
-      <Text className="font-bold text-3xl mb-6">{t("opportunity.edit.title")}</Text>
-      <ImagePicker icon="camera" name="image" control={form.control} />
-      <OpportunityApprovalStatus opportunity={opportunity} className="mt-5" />
-      <Input
-        name="title"
-        control={form.control}
-        label={t("opportunity.creation.fields.title")}
-        placeholder={t("opportunity.creation.placeholder.title")}
-        className="my-4"
-      />
-      <Input
-        name="description"
-        control={form.control}
-        label={t("opportunity.creation.fields.description")}
-        placeholder={t("opportunity.creation.placeholder.description")}
-        type="textarea"
-      />
-      <Switch
-        className="mt-4"
-        name="active"
-        control={form.control}
-        label={t("opportunity.creation.fields.active")}
-      />
-      <View className="h-[1px] bg-neutral-300 w-[80%] my-8 mx-auto" />
-      <Text className="font-bold text-neutral-500 mb-2">
-        {t("opportunity.creation.helper.duration")}
-      </Text>
-      <DatePicker
-        name="startDate"
-        control={form.control}
-        label={t("opportunity.creation.fields.startDate")}
-        className="mb-2"
-        disabled={noStartDate}
-      />
-      <Switch
-        className="my-4"
-        name="noStartDate"
-        control={form.control}
-        label={t("opportunity.creation.fields.noStartDate")}
-      />
-      <View className="flex flex-row gap-x-2">
-        <Input
-          name="duration"
-          control={form.control}
-          label={t("opportunity.creation.fields.duration")}
-          className="flex-1"
-          inputMode="numeric"
-          keyboardType="numeric"
-          maxLength={2}
-          disabled={noDuration}
-        />
-        <Picker
-          name="durationMultiplier"
-          label=" "
-          items={[
-            { label: t("opportunity.creation.duration.days"), value: 1 },
-            { label: t("opportunity.creation.duration.weeks"), value: 7 },
-            { label: t("opportunity.creation.duration.months"), value: 30 },
-          ]}
-          control={form.control}
-          className="flex-1"
-          disabled={noDuration}
-        />
+    <>
+      <Container scroll showBack className="flex-1">
+        {/* Header Section */}
+        <View className="flex-row items-center justify-between mb-6">
+          <Text className="font-bold text-3xl flex-1">{t("opportunity.edit.title")}</Text>
+          <View
+            className={clsx("px-3 py-1 rounded-full", isActive ? "bg-green-100" : "bg-gray-200")}
+          >
+            <Text
+              className={clsx(
+                "text-xs font-bold uppercase",
+                isActive ? "text-green-700" : "text-gray-600"
+              )}
+            >
+              {isActive
+                ? t("opportunity.edit.status.published")
+                : t("opportunity.edit.status.draft")}
+            </Text>
+          </View>
+        </View>
+
+        {/* Scrollable Form */}
+        <ScrollView className="flex-1 mb-20" showsVerticalScrollIndicator={false}>
+          {/* Main Form Fields */}
+          <View className="gap-4">
+            {/* 1. Título da Missão */}
+            <Input
+              name="title"
+              control={form.control}
+              label={t("opportunity.creation.fields.title")}
+              placeholder={t("opportunity.edit.placeholders.titleExample")}
+            />
+
+            {/* 2. Categoria (Tipo de Ministério) */}
+            <View>
+              <Text className="text-sm font-medium text-gray-700 mb-2">
+                {t("opportunity.creation.fields.ministryType")}
+              </Text>
+              <TagCloud name="requirements" control={form.control} options={skillOptions} max={3} />
+            </View>
+
+            {/* 3. Localização */}
+            <LocationAutocomplete
+              name="location"
+              control={form.control}
+              label={t("opportunity.creation.fields.location")}
+              placeholder={t("opportunity.creation.placeholders.location")}
+            />
+
+            {/* 4. Data e Horário */}
+            <DatePicker
+              name="start_date"
+              control={form.control}
+              label={t("opportunity.creation.fields.startDate")}
+            />
+
+            {/* Time Period Selector */}
+            <View>
+              <Text className="text-xs text-gray-500 mb-2 font-medium">
+                {t("opportunity.creation.fields.timePeriod")}
+              </Text>
+              <View className="flex-row gap-2">
+                {TIME_PERIODS.map((period) => (
+                  <TouchableOpacity
+                    key={period.value}
+                    onPress={() => handlePeriodSelect(period.value, period.time)}
+                    className={clsx(
+                      "flex-1 py-3 px-2 rounded-full border-2",
+                      selectedPeriod === period.value
+                        ? "bg-primary border-primary"
+                        : "bg-white border-gray-400"
+                    )}
+                  >
+                    <Text
+                      className={clsx(
+                        "text-center font-medium text-xs",
+                        selectedPeriod === period.value ? "text-white" : "text-gray-700"
+                      )}
+                    >
+                      {t(`opportunity.creation.timePeriods.${period.value}`)}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            {/* 5. Descrição Curta */}
+            <Input
+              name="description"
+              control={form.control}
+              label={t("opportunity.creation.fields.description")}
+              placeholder={t("opportunity.creation.placeholders.description")}
+              type="textarea"
+              maxLength={150}
+            />
+
+            {/* 6. Imagem da Oportunidade */}
+            <View>
+              <Text className="text-sm font-medium text-gray-700 mb-2">
+                {t("opportunity.edit.fields.imageOptional")}
+              </Text>
+              <ImagePicker icon="camera" name="images.0" control={form.control} />
+            </View>
+          </View>
+
+          {/* Advanced Fields (Collapsable) */}
+          <View className="mt-6">
+            <Text className="text-sm font-bold text-gray-700 mb-2 flex-row items-center">
+              {t("opportunity.edit.fields.moreOptions")}
+            </Text>
+            {/* <Collapsable height={100}> */}
+
+            {/* Número de Vagas */}
+            <Input
+              name="vacancies"
+              control={form.control}
+              label={t("opportunity.edit.fields.vacancies")}
+              placeholder={t("opportunity.edit.placeholders.vacanciesExample")}
+              inputMode="numeric"
+              keyboardType="numeric"
+            />
+
+            {/* Duração */}
+            {/* <View>
+                <Text className="text-sm font-medium text-gray-700 mb-2">Duração</Text>
+                <View className="flex-row gap-2">
+                  <Input
+                    name="duration"
+                    control={form.control}
+                    placeholder="Ex: 2"
+                    className="flex-1"
+                    inputMode="numeric"
+                    keyboardType="numeric"
+                  />
+                  <Picker
+                    name="durationMultiplier"
+                    items={[
+                      { label: t("opportunity.creation.duration.days"), value: 1 },
+                      { label: t("opportunity.creation.duration.weeks"), value: 7 },
+                      { label: t("opportunity.creation.duration.months"), value: 30 },
+                    ]}
+                    control={form.control}
+                    className="flex-1"
+                  />
+                </View>
+              </View> */}
+
+            {/* </Collapsable> */}
+          </View>
+
+          {/* Spacing for fixed footer */}
+        </ScrollView>
+
+        {/* Fixed Footer Actions */}
+
+        <Spinner visible={isLoading || isDeleteLoading} />
+      </Container>
+      <View
+        className="bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-6 py-4 gap-y-2"
+        style={{ paddingBottom: bottom }}
+      >
+        <View className="flex-row gap-2">
+          {/* Delete Button */}
+          <Button
+            onPress={handleDeletePress}
+            label={t("opportunity.edit.actions.delete")}
+            variant="danger"
+            className="flex-1"
+          />
+
+          {/* Save as Draft Button */}
+          <Button
+            onPress={handleSaveAsDraft}
+            label={t("opportunity.edit.actions.saveAsDraft")}
+            variant="secondary"
+            className="flex-1"
+          />
+
+          {/* Save and Publish Button */}
+        </View>
+        <View className="flex-row gap-2">
+          {/* Save and Publish Button */}
+          <Button
+            onPress={handleSaveAndPublish}
+            label={t("opportunity.edit.actions.update")}
+            className="flex-1"
+          />
+        </View>
       </View>
-      <Switch
-        className="mt-4"
-        name="noDuration"
-        control={form.control}
-        label={t("opportunity.creation.fields.noDuration")}
-      />
-      <View className="h-[1px] bg-neutral-300 w-[80%] my-8 mx-auto" />
-      <Text className="font-bold text-neutral-500 mb-4">
-        {t("opportunity.creation.helper.categories")}
-      </Text>
-      <Collapsable className="flex-1">
-        <TagCloud name="categories" control={form.control} options={types} hasMain />
-      </Collapsable>
-      <View className="h-[1px] bg-neutral-300 w-[80%] my-8 mx-auto" />
-      <Text className="font-bold text-neutral-500 mb-6 text-center">
-        {t("opportunity.creation.helper.location")}
-      </Text>
-      <Button
-        icon="map-marker"
-        variant="secondary"
-        label={location?.locationName || t("opportunity.creation.location.pick")}
-        onPress={() => setMapOpen((p) => !p)}
-      />
-      <MapPicker
-        open={mapOpen}
-        onClose={() => setMapOpen(false)}
-        name="location"
-        control={form.control}
-      />
-      <Button
-        onPress={handleDeletePress}
-        label={t("opportunity.delete.title")}
-        variant="text"
-        className="text-red-400 mt-6"
-      />
-      <Button onPress={onSubmit} label={t("action.save")} className="my-4" />
-      <Spinner visible={isLoading || isDeleteLoading} />
-    </Container>
+    </>
   );
 }
