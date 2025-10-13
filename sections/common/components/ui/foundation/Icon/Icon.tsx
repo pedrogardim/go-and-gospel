@@ -48,13 +48,15 @@ const colorMap: Record<string, string> = {
   "text-stone-600": colors.stone[600],
   "text-red-500": colors.red[500],
   "text-red-600": colors.red[600],
-  "text-green-600": colors.green[600],
   "text-yellow-500": colors.yellow[500],
   "text-yellow-600": colors.yellow[600],
   "text-lime-500": colors.lime[500],
   "text-lime-600": colors.lime[600],
   "text-indigo-500": colors.indigo[500],
   "text-indigo-600": colors.indigo[600],
+  "text-green-500": colors.green[500],
+  "text-green-600": colors.green[600],
+  "text-green-700": colors.green[700],
 };
 
 const parseClassName = (className?: string) => {

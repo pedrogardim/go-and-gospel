@@ -9,7 +9,8 @@ import { UserType } from "@/user/domain/User";
  * Only visible in __DEV__ mode.
  */
 export const DevUserSwitcher = () => {
-  const { switchUserType, getCurrentMockType, currentUserType } = useDevUserMock();
+  const { switchUserType, getCurrentMockType, currentUserType, toggleMockIsOwner, mockIsOwner } =
+    useDevUserMock();
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeMock, setActiveMock] = useState<DevUserType | null>(null);
   const [isSwitching, setIsSwitching] = useState(false);
@@ -27,6 +28,23 @@ export const DevUserSwitcher = () => {
     setIsSwitching(true);
     await switchUserType(type);
     setActiveMock(type);
+
+    // Give a brief moment for queries to refetch
+    setTimeout(() => {
+      setIsSwitching(false);
+    }, 500);
+  };
+
+  const handleToggleOwner = async () => {
+    setIsSwitching(true);
+
+    if (mockIsOwner === null) {
+      await toggleMockIsOwner(true);
+    } else if (mockIsOwner === true) {
+      await toggleMockIsOwner(false);
+    } else {
+      await toggleMockIsOwner(null);
+    }
 
     // Give a brief moment for queries to refetch
     setTimeout(() => {
@@ -100,6 +118,39 @@ export const DevUserSwitcher = () => {
             ))}
           </View>
 
+          {/* Owner Toggle */}
+          <View className="mt-3 pt-3 border-t border-gray-200">
+            <Text className="text-xs text-gray-600 mb-2 font-medium">Opportunity View:</Text>
+            <TouchableOpacity
+              className={`p-3 rounded-lg border-2 ${
+                mockIsOwner === null
+                  ? "bg-gray-100 border-transparent"
+                  : mockIsOwner
+                  ? "bg-purple-50 border-purple-500"
+                  : "bg-amber-50 border-amber-500"
+              }`}
+              onPress={handleToggleOwner}
+              activeOpacity={0.7}
+              disabled={isSwitching}
+            >
+              <Text
+                className={`text-sm text-center ${
+                  mockIsOwner === null
+                    ? "text-gray-600 font-medium"
+                    : mockIsOwner
+                    ? "text-purple-600 font-bold"
+                    : "text-amber-600 font-bold"
+                }`}
+              >
+                {mockIsOwner === null
+                  ? "🔄 Auto (Normal)"
+                  : mockIsOwner
+                  ? "👑 Force Owner View"
+                  : "👤 Force Volunteer View"}
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           {isSwitching && (
             <Text className="mt-2 text-xs text-orange-500 text-center font-semibold">
               ⏳ Updating...
@@ -107,7 +158,7 @@ export const DevUserSwitcher = () => {
           )}
 
           <Text className="mt-3 text-[11px] text-gray-400 text-center">
-            Current: {currentUserType || "None"}
+            User: {currentUserType || "None"}
           </Text>
         </View>
       )}
