@@ -23,7 +23,7 @@ export const OpportunityDetailsHeader = ({
 
   return (
     <View className="mb-2">
-      {/* Header with Kebab Menu */}
+      {/* Header */}
       <View className="flex-row justify-between items-start mb-2">
         {/* Title - Black color, better line height */}
         <Text
@@ -32,16 +32,6 @@ export const OpportunityDetailsHeader = ({
         >
           {title}
         </Text>
-
-        {/* Kebab Menu for Owner */}
-        {isOwner && onEdit && (
-          <IconButton
-            icon="dots-vertical"
-            className="text-neutral-500"
-            size="small"
-            onPress={onEdit}
-          />
-        )}
       </View>
 
       {/* Organization Info with Verification Badge */}
@@ -65,8 +55,9 @@ export const OpportunityDetailsHeader = ({
         {isOwner && approved && (
           <>
             <View className="mx-2 h-4 w-px bg-neutral-300" />
-            <View className="bg-green-100 px-2 py-1 rounded">
-              <Text className="text-green-700 text-xs font-medium">✓ Verificada</Text>
+            <View className="bg-green-100 px-2 py-1 rounded flex-row items-center">
+              <Icon name="check-decagram" className="text-green-700 text-xs mr-1" />
+              <Text className="text-green-700 text-xs font-medium">Verificada</Text>
             </View>
           </>
         )}

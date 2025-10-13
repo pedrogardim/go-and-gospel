@@ -2,8 +2,10 @@ import { useUserStore } from "@/user/store/useUserStore";
 import { UserType } from "@/user/domain/User";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQueryClient } from "react-query";
+import { useState, useEffect } from "react";
 
 const DEV_USER_TYPE_KEY = "@dev:user_type";
+const DEV_IS_OWNER_KEY = "@dev:is_owner";
 
 export type DevUserType = UserType | "visitor";
 
@@ -14,6 +16,21 @@ export type DevUserType = UserType | "visitor";
 export const useDevUserMock = () => {
   const { user, setUser } = useUserStore();
   const queryClient = useQueryClient();
+  const [mockIsOwner, setMockIsOwner] = useState<boolean | null>(null);
+
+  // Load mockIsOwner from storage on mount
+  useEffect(() => {
+    loadMockIsOwner();
+  }, []);
+
+  const loadMockIsOwner = async () => {
+    try {
+      const value = await AsyncStorage.getItem(DEV_IS_OWNER_KEY);
+      setMockIsOwner(value === "true" ? true : value === "false" ? false : null);
+    } catch (error) {
+      console.error("Error loading mockIsOwner:", error);
+    }
+  };
 
   /**
    * Switch to a different user type for testing
@@ -62,11 +79,45 @@ export const useDevUserMock = () => {
   };
 
   /**
+   * Toggle the "is owner" mock for testing opportunity views
+   */
+  const toggleMockIsOwner = async (value: boolean | null) => {
+    try {
+      if (value === null) {
+        await AsyncStorage.removeItem(DEV_IS_OWNER_KEY);
+        setMockIsOwner(null);
+      } else {
+        await AsyncStorage.setItem(DEV_IS_OWNER_KEY, value.toString());
+        setMockIsOwner(value);
+      }
+
+      // Invalidate queries to refresh UI
+      queryClient.invalidateQueries();
+
+      console.log(`[DevUserMock] Mock isOwner: ${value === null ? "disabled" : value}`);
+    } catch (error) {
+      console.error("Error toggling mockIsOwner:", error);
+    }
+  };
+
+  /**
+   * Get the mocked isOwner value, or return the actual value if not mocking
+   */
+  const getIsOwner = (actualIsOwner: boolean): boolean => {
+    if (mockIsOwner !== null) {
+      return mockIsOwner;
+    }
+    return actualIsOwner;
+  };
+
+  /**
    * Clear the mock and restore normal behavior
    */
   const clearMock = async () => {
     try {
       await AsyncStorage.removeItem(DEV_USER_TYPE_KEY);
+      await AsyncStorage.removeItem(DEV_IS_OWNER_KEY);
+      setMockIsOwner(null);
     } catch (error) {
       console.error("Error clearing mock:", error);
     }
@@ -75,7 +126,10 @@ export const useDevUserMock = () => {
   return {
     switchUserType,
     getCurrentMockType,
+    toggleMockIsOwner,
+    getIsOwner,
     clearMock,
     currentUserType: user.user_type,
+    mockIsOwner,
   };
 };

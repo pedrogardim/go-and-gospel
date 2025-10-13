@@ -11,7 +11,7 @@ export interface TextProps extends RNTextProps {
 
 export const Text: React.FC<TextProps> = ({ bold, children, style, className, ...props }) => {
   return (
-    <RNText className={clsx("text-neutral-700 font-medium", className)} style={style} {...props}>
+    <RNText className={clsx(className, "font-medium")} style={style} {...props}>
       {children}
     </RNText>
   );

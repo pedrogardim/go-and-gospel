@@ -37,7 +37,6 @@ export default function Index() {
     ? "organization"
     : "volunteer";
 
-  console.log("variant", variant);
   // State
   const [refreshing, setRefreshing] = useState(false);
   const [scrollCount, setScrollCount] = useState(0);

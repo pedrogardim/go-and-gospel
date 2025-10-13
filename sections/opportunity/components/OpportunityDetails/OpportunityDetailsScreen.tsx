@@ -5,19 +5,17 @@ import { Container } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { Application } from "@/application/domain/Application";
 import { useUserStore } from "@/user/store/useUserStore";
+import { useDevUserMock } from "@/common/hooks";
 
 import { OpportunitySheetCarousel } from "../OpportunitySheet/partials/OpportunitySheetCarousel";
 import { OpportunitySheetInfo } from "../OpportunitySheet/partials/OpportunitySheetInfo";
-
-import {
-  OpportunityDetailsHeader,
-  OpportunityDetailsInfoCard,
-  OpportunityDetailsVolunteerActions,
-  OpportunityDetailsOrgActions,
-  OpportunityDetailsApplicants,
-  OpportunityDetailsGuestOverlay,
-  OpportunityDetailsSocial,
-} from "./index";
+import { OpportunityDetailsHeader } from "./partials/OpportunityDetailsHeader";
+import { OpportunityDetailsInfoCard } from "./partials/OpportunityDetailsInfoCard";
+import { OpportunityDetailsVolunteerActions } from "./partials/OpportunityDetailsVolunteerActions";
+import { OpportunityDetailsOrgActions } from "./partials/OpportunityDetailsOrgActions";
+import { OpportunityDetailsApplicants } from "./partials/OpportunityDetailsApplicants";
+import { OpportunityDetailsGuestOverlay } from "./partials/OpportunityDetailsGuestOverlay";
+import { OpportunityDetailsSocial } from "./partials/OpportunityDetailsSocial";
 
 interface OpportunityDetailsScreenProps {
   opportunity: Opportunity;
@@ -34,7 +32,11 @@ export const OpportunityDetailsScreen = ({
 }: OpportunityDetailsScreenProps) => {
   const { user } = useUserStore();
   const router = useRouter();
+  const { getIsOwner } = useDevUserMock();
   const isGuest = !user || !user.id;
+
+  // Apply dev mock to isOwner if in development mode
+  const effectiveIsOwner = __DEV__ ? getIsOwner(isOwner) : isOwner;
 
   return (
     <>
@@ -42,7 +44,7 @@ export const OpportunityDetailsScreen = ({
         {/* Header Section with Edit Icon */}
         <OpportunityDetailsHeader
           opportunity={opportunity}
-          isOwner={isOwner}
+          isOwner={effectiveIsOwner}
           onEdit={() => router.push(`/opportunity/edit/${opportunity.id}`)}
         />
 
@@ -56,7 +58,7 @@ export const OpportunityDetailsScreen = ({
         <OpportunitySheetInfo opportunity={opportunity} />
 
         {/* Organization Owner View */}
-        {isOwner && (
+        {effectiveIsOwner && (
           <>
             <OpportunityDetailsOrgActions opportunity={opportunity} applications={applications} />
             <OpportunityDetailsApplicants
@@ -67,7 +69,7 @@ export const OpportunityDetailsScreen = ({
         )}
 
         {/* Volunteer View - Reordered for better UX */}
-        {!isOwner && (
+        {!effectiveIsOwner && (
           <>
             {/* Social Proof Banner - Right after cards */}
             <OpportunityDetailsSocial applications={applications} />
