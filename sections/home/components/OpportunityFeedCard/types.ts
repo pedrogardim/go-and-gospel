@@ -8,6 +8,7 @@ export interface OpportunityFeedCardProps {
   matchScore?: number;
   onFavorite?: (opportunityId: string) => void;
   onApply?: (opportunityId: string) => void;
+  onToggleActive?: (opportunityId: string, currentActive: boolean) => void;
   isFavorited?: boolean;
   applicantsCount?: number;
   newApplicantsCount?: number;

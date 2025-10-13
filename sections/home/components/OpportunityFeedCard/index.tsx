@@ -15,6 +15,7 @@ const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
   isFavorited = false,
   applicantsCount = 0,
   newApplicantsCount = 0,
+  onToggleActive,
   className = "",
 }) => {
   const router = useRouter();
@@ -72,6 +73,14 @@ const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
     [router, opportunity.id]
   );
 
+  const handleToggleActive = useCallback(
+    (e: any) => {
+      e.stopPropagation();
+      onToggleActive?.(opportunity.id, opportunity.active || false);
+    },
+    [onToggleActive, opportunity.id, opportunity.active]
+  );
+
   // Render appropriate card variant
   if (variant === "visitor" || variant === "volunteer") {
     return (
@@ -101,6 +110,7 @@ const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
       onPress={handlePress}
       onViewCandidates={handleViewCandidates}
       onEdit={handleEdit}
+      onToggleActive={handleToggleActive}
       className={className}
     />
   );

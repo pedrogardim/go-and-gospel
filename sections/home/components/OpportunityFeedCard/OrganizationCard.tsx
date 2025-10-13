@@ -6,8 +6,6 @@ import { useTranslation } from "react-i18next";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { CardImage } from "./CardImage";
-import { CardActions } from "./CardActions";
-import { ProgressBar } from "./ProgressBar";
 
 interface OrganizationCardProps {
   opportunity: Opportunity;
@@ -38,21 +36,34 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
     const { t } = useTranslation();
     const { skills } = useVolunteerSkills();
 
+    // Determine applicants count style
+    const getApplicantsStyle = () => {
+      if (applicantsCount === 0) {
+        return "text-neutral-500 text-sm";
+      } else if (applicantsCount < 5) {
+        return "text-[#4A90E2] text-base font-bold";
+      } else {
+        return "text-[#F5A623] text-base font-bold";
+      }
+    };
+
     return (
       <TouchableOpacity
-        activeOpacity={0.8}
+        activeOpacity={0.7}
         onPress={onPress}
         accessibilityLabel={opportunity.title}
         accessibilityRole="button"
+        className={`bg-white rounded-xl p-4 flex-row h-[88px] ${className}`}
         style={{
           shadowColor: "#000",
-          shadowOffset: { width: 0, height: 5 },
+          shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.1,
-          shadowRadius: 12,
-          elevation: 5,
+          shadowRadius: 4,
+          elevation: 2,
         }}
       >
-        <View className={`bg-white rounded-3xl shadow-lg overflow-hidden ${className}`}>
+        {/* Left Section - Thumbnail */}
+        <View className="mr-4">
           <CardImage
             imageUri={opportunity.images?.[0]}
             variant="organization"
@@ -60,57 +71,73 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
             requirements={opportunity.requirements}
             organizationName={opportunity.profiles_organizations?.org_name}
             skills={skills}
+            size="compact"
           />
+        </View>
 
-          <View className="p-4">
-            <Text className="text-lg font-bold text-neutral-800 mb-3" numberOfLines={2}>
-              {opportunity.title}
-            </Text>
+        {/* Center Section - Content */}
+        <View className="flex-1 justify-between">
+          {/* Title */}
+          <Text className="text-neutral-900 font-semibold text-lg" numberOfLines={1}>
+            {opportunity.title}
+          </Text>
 
-            {/* Metrics */}
-            <View className="flex-row items-center mb-2">
-              <MaterialCommunityIcons name="account-multiple" size={16} color="#0EA5E9" />
-              <Text className="text-sm text-neutral-700 ml-1">
+          {/* Metadata Row */}
+          <View className="flex-row items-center gap-3 mt-2">
+            {/* Applicants Count */}
+            <View className="flex-row items-center gap-1">
+              <MaterialCommunityIcons name="account-multiple" size={16} color="#6B7280" />
+              <Text className={getApplicantsStyle()}>
                 {applicantsCount} {t("home.card.applicants", "Applicants")}
               </Text>
-              {newApplicantsCount > 0 && (
-                <View className="bg-secondary px-2 py-0.5 rounded-full ml-2">
-                  <Text className="text-white text-xs font-bold">
-                    {newApplicantsCount} {t("home.card.new", "new")}
-                  </Text>
-                </View>
-              )}
             </View>
 
-            {opportunity.vacancies && (
-              <ProgressBar current={applicantsCount} total={opportunity.vacancies} />
-            )}
-
-            <View className="flex-row items-center mb-3">
-              <MaterialCommunityIcons name="calendar" size={14} color="#6B7280" />
-              <Text className="text-sm text-neutral-500 ml-1">{formattedDate}</Text>
+            {/* Date */}
+            <View className="flex-row items-center gap-1">
+              <MaterialCommunityIcons name="calendar-today" size={16} color="#6B7280" />
+              <Text className="text-neutral-500 text-sm">{formattedDate}</Text>
             </View>
+          </View>
+        </View>
 
-            <Text className="text-sm text-neutral-600 mb-3" numberOfLines={2}>
-              {opportunity.description}
+        {/* Right Section - Actions */}
+        <View className="items-end justify-between ml-2">
+          {/* Status Badge */}
+          <View
+            className={`px-2 py-1 rounded-md ${
+              opportunity.active ? "bg-green-500" : "bg-yellow-500"
+            }`}
+          >
+            <Text className="text-white text-xs font-bold">
+              {opportunity.active
+                ? t("home.card.active", "Active")
+                : t("home.card.paused", "Paused")}
             </Text>
+          </View>
 
-            <CardActions
-              variant="organization"
-              onViewCandidates={onViewCandidates}
-              onEdit={onEdit}
-              onToggleActive={onToggleActive}
-              isActive={opportunity.active}
-            />
+          {/* Action Icons */}
+          <View className="flex-row gap-2">
+            <TouchableOpacity
+              onPress={onEdit}
+              activeOpacity={0.6}
+              accessibilityLabel={t("home.card.edit", "Edit")}
+              accessibilityRole="button"
+            >
+              <MaterialCommunityIcons name="pencil" size={20} color="#6B7280" />
+            </TouchableOpacity>
 
-            {/* Expandable candidates section */}
-            {showCandidates && (
-              <View className="mt-3 pt-3 border-t border-neutral-200">
-                <Text className="text-sm text-neutral-600">
-                  {t("home.card.candidatesList", "Candidates list would appear here")}
-                </Text>
-              </View>
-            )}
+            <TouchableOpacity
+              onPress={onToggleActive}
+              activeOpacity={0.6}
+              accessibilityLabel={t("home.card.pause", "Pause")}
+              accessibilityRole="button"
+            >
+              <MaterialCommunityIcons
+                name={opportunity.active ? "pause-circle-outline" : "play-circle-outline"}
+                size={20}
+                color="#6B7280"
+              />
+            </TouchableOpacity>
           </View>
         </View>
       </TouchableOpacity>

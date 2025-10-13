@@ -59,4 +59,28 @@ export class ApplicationRepository extends Repository<Application> {
 
     return data as unknown as Application | null;
   };
+
+  getCountsByOpportunityIds = async (opportunityIds: string[]): Promise<Record<string, number>> => {
+    if (opportunityIds.length === 0) return {};
+
+    const { data, error } = await this.client
+      .from(this.tableName)
+      .select("opportunity_id")
+      .in("opportunity_id", opportunityIds)
+      .neq("status", ApplicationStatus.Denied);
+
+    if (error) throw error;
+
+    // Count applications per opportunity
+    const counts: Record<string, number> = {};
+    opportunityIds.forEach((id) => {
+      counts[id] = 0;
+    });
+
+    data?.forEach((application: any) => {
+      counts[application.opportunity_id] = (counts[application.opportunity_id] || 0) + 1;
+    });
+
+    return counts;
+  };
 }
