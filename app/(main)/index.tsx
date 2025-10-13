@@ -53,6 +53,7 @@ export default function Index() {
     userType: variant === "visitor" ? null : user.user_type || null,
     location,
     userSkills: [], // TODO: Get from user profile
+    organizationId: variant === "organization" ? user.id : undefined,
   });
   const { metrics, loading: metricsLoading } = useHomeMetrics(
     variant === "organization" ? user.id : undefined
@@ -243,7 +244,16 @@ export default function Index() {
       )}
       {variant === "organization" && (
         <IconButton
-          className="absolute bottom-24 right-4"
+          className="absolute right-4"
+          style={{
+            bottom: bottom + 132,
+            //shadow
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.25,
+            shadowRadius: 3.84,
+            elevation: 5,
+          }}
           variant="primary"
           size="medium"
           icon="plus"

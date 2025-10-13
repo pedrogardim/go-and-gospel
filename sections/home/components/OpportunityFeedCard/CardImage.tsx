@@ -41,7 +41,7 @@ export const CardImage = React.memo<CardImageProps>(
 
     // Render fallback when no image
     const renderFallback = (showCategoryBadge = true) => {
-      const containerClass = isCompact ? "w-[60px] h-[60px] rounded-xl" : "w-full h-40";
+      const containerClass = isCompact ? "h-full aspect-square rounded-xl" : "w-full h-40";
       const iconSize = isCompact ? "text-3xl" : "text-5xl";
       const textSize = isCompact ? "text-xs" : "text-lg";
 
@@ -55,7 +55,7 @@ export const CardImage = React.memo<CardImageProps>(
           >
             {/* Icon */}
             {requirementData && (
-              <View className="items-center mb-2">
+              <View className="items-center">
                 <Icon name={requirementData.icon} className={`text-white ${iconSize}`} />
               </View>
             )}
@@ -106,7 +106,7 @@ export const CardImage = React.memo<CardImageProps>(
     }
 
     if (variant === "organization") {
-      const imageClass = isCompact ? "w-[60px] h-[60px] rounded-lg" : "w-full h-40";
+      const imageClass = isCompact ? "h-full aspect-square rounded-xl" : "w-full h-40";
       const badgePadding = isCompact ? "px-2 py-0.5" : "px-3 py-1";
       const badgeTextSize = isCompact ? "text-[8px]" : "text-xs";
       const badgePosition = isCompact ? "top-1 right-1" : "top-2 right-2";

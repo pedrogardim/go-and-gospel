@@ -75,7 +75,7 @@ const IconButton: React.FC<IconButtonProps> = ({
   );
 
   return (
-    <TouchableOpacity onPress={onPress} disabled={disabled} activeOpacity={0.6}>
+    <TouchableOpacity onPress={onPress} disabled={disabled} activeOpacity={0.6} style={style}>
       <View className={buttonClasses}>
         <Icon name={icon} className={iconClasses} />
       </View>

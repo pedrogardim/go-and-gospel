@@ -53,7 +53,7 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
         onPress={onPress}
         accessibilityLabel={opportunity.title}
         accessibilityRole="button"
-        className={`bg-white rounded-xl p-4 flex-row h-[88px] ${className}`}
+        className={`bg-white rounded-xl p-3 flex-row h-[76px] ${className}`}
         style={{
           shadowColor: "#000",
           shadowOffset: { width: 0, height: 2 },
