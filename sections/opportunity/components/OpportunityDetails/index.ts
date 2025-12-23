@@ -7,3 +7,4 @@ export { OpportunityDetailsOrgActions } from "./partials/OpportunityDetailsOrgAc
 export { OpportunityDetailsApplicants } from "./partials/OpportunityDetailsApplicants";
 export { OpportunityDetailsSocial } from "./partials/OpportunityDetailsSocial";
 export { OpportunityDetailsGuestOverlay } from "./partials/OpportunityDetailsGuestOverlay";
+export { OpportunityDetailsSkeleton } from "./partials/OpportunityDetailsSkeleton";
