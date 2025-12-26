@@ -8,7 +8,7 @@ import { useApi } from "@/common/context/ApiContext";
 import { Message } from "../domain/Message";
 import { subscribe, unsubscribe, sendMessage, getMessages } from "../interface/chatApi";
 
-export const useChatConnection = (channelId: number, onError?: () => void) => {
+export const useChatConnection = (channelId: string | number, onError?: () => void) => {
   const queryClient = useQueryClient();
   const { user } = useUserStore();
   const { client, repo } = useApi();
@@ -23,13 +23,6 @@ export const useChatConnection = (channelId: number, onError?: () => void) => {
     initialData: [],
   });
 
-  const { data: connection, isLoading: isLoadingConnection } = useQuery({
-    queryKey: ["connection", channelId],
-    queryFn: () => repo.connection.getById(channelId),
-    enabled: !!client,
-    onError,
-  });
-
   const { mutate: sendMessageMutation } = useMutation({
     mutationKey: ["sendMessage"],
     mutationFn: sendMessage(client),
@@ -40,14 +33,12 @@ export const useChatConnection = (channelId: number, onError?: () => void) => {
           msg.text === variables.text ? { ...msg, pending: false } : msg
         )
       );
-      queryClient.invalidateQueries(["connections", channelId]);
     },
   });
 
   const onMessage = (payload: RealtimePostgresInsertPayload<Message>) => {
     if (payload.new.user_id === user.id) return;
     setMessages((prev: Message[] | undefined) => [payload.new, ...(prev as Message[])]);
-    queryClient.invalidateQueries(["connections", channelId]);
   };
 
   const handleSend = (message: Omit<Message, "id">) => {
@@ -55,7 +46,7 @@ export const useChatConnection = (channelId: number, onError?: () => void) => {
       { ...message, id: Date.now(), pending: true },
       ...(prev as Message[]),
     ]);
-    sendMessageMutation({ ...message, connection_id: channelId });
+    sendMessageMutation({ ...message, application_id: channelId as string });
   };
 
   useEffect(() => {
@@ -63,5 +54,5 @@ export const useChatConnection = (channelId: number, onError?: () => void) => {
     return () => unsubscribe(client)(channel as RealtimeChannel);
   }, []);
 
-  return { messages, handleSend, isLoading: isLoading || isLoadingConnection, connection };
+  return { messages, handleSend, isLoading };
 };

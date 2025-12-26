@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FlatList, FlatListProps, View } from "react-native";
+import { FlatList, FlatListProps, View, ActivityIndicator } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { neutral } from "tailwindcss/colors";
 
@@ -15,10 +15,22 @@ export const List = <T,>({ isLoading, type, contentContainerStyle, ...props }: L
   return (
     <View className="flex-1">
       <FlatList
+        className="flex-1"
         {...props}
         onScroll={(e) => setIsScrolling(e.nativeEvent.contentOffset.y > 0)}
-        ListEmptyComponent={isLoading ? <></> : <NoResults type={type} />}
-        contentContainerStyle={{ paddingBottom: 64, ...(contentContainerStyle as any) }}
+        ListEmptyComponent={
+          isLoading ? (
+            <View className="flex-1 justify-center items-center py-20">
+              <ActivityIndicator color="#6366f1" size="large" />
+            </View>
+          ) : (
+            <NoResults type={type} />
+          )
+        }
+        contentContainerStyle={[
+          { paddingBottom: 64, flexGrow: 1 },
+          contentContainerStyle as any,
+        ]}
       />
       {isScrolling && (
         <LinearGradient

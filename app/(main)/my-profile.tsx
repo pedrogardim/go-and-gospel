@@ -13,6 +13,10 @@ import { useUserProfile } from "@/user/application/useUserProfile";
 import { useModal } from "@/auth/context/ModalContext";
 import { Redirect } from "expo-router";
 import { useAuthStore } from "@/auth/store/useAuthStore";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import HomeHeader from "@/home/components/HomeHeader";
+import { useUserStore } from "@/user/store/useUserStore";
+import { UserType } from "@/user/domain/User";
 
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
@@ -20,6 +24,14 @@ export default function MyProfile() {
   const logout = useLogout();
   const { openModal } = useModal();
   const { session } = useAuthStore();
+  const { top } = useSafeAreaInsets();
+  const { user } = useUserStore();
+
+  const variant: "visitor" | "volunteer" | "organization" = !user?.id
+    ? "visitor"
+    : user.user_type === UserType.Organization
+    ? "organization"
+    : "volunteer";
 
   const profile = useUserProfile();
 
@@ -30,10 +42,20 @@ export default function MyProfile() {
   };
 
   return (
-    <Container style={{ padding: 16 }}>
-      <Text className="my-4 font-bold">{session?.user.email || "No email"}</Text>
-      <Button label="Logout" onPress={logout} />
-    </Container>
+    <View className="flex-1">
+      <View className="bg-white" style={{ paddingTop: top }}>
+        <HomeHeader
+          variant={variant}
+          userName={user?.email?.split("@")[0]}
+          notificationCount={0}
+          title={t("screen.profile", "Profile")}
+        />
+      </View>
+      <Container style={{ padding: 16 }}>
+        <Text className="my-4 font-bold">{session?.user.email || "No email"}</Text>
+        <Button label="Logout" onPress={logout} />
+      </Container>
+    </View>
   );
 
   const { name, images, created_at, is_verified } = profile;
