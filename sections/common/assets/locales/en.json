@@ -784,7 +784,19 @@
       },
       "applications": {
         "title": "No applications yet",
-        "text": "Send applications to join opportunities and grow your network"
+        "text": "Applications you send or receive will appear here.",
+        "volunteer": {
+          "text": "Apply to opportunities to find your place in the Kingdom!",
+          "button": "Explore opportunities"
+        },
+        "visitor": {
+          "text": "Log in to view and manage your applications.",
+          "button": "Login"
+        },
+        "organization": {
+          "text": "When someone applies to your opportunities, they will appear here.",
+          "button": "Create opportunity"
+        }
       },
       "feedbackReceived": {
         "title": "No feedback yet",

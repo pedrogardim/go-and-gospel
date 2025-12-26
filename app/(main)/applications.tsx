@@ -6,28 +6,20 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
-import { UserType } from "@/user/domain/User";
-import { useUserProfile } from "@/user/application/useUserProfile";
-import { useHomeMetrics } from "@/home/application/useHomeMetrics";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 export default function Applications() {
   const { top } = useSafeAreaInsets();
   const { t } = useTranslation();
   const { user } = useUserStore();
   const [search, setSearch] = useState("");
-
-  const variant: "visitor" | "volunteer" | "organization" = !user?.id
-    ? "visitor"
-    : user.user_type === UserType.Organization
-    ? "organization"
-    : "volunteer";
+  const variant = useUserVariant();
 
   return (
     <View className="flex-1 bg-neutral-200">
       {/* Brand Header */}
       <View className="bg-white" style={{ paddingTop: top }}>
         <HomeHeader
-          variant={variant}
           userName={user?.email?.split("@")[0]}
           notificationCount={0}
           title={t("screen.applications")}

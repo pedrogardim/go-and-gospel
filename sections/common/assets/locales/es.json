@@ -760,8 +760,20 @@
         "text": "Encuentra oportunidades que te interesen y postúlate a ellas"
       },
       "applications": {
-        "title": "Aún no tienes postulaciones",
-        "text": "Envía postulaciones para unirte a oportunidades y haz crecer tu red"
+        "title": "Aún no hay postulaciones",
+        "text": "Las postulaciones que envíes o recibas aparecerán aquí.",
+        "volunteer": {
+          "text": "¡Postúlate a oportunidades para encontrar tu lugar en el Reino!",
+          "button": "Explorar oportunidades"
+        },
+        "visitor": {
+          "text": "Inicia sesión para ver y gestionar tus postulaciones.",
+          "button": "Iniciar sesión"
+        },
+        "organization": {
+          "text": "Cuando alguien se postule a tus oportunidades, aparecerá aquí.",
+          "button": "Crear oportunidad"
+        }
       },
       "feedbackReceived": {
         "title": "Este usuario aún no ha recibido feedback",

@@ -1,8 +1,9 @@
 import { View, ViewProps } from "react-native";
 
 import { useTranslation } from "react-i18next";
-import { Href, useRouter } from "expo-router";
-import { Image } from "../../structure/Image";
+import { useRouter, Href } from "expo-router";
+// import { Image } from "../../structure/Image";
+import { useModal } from "@/auth/context/ModalContext";
 import { Text } from "../../foundation/Text";
 import { Button } from "../../actions/Button";
 
@@ -21,51 +22,54 @@ export type NoResultsType =
 
 type NoResultsProps = ViewProps & {
   type: NoResultsType;
-};
-
-const noResultsIllustration = {
-  missions: require("@/assets/images/illustration/empty.png"),
-  myMissions: require("@/assets/images/illustration/fitting.png"),
-  favorites: require("@/assets/images/illustration/favorite.png"),
-  involved: require("@/assets/images/illustration/collab.png"),
-  connections: require("@/assets/images/illustration/chatting.png"),
-  opportunities: require("@/assets/images/illustration/empty.png"),
-  myOpportunities: require("@/assets/images/illustration/fitting.png"),
-  applied: require("@/assets/images/illustration/collab.png"),
-  applications: require("@/assets/images/illustration/chatting.png"),
-  feedbackReceived: require("@/assets/images/illustration/feedback.png"),
-  feedbackGiven: require("@/assets/images/illustration/feedback2.png"),
+  variant?: "visitor" | "volunteer" | "organization";
 };
 
 const noResultsLinks: Partial<Record<NoResultsType, Href>> = {
-  myMissions: "/mission/creation",
-  myOpportunities: "/opportunity/creation",
+  myMissions: "/mission/creation" as Href,
+  myOpportunities: "/opportunity/creation" as Href,
 };
 
-export const NoResults = ({ type, ...props }: NoResultsProps) => {
+export const NoResults = ({ type, variant, ...props }: NoResultsProps) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const { openModal } = useModal();
+
+  const isApplications = type === "applications";
+
+  const getTarget = () => {
+    if (!isApplications) return { link: noResultsLinks[type] };
+
+    if (variant === "organization") return { link: "/opportunity/creation" as Href };
+    if (variant === "volunteer") return { link: "/explore" as Href };
+    if (variant === "visitor") return { action: () => openModal("auth") };
+
+    return {};
+  };
+
+  const { link, action } = getTarget();
+
+  const descriptionKey =
+    isApplications && variant ? `noResults.${type}.${variant}.text` : `noResults.${type}.text`;
+
+  const buttonLabelKey =
+    isApplications && variant ? `noResults.${type}.${variant}.button` : `noResults.${type}.button`;
 
   return (
     <View className="px-2" {...props}>
-      <Image
-        source={noResultsIllustration[type]}
-        className="aspect-[1.6] my-8 mx-auto h-40"
-        resizeMode="contain"
-      />
-      <View className="px-4">
+      <View className="px-4 py-10">
         <Text className="text-neutral-800 text-xl font-bold mt-2 text-center">
           {t(`noResults.${type}.title`)}
         </Text>
         <Text className="text-neutral-500 font-bold mt-2 text-center">
-          {t(`noResults.${type}.text`)}
+          {t(descriptionKey)}
         </Text>
-        {noResultsLinks[type] && (
-          <View className="px-4 mt-4">
+        {(link || action) && (
+          <View className="px-4 mt-8">
             <Button
-              label={t(`noResults.${type}.button`)}
+              label={t(buttonLabelKey)}
               block={false}
-              onPress={() => router.push(noResultsLinks[type] as Href)}
+              onPress={() => (action ? action() : router.push(link as Href))}
             />
           </View>
         )}
