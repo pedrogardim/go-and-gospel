@@ -243,7 +243,7 @@ export default function Index() {
         <IconButton
           className="absolute right-4"
           style={{
-            bottom: bottom + 132,
+            bottom: bottom + 32,
             //shadow
             shadowColor: "#000",
             shadowOffset: { width: 0, height: 2 },

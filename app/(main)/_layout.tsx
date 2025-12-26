@@ -7,6 +7,8 @@ import { useUserStore } from "@/user/store/useUserStore";
 import { useModal } from "@/auth/context/ModalContext";
 import { navigationOptions } from "@/navigation/domain/NavigationOptions";
 import { CustomTabBar } from "@/navigation/components/CustomTabBar";
+import { UserType } from "@/user/domain/User";
+import { Href } from "expo-router";
 
 export default function TabLayout() {
   const { t } = useTranslation();
@@ -14,9 +16,9 @@ export default function TabLayout() {
   const router = useRouter();
   const { openModal } = useModal();
 
-  const handleNavigation = (route: (typeof navigationOptions)[number]["url"]) => {
+  const handleNavigation = (route: string) => {
     if (!user.id) return openModal("auth");
-    router.push(`/(main)${route}`);
+    router.push(`/(main)${route}` as Href);
   };
 
   return (
@@ -33,10 +35,16 @@ export default function TabLayout() {
           options={{
             title: t(option.title),
             tabBarButton: (props) => (
-              <TouchableOpacity {...props} onPress={() => handleNavigation(option.url)} />
+              <TouchableOpacity
+                {...props}
+                onPress={() => handleNavigation(option.url)}
+              />
             ),
             tabBarIcon: ({ color, focused }) => (
-              <TabBarIcon name={focused ? option.activeIcon : option.icon} color={color} />
+              <TabBarIcon
+                name={(focused ? option.activeIcon : option.icon) as any}
+                color={color}
+              />
             ),
           }}
         />

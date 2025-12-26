@@ -1,33 +1,29 @@
 import React from "react";
 import { View, TouchableOpacity, Text, Platform } from "react-native";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { LinearGradient } from "expo-linear-gradient";
 
-export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+export function CustomTabBar({
+  state,
+  descriptors,
+  navigation,
+}: BottomTabBarProps) {
   const { bottom } = useSafeAreaInsets();
+
   return (
     <View
-      className="absolute bottom-0 left-0 right-0 px-5 pb-2"
+      className="bg-white border-t border-neutral-100"
       style={{
-        marginBottom: bottom,
+        paddingBottom: bottom > 0 ? bottom : 12,
         ...(Platform.OS === "web" && {
-          maxWidth: 640, // max-w-screen-sm equivalent
+          maxWidth: 640,
           alignSelf: "center",
+          width: "100%",
         }),
       }}
     >
-      <View
-        className="flex-row bg-white rounded-full py-2 px-3 justify-between items-center"
-        style={{
-          shadowColor: "#000",
-          shadowOffset: { width: 0, height: 10 },
-          shadowOpacity: 0.25,
-          shadowRadius: 25,
-          elevation: 10,
-        }}
-      >
+      <View className="flex-row justify-around items-center pt-3">
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
           const isFocused = state.index === index;
@@ -51,11 +47,17 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
             });
           };
 
-          // Get icon name from options
+          // Resolve icon name
           const iconName = options.tabBarIcon
-            ? ((options.tabBarIcon as any)({ focused: isFocused, color: "", size: 24 }) as any)
-                ?.props?.name
+            ? ((options.tabBarIcon as any)({
+                focused: isFocused,
+                color: "",
+                size: 24,
+              }) as any)?.props?.name
             : "circle";
+
+          // For future: dynamic badge count
+          const badgeCount = route.name === "applications" ? 0 : 0;
 
           return (
             <TouchableOpacity
@@ -66,31 +68,34 @@ export function CustomTabBar({ state, descriptors, navigation }: BottomTabBarPro
               testID={options.tabBarTestID}
               onPress={onPress}
               onLongPress={onLongPress}
-              className={`flex-row items-center rounded-full ${isFocused ? "shadow" : ""}`}
+              activeOpacity={0.7}
+              className="items-center justify-center flex-1"
             >
-              {isFocused ? (
-                <LinearGradient
-                  colors={["#0EA5E9", "#1E3A8A"]}
-                  start={{ x: 0, y: -1 }}
-                  end={{ x: 0, y: 1 }}
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    paddingVertical: 12,
-                    paddingHorizontal: 12,
-                    borderRadius: 9999,
-                    gap: 6,
-                  }}
+              <View className="items-center relative">
+                <Ionicons
+                  name={iconName as any}
+                  size={24}
+                  color={isFocused ? "#1E3A8A" : "#9CA3AF"}
+                />
+                {badgeCount > 0 && (
+                  <View className="absolute -top-1 -right-1 bg-red-500 rounded-full w-4 h-4 items-center justify-center border-2 border-white">
+                    <Text className="text-white text-[8px] font-bold">
+                      {badgeCount}
+                    </Text>
+                  </View>
+                )}
+                <Text
+                  className={`text-[10px] mt-1 font-medium ${
+                    isFocused ? "text-primary" : "text-neutral-400"
+                  }`}
+                  style={{ fontFamily: "Quicksand_500Medium" }}
                 >
-                  <MaterialCommunityIcons name={iconName} size={28} color="#FFFFFF" />
-                  <Text className="font-bold text-white">{options.title}</Text>
-                </LinearGradient>
-              ) : (
-                <>
-                  <MaterialCommunityIcons name={iconName} size={28} color="#9ca3af" />
-                </>
-              )}
+                  {options.title}
+                </Text>
+                {isFocused && (
+                  <View className="absolute -bottom-2 w-1 h-1 rounded-full bg-primary" />
+                )}
+              </View>
             </TouchableOpacity>
           );
         })}
