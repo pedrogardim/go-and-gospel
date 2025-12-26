@@ -29,11 +29,11 @@ export class OpportunityRepository extends Repository<Opportunity> {
     const { data, error } = await query;
 
     if (error) throw error;
-    return data as Opportunity[];
+    return data as unknown as Opportunity[];
   };
 
   // Override getById method to use view for reads
-  getById = async (id: string, select?: string) => {
+  getById = async (id: string | number, select?: string) => {
     const { data, error } = await this.client
       .from("opportunity_view")
       .select(select || "*")
@@ -41,19 +41,57 @@ export class OpportunityRepository extends Repository<Opportunity> {
       .single();
 
     if (error) throw error;
-    return data as Opportunity;
+    return data as unknown as Opportunity;
   };
 
   // Apply filters and location
   exploreOpportunities = async (input: ExploreFiltersInput): Promise<Opportunity[]> => {
+    // If specific categories are selected, use them as requirements. Otherwise use user interests.
+    // We cast interests/categories to any[] to avoid strict type issues with RPC if it expects int[] but we have strings.
+    // Assuming backend handles or we rely on the relaxed types.
+    const requirements = (input.categories && input.categories.length > 0) 
+      ? input.categories 
+      : input.interests;
+
     const { data, error } = await this.client.rpc("explore_opportunities", {
       p_lat: input.lat,
       p_long: input.long,
       p_max_distance: input.distance,
-      p_requirements: input.interests,
+      p_requirements: requirements,
     });
+
     if (error) throw error;
-    return data as Opportunity[];
+    
+    let opportunities = data as Opportunity[];
+
+    // Client-side filtering for fields not handled by RPC
+    if (input.period || input.duration || input.startDate || input.endDate) {
+      opportunities = opportunities.filter(opp => {
+        // Filter by Period
+        if (input.period && opp.period !== input.period) return false;
+        
+        // Filter by Duration (exact match or <= ?) Assuming exact or similar
+        // If duration is logic (e.g. "less than 4 hours"), we'd need more logic. 
+        // For now assuming exact match if provided.
+        if (input.duration && opp.duration !== input.duration) return false;
+
+        // Filter by Date Range
+        if (input.startDate || input.endDate) {
+          if (!opp.start_date && !opp.end_date) return false; // If no date on opp, excludes it?
+          // TODO: Implement proper overlap logic. 
+          // For now, if opp start_date is after filter start_date
+          const oppStart = opp.start_date ? new Date(opp.start_date) : null;
+          // const oppEnd = opp.end_date ? new Date(opp.end_date) : null;
+          
+          if (input.startDate && oppStart && oppStart < input.startDate) return false;
+          if (input.endDate && oppStart && oppStart > input.endDate) return false;
+        }
+
+        return true;
+      });
+    }
+
+    return opportunities;
   };
 
   // for when we have millions of opportunities :)

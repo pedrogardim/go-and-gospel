@@ -2,7 +2,7 @@ import { Opportunity } from "@/opportunity/domain/Opportunity";
 
 export type OpportunityVariant = "visitor" | "volunteer" | "organization";
 
-export interface OpportunityFeedCardProps {
+export interface ExploreOpportunityCardProps {
   opportunity: Opportunity;
   variant: OpportunityVariant;
   matchScore?: number;

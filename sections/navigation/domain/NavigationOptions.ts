@@ -9,13 +9,6 @@ export const navigationOptions = [
     key: "index",
   },
   {
-    title: "screen.explore",
-    url: "/explore" as const,
-    icon: "compass-outline",
-    activeIcon: "compass",
-    key: "explore",
-  },
-  {
     title: "screen.applications", // "Conectar"
     url: "/applications" as const,
     icon: "chatbubbles-outline",
