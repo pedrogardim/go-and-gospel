@@ -669,8 +669,8 @@
     },
     "screen": {
       "home": "Home",
-      "explore": "Home",
-      "applications": "Applications",
+      "explore": "Explore",
+      "applications": "Connect",
       "profile": "Profile",
       "opportunities": "Opportunities"
     },
