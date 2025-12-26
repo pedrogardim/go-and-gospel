@@ -11,4 +11,14 @@ export const exploreFiltersSchema = z.object({
 
 export type ExploreFilters = z.infer<typeof exploreFiltersSchema>;
 
-export type ExploreFiltersInput = ExploreFilters & { lat: number; long: number };
+export interface ExploreFiltersInput {
+  lat: number;
+  long: number;
+  distance: number;
+  interests?: string[] | number[]; // Relaxed type
+  categories?: number[];
+  period?: "morning" | "afternoon" | "evening" | null;
+  duration?: number | null;
+  startDate?: Date | null;
+  endDate?: Date | null;
+}

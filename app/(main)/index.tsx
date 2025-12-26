@@ -9,19 +9,24 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useUserVariant } from "@/user/application/useUserVariant";
 import { UserType } from "@/user/domain/User";
 import { useGeolocation } from "@/home/application/useGeolocation";
-import { useHomeOpportunities } from "@/home/application/useHomeOpportunities";
+import { useExploreOpportunities } from "@/explore/application/useExploreOpportunities";
+import { useExploreFilters } from "@/explore/application/useExploreFilters";
 import { useHomeMetrics } from "@/home/application/useHomeMetrics";
 import { useOpportunityApplicationsCount } from "@/application/application/useOpportunityApplicationsCount";
 import { useToggleOpportunityActive } from "@/opportunity/application/useToggleOpportunityActive";
 
 import HomeHeader from "@/home/components/HomeHeader";
 import HomeBanner from "@/home/components/HomeBanner";
-import OpportunityFeedCard from "@/home/components/OpportunityFeedCard";
-import MetricsGrid from "@/home/components/MetricsGrid";
-import FilterChips from "@/home/components/FilterChips";
+import ExploreControlBar from "@/explore/components/ExploreControlBar";
+import ExploreSortSheet from "@/explore/components/ExploreSortSheet";
+import ExploreFilterSheet from "@/explore/components/ExploreFilterSheet";
+import ExploreMap from "@/explore/features/ExploreMap";
+import ExploreOpportunityCard from "@/explore/components/ExploreOpportunityCard";
+import ExploreFilterChips from "@/explore/components/ExploreFilterChips";
 import SkeletonCard from "@/home/components/SkeletonCard";
 import EmptyState from "@/home/components/EmptyState";
 import ConversionBottomSheet from "@/home/components/ConversionBottomSheet";
+
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { IconButton } from "@/common/components";
 
@@ -40,16 +45,22 @@ export default function Index() {
   const [refreshing, setRefreshing] = useState(false);
   const [scrollCount, setScrollCount] = useState(0);
   const [showConversionModal, setShowConversionModal] = useState(false);
-  const [selectedFilter, setSelectedFilter] = useState("upcoming");
+  const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const filterSheetRef = useRef<BottomSheet>(null);
+  const sortSheetRef = useRef<BottomSheet>(null);
+
+  // Filter Hooks
+  const { filters, updateFilter, clearFilters, activeFilterCount } = useExploreFilters();
 
   // Hooks
   const { location, loading: locationLoading } = useGeolocation();
-  const { opportunities, loading, loadingMore, hasMore, loadMore } = useHomeOpportunities({
+  const { opportunities, loading, loadingMore, hasMore, loadMore, refetch } = useExploreOpportunities({
     userType: variant === "visitor" ? null : user.user_type || null,
     location,
     userSkills: [], // TODO: Get from user profile
+    filters, // Pass the active filters
     organizationId: variant === "organization" ? user.id : undefined,
   });
   const { metrics, loading: metricsLoading } = useHomeMetrics(
@@ -66,9 +77,9 @@ export default function Index() {
   // Handlers
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
-    // Reload would be handled by re-fetching in useHomeOpportunities
-    setTimeout(() => setRefreshing(false), 1000);
-  }, []);
+    await refetch();
+    setRefreshing(false);
+  }, [refetch]);
 
   const handleScroll = useCallback(() => {
     if (variant === "visitor") {
@@ -83,10 +94,10 @@ export default function Index() {
   }, [variant, scrollCount, showConversionModal]);
 
   const handleEndReached = useCallback(() => {
-    if (hasMore && !loadingMore) {
+    if (hasMore && !loadingMore && viewMode === "list") {
       loadMore();
     }
-  }, [hasMore, loadingMore, loadMore]);
+  }, [hasMore, loadingMore, loadMore, viewMode]);
 
   const handleFavorite = useCallback((opportunityId: string) => {
     console.log("Toggle favorite:", opportunityId);
@@ -126,10 +137,18 @@ export default function Index() {
     [toggleActiveMutation]
   );
 
+  const handleOpenFilters = useCallback(() => {
+    filterSheetRef.current?.expand();
+  }, []);
+
+  const handleOpenSort = useCallback(() => {
+    sortSheetRef.current?.expand();
+  }, []);
+
   // Render item
   const renderItem = useCallback(
     ({ item }: { item: Opportunity }) => (
-      <OpportunityFeedCard
+      <ExploreOpportunityCard
         opportunity={item}
         variant={variant}
         matchScore={(item as any).matchScore}
@@ -143,21 +162,24 @@ export default function Index() {
     [variant, handleFavorite, handleApply, handleToggleActive, applicantsCounts]
   );
 
-  // List header
-  const renderHeader = useCallback(() => {
-    return (
-      <>
-        {variant === "visitor" && <HomeBanner variant="top" />}
-        {variant === "volunteer" && (
-          <FilterChips
-            selectedFilter={selectedFilter}
-            onFilterChange={setSelectedFilter}
-            userCity="Curitiba" // TODO: Get from user profile
-          />
-        )}
-      </>
-    );
-  }, [variant, metrics, metricsLoading, selectedFilter]);
+  // Fixed Header (DNS Layout)
+  const renderFixedHeader = useCallback(() => {
+     // Gate: Hide controls for visitors or if organization 
+
+     if (variant === "organization") return null;
+     if (variant === "visitor") return <HomeBanner variant="top" />;
+     
+     return (
+        <ExploreControlBar
+            viewMode={viewMode}
+            onToggleView={setViewMode}
+            onFilterPress={handleOpenFilters}
+            onSortPress={handleOpenSort}
+            activeFilterCount={activeFilterCount}
+            sortMode={filters.sortMode}
+        />
+     );
+  }, [variant, viewMode, activeFilterCount, filters.sortMode, handleOpenFilters, handleOpenSort]);
 
   // List footer
   const renderFooter = useCallback(() => {
@@ -171,7 +193,11 @@ export default function Index() {
     }
 
     if (!hasMore && opportunities.length > 0 && variant === "visitor") {
-      return <HomeBanner variant="bottom" />;
+      return (
+         <View className="pb-8">
+             <HomeBanner variant="bottom" />
+         </View>
+      );
     }
 
     return null;
@@ -208,30 +234,67 @@ export default function Index() {
           metricsLoading={metricsLoading}
         />
       </View>
+      
+      {/* Fixed Toggle & Filters (DNS) */}
+      {renderFixedHeader()}
 
-      {/* Feed */}
-      {renderHeader()}
-      <FlatList
-        data={opportunities}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        // ListHeaderComponent={}
-        ListEmptyComponent={renderEmpty}
-        ListFooterComponent={renderFooter}
-        contentContainerStyle={{
-          paddingBottom: bottom + 8 + 72,
-          paddingHorizontal: 8,
-          paddingTop: 16,
+      {/* Feed Content */}
+      <View className="flex-1">
+          {viewMode === "list" ? (
+             <FlatList
+                data={opportunities}
+                renderItem={renderItem}
+                keyExtractor={(item) => item.id}
+                ListEmptyComponent={renderEmpty}
+                ListFooterComponent={renderFooter}
+                contentContainerStyle={{
+                  paddingBottom: bottom + 8 + 72,
+                  paddingHorizontal: 8,
+                  paddingTop: 16, // Top padding for list content elements
+                }}
+                ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
+                onEndReached={handleEndReached}
+                onEndReachedThreshold={0.8}
+                onScroll={handleScroll}
+                scrollEventThrottle={400}
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+            />
+          ) : (
+             <View className="flex-1 relative">
+                <ExploreMap 
+                    opportunities={opportunities} 
+                    userLocation={location}
+                    onSelectOpportunity={(opp) => router.push(`/opportunity/${opp.id}`)}
+                    variant={variant}
+                />
+             </View>
+          )}
+      </View>
+
+      {/* Modals & Sheets */}
+      <ExploreFilterSheet 
+        bottomSheetRef={filterSheetRef}
+        filters={filters}
+        userLocation={location ? "Curitiba" : null}
+        onApply={(newFilters) => {
+             Object.entries(newFilters).forEach(([key, value]) => {
+                 updateFilter(key as keyof typeof filters, value);
+             });
+             filterSheetRef.current?.close();
         }}
-        ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
-        onEndReached={handleEndReached}
-        onEndReachedThreshold={0.8}
-        onScroll={handleScroll}
-        scrollEventThrottle={400}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+        onClose={() => filterSheetRef.current?.close()}
       />
 
-      {/* Conversion Modal for Visitors */}
+      <ExploreSortSheet 
+        bottomSheetRef={sortSheetRef}
+        currentSort={filters.sortMode}
+        onSelectSort={(sort) => {
+            updateFilter("sortMode", sort);
+            sortSheetRef.current?.close();
+        }}
+        onClose={() => sortSheetRef.current?.close()}
+      />
+
       {variant === "visitor" && (
         <ConversionBottomSheet
           ref={bottomSheetRef}
@@ -239,12 +302,12 @@ export default function Index() {
           onClose={handleCloseConversionModal}
         />
       )}
+      
       {variant === "organization" && (
         <IconButton
           className="absolute right-4"
           style={{
             bottom: bottom + 32,
-            //shadow
             shadowColor: "#000",
             shadowOffset: { width: 0, height: 2 },
             shadowOpacity: 0.25,

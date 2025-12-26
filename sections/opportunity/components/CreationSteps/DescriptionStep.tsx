@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button, Input, Text } from "@/components";
 import { UseFormReturn } from "react-hook-form";
 import { OpportunityCreationForm } from "@/opportunity/domain/OpportunityCreationForm";
-import OpportunityFeedCard from "@/home/components/OpportunityFeedCard";
+import ExploreOpportunityCard from "@/explore/components/ExploreOpportunityCard";
 import { useOrganizationProfile } from "@/user/application/useOrganizationProfile";
 
 interface DescriptionStepProps {
@@ -80,7 +80,7 @@ export const DescriptionStep = ({ form, onSubmit, onNext }: DescriptionStepProps
       {/* Preview Section */}
       <View className="mb-6">
         <Text className="font-bold text-lg mb-3">{t("opportunity.creation.preview.title")}</Text>
-        <OpportunityFeedCard opportunity={previewOpportunity as any} variant="volunteer" />
+        <ExploreOpportunityCard opportunity={previewOpportunity as any} variant="volunteer" />
       </View>
 
       <Button

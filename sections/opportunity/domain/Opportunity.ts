@@ -11,7 +11,7 @@ export type Opportunity = {
   images?: string[];
   location_address?: string;
   profiles_organizations?: ProfileOrganization;
-  requirements: number[];
+  requirements: (number | string)[];
   duration?: number | null;
   distance?: number;
   lat?: number;

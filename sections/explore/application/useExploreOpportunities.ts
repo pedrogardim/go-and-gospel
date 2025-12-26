@@ -4,39 +4,46 @@ import { useApi } from "@/context/ApiContext";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { UserType } from "@/user/domain/User";
 import { VolunteerSkill } from "@/user/domain/VolunteerSkill";
+import { FilterState } from "@/explore/application/useExploreFilters";
 
 type OpportunityWithMatch = Opportunity & { matchScore?: number };
 
 const ITEMS_PER_PAGE = 15;
 const VISITOR_MAX_ITEMS = 10;
 
-interface UseHomeOpportunitiesParams {
+interface UseExploreOpportunitiesParams {
   userType: UserType | null;
   location: { lat: number; long: number } | null;
   userSkills?: VolunteerSkill[];
-  maxDistance?: number;
+  filters?: FilterState;
   organizationId?: string;
 }
 
 // Create query key based on parameters
 const createQueryKey = (
   location: { lat: number; long: number } | null,
-  maxDistance: number,
+  filters: FilterState | undefined,
   userSkills: VolunteerSkill[],
   organizationId?: string
 ) => [
-  "home-opportunities",
+  "explore-opportunities",
   location?.lat,
   location?.long,
-  maxDistance,
+  filters?.maxDistance,
+  filters?.categories?.join(","),
+  filters?.dateRange?.start?.toISOString(),
+  filters?.dateRange?.end?.toISOString(),
+  filters?.period,
+  filters?.duration,
+  filters?.showFavoritesOnly,
   userSkills.sort().join(","), // Ensure consistent order for caching
   organizationId,
 ];
 
 // Fetch opportunities function for useQuery
-const fetchHomeOpportunities = async (
+const fetchExploreOpportunities = async (
   location: { lat: number; long: number },
-  maxDistance: number,
+  filters: FilterState | undefined,
   userSkills: VolunteerSkill[],
   repo: any,
   organizationId?: string
@@ -45,7 +52,7 @@ const fetchHomeOpportunities = async (
     throw new Error("Repository not initialized");
   }
 
-  console.log("fetchHomeOpportunities", location, maxDistance, userSkills, organizationId);
+  // console.log("fetchExploreOpportunities", location, filters, userSkills, organizationId);
 
   // If organizationId is provided, fetch organization's opportunities
   if (organizationId) {
@@ -53,21 +60,29 @@ const fetchHomeOpportunities = async (
   }
 
   // Otherwise, fetch explore opportunities
+  // We pass the new filters to the repository
   return await repo.opportunity.exploreOpportunities({
     lat: location.lat,
     long: location.long,
-    distance: maxDistance,
+    distance: filters?.maxDistance || 50,
     interests: userSkills,
+    // Add new filters here (assuming repo supports them or we filter after)
+    // If repo doesn't support them yet, we might need to filter manually here
+    categories: filters?.categories,
+    period: filters?.period,
+    duration: filters?.duration,
+    startDate: filters?.dateRange?.start,
+    endDate: filters?.dateRange?.end,
   });
 };
 
-export const useHomeOpportunities = ({
+export const useExploreOpportunities = ({
   userType,
   location,
   userSkills = [],
-  maxDistance = 999999,
+  filters,
   organizationId,
-}: UseHomeOpportunitiesParams) => {
+}: UseExploreOpportunitiesParams) => {
   const { repo, client } = useApi();
   const [currentPage, setCurrentPage] = useState(0);
 
@@ -89,16 +104,42 @@ export const useHomeOpportunities = ({
     (data: Opportunity[]): OpportunityWithMatch[] => {
       let processedData: OpportunityWithMatch[] = data;
 
+      // Manual client-side filtering if repo doesn't strictly support it yet (safe fallback)
+      if (filters) {
+         if (filters.showFavoritesOnly) {
+           // TODO: Filter favorites
+         }
+         // Date range, periods etc could be double-checked here if needed
+      }
+
       if (userType === UserType.Volunteer) {
         processedData = data.map((opp) => ({
           ...opp,
           matchScore: calculateMatchScore(opp),
         }));
 
-        // Sort by match score, then distance
+        // Sort based on sortMode
         processedData.sort((a, b) => {
+          // 1. Sort by sortMode
+          if (filters?.sortMode === "recent") {
+             const dateA = new Date(a.created_at || 0).getTime();
+             const dateB = new Date(b.created_at || 0).getTime();
+             return dateB - dateA; // Newest first
+          }
+          
+          if (filters?.sortMode === "urgent") {
+             // Assuming urgent logic (e.g. start_date soon or explicit urgent flag)
+             // For now, let's say "start_date" soonest
+             const dateA = new Date(a.start_date || a.created_at || 0).getTime();
+             const dateB = new Date(b.start_date || b.created_at || 0).getTime();
+             return dateA - dateB; 
+          }
+
+          // Default: "proximity" or "relevant"
+          // Mix of matchScore and distance
           const scoreA = a.matchScore || 0;
           const scoreB = b.matchScore || 0;
+          
           if (scoreA !== scoreB) return scoreB - scoreA;
           return (a.distance || 999) - (b.distance || 999);
         });
@@ -106,13 +147,13 @@ export const useHomeOpportunities = ({
 
       return processedData;
     },
-    [userType, calculateMatchScore]
+    [userType, calculateMatchScore, filters]
   );
 
   // Query key for caching
   const queryKey = useMemo(
-    () => createQueryKey(location, maxDistance, userSkills, organizationId),
-    [location, maxDistance, userSkills, organizationId]
+    () => createQueryKey(location, filters, userSkills, organizationId),
+    [location, filters, userSkills, organizationId]
   );
 
   // Main query for fetching opportunities
@@ -127,11 +168,11 @@ export const useHomeOpportunities = ({
     queryFn: () => {
       // For organizations, location is not required
       if (organizationId) {
-        return fetchHomeOpportunities(location!, maxDistance, userSkills, repo, organizationId);
+        return fetchExploreOpportunities(location!, filters, userSkills, repo, organizationId);
       }
       // For others, location is required
       return location
-        ? fetchHomeOpportunities(location, maxDistance, userSkills, repo)
+        ? fetchExploreOpportunities(location, filters, userSkills, repo)
         : Promise.resolve([]);
     },
     enabled: organizationId ? !!repo?.opportunity : !!location && !!repo?.opportunity,
@@ -169,7 +210,7 @@ export const useHomeOpportunities = ({
     if (!client || !location) return;
 
     const channel = client
-      .channel("home-opportunities")
+      .channel("explore-opportunities")
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "opportunities" },

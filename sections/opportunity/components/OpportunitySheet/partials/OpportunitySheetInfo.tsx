@@ -1,51 +1,51 @@
+import React from "react";
 import { View } from "react-native";
-import { useTranslation } from "react-i18next";
-import colors from "tailwindcss/colors";
-
-import { TagCloud, Text } from "@/components";
+import { Text, Tag } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
+import { useTranslation } from "react-i18next";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 
-type OpportunitySheetInfoProps = {
+interface OpportunitySheetInfoProps {
   opportunity: Opportunity;
-};
+}
 
-export const OpportunitySheetInfo = ({ opportunity }: OpportunitySheetInfoProps) => {
+export const OpportunitySheetInfo: React.FC<OpportunitySheetInfoProps> = ({ opportunity }) => {
   const { t } = useTranslation();
   const { skills } = useVolunteerSkills();
 
-  const { requirements, description } = opportunity;
+  const getSkillLabel = (id: number) => {
+    return skills.find(s => s.id === id)?.skill_name || id.toString();
+  };
 
   return (
-    <View className="mb-4">
-      {/* Requirements Tags */}
-      <TagCloud
-        className="w-full mb-2"
-        allSelected
-        options={requirements
-          .map((reqId) => {
-            const skill = skills.find((s) => s.id === reqId);
-            return skill
-              ? {
-                  label: skill.skill_name,
-                  value: reqId.toString(),
-                  color: skill.color as keyof typeof colors,
-                  icon: skill.icon,
-                }
-              : null;
-          })
-          .filter((item): item is NonNullable<typeof item> => item !== null)}
-      />
+    <View className="mt-4">
+      {/* Description */}
+      <Text className="text-xl font-bold text-neutral-900 mb-2">
+        {t("opportunity.details.sections.description", "Sobre a oportunidade")}
+      </Text>
+      <Text className="text-base text-neutral-600 leading-6 mb-6">
+        {opportunity.description}
+      </Text>
 
-      {/* Description Section */}
-      <View>
-        <Text className="text-lg font-semibold text-neutral-900 mb-3">
-          {t("opportunity.details.sections.about")}
-        </Text>
-        <Text className="text-base text-neutral-700 leading-6">
-          {description || t("opportunity.details.noDescription")}
-        </Text>
-      </View>
+      {/* Requirements */}
+      {opportunity.requirements && opportunity.requirements.length > 0 && (
+        <View className="mb-6">
+          <Text className="text-xl font-bold text-neutral-900 mb-3">
+            {t("opportunity.details.sections.requirements", "Requisitos")}
+          </Text>
+          <View className="flex-row flex-wrap gap-2">
+            {opportunity.requirements.map((reqId) => (
+              <Tag 
+                key={reqId} 
+                label={getSkillLabel(Number(reqId))} 
+                selected
+                color="blue"
+                className="px-3 py-1.5"
+              />
+            ))}
+          </View>
+        </View>
+      )}
     </View>
   );
 };

@@ -1,12 +1,12 @@
 import React, { useState, useCallback, useMemo } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { OpportunityFeedCardProps } from "./types";
+import { ExploreOpportunityCardProps } from "./types";
 import { VolunteerCard } from "./VolunteerCard";
 import { OrganizationCard } from "./OrganizationCard";
 import { formatDate, formatDistance } from "./utils";
 
-const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
+const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
   opportunity,
   variant,
   matchScore,
@@ -43,7 +43,7 @@ const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
     (e: any) => {
       e.stopPropagation();
       if (variant !== "visitor") {
-        setFavorite((prev) => !prev);
+        setFavorite((prev: boolean) => !prev);
         onFavorite?.(opportunity.id);
       }
     },
@@ -116,4 +116,4 @@ const OpportunityFeedCard: React.FC<OpportunityFeedCardProps> = ({
   );
 };
 
-export default React.memo(OpportunityFeedCard);
+export default React.memo(ExploreOpportunityCard);
