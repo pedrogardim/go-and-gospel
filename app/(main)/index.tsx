@@ -111,15 +111,23 @@ export default function Index() {
     [router]
   );
 
+  const handleOpenFilters = useCallback(() => {
+    filterSheetRef.current?.expand();
+  }, []);
+
+  const handleOpenSort = useCallback(() => {
+    sortSheetRef.current?.expand();
+  }, []);
+
   const handleEmptyAction = useCallback(() => {
     if (variant === "visitor") {
       router.push("/onboarding/auth/signup");
     } else if (variant === "volunteer") {
-      router.push("/profile/edit");
+      handleOpenFilters();
     } else {
       router.push("/opportunity/creation");
     }
-  }, [variant, router]);
+  }, [variant, router, handleOpenFilters]);
 
   const handleCloseConversionModal = useCallback(() => {
     setShowConversionModal(false);
@@ -137,13 +145,7 @@ export default function Index() {
     [toggleActiveMutation]
   );
 
-  const handleOpenFilters = useCallback(() => {
-    filterSheetRef.current?.expand();
-  }, []);
 
-  const handleOpenSort = useCallback(() => {
-    sortSheetRef.current?.expand();
-  }, []);
 
   // Render item
   const renderItem = useCallback(
