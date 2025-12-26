@@ -8,9 +8,10 @@ import { NoResults, NoResultsType } from "../../feedback/NoResults/NoResults";
 interface ListProps<T> extends FlatListProps<T> {
   type: NoResultsType;
   isLoading?: boolean;
+  variant?: "visitor" | "volunteer" | "organization";
 }
 
-export const List = <T,>({ isLoading, type, contentContainerStyle, ...props }: ListProps<T>) => {
+export const List = <T,>({ isLoading, type, variant, contentContainerStyle, ...props }: ListProps<T>) => {
   const [isScrolling, setIsScrolling] = useState(false);
   return (
     <View className="flex-1">
@@ -21,10 +22,10 @@ export const List = <T,>({ isLoading, type, contentContainerStyle, ...props }: L
         ListEmptyComponent={
           isLoading ? (
             <View className="flex-1 justify-center items-center py-20">
-              <ActivityIndicator color="#6366f1" size="large" />
+              <ActivityIndicator color="#1E3A8A" size="large" />
             </View>
           ) : (
-            <NoResults type={type} />
+            <NoResults type={type} variant={variant} />
           )
         }
         contentContainerStyle={[

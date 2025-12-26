@@ -1,11 +1,12 @@
 import React, { useState, useCallback, useRef } from "react";
 import { View, FlatList, RefreshControl, Platform } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import BottomSheet from "@gorhom/bottom-sheet";
 
 import { useAuthStore } from "@/auth/store/useAuthStore";
 import { useUserStore } from "@/user/store/useUserStore";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useUserVariant } from "@/user/application/useUserVariant";
 import { UserType } from "@/user/domain/User";
 import { useGeolocation } from "@/home/application/useGeolocation";
 import { useHomeOpportunities } from "@/home/application/useHomeOpportunities";
@@ -32,12 +33,8 @@ export default function Index() {
   const { session } = useAuthStore();
   const { user } = useUserStore();
 
-  //   Determine user variant
-  const variant: "visitor" | "volunteer" | "organization" = !user?.id
-    ? "visitor"
-    : user.user_type === UserType.Organization
-    ? "organization"
-    : "volunteer";
+  // Determine user variant
+  const variant = useUserVariant();
 
   // State
   const [refreshing, setRefreshing] = useState(false);
@@ -200,7 +197,6 @@ export default function Index() {
       {/* Safe Area with white background */}
       <View className="bg-white" style={{ paddingTop: top }}>
         <HomeHeader
-          variant={variant}
           userName={variant === "volunteer" ? "Volunteer" : undefined} // TODO: Get from profile
           userAvatar={undefined} // TODO: Get from profile
           orgName={variant === "organization" ? "Organization" : undefined} // TODO: Get from profile

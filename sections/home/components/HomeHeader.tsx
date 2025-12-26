@@ -6,11 +6,11 @@ import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import CompactMetricsHeader from "./CompactMetricsHeader";
 import { HomeMetrics } from "../domain/HomeMetrics";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 const APP_LOGO = require("@/assets/images/icon.png");
 
 interface HomeHeaderProps {
-  variant: "visitor" | "volunteer" | "organization";
   userName?: string;
   userAvatar?: string;
   orgName?: string;
@@ -25,7 +25,6 @@ interface HomeHeaderProps {
 }
 
 const HomeHeader: React.FC<HomeHeaderProps> = ({
-  variant,
   userName,
   userAvatar,
   orgName,
@@ -37,6 +36,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   metrics,
   metricsLoading = false,
 }) => {
+  const variant = useUserVariant();
   const router = useRouter();
   const { t } = useTranslation();
 

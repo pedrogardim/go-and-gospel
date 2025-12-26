@@ -1,9 +1,15 @@
 import { ApplicationListItem } from "./ApplicationListItem";
 import { useListApplications } from "@/application/application/useListApplications";
 import { List } from "@/common/components";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
-export const ApplicationList = ({ search = "" }: { search?: string }) => {
+export const ApplicationList = ({ 
+  search = "", 
+}: { 
+  search?: string;
+}) => {
   const { data: applications, isFetching, refetch } = useListApplications();
+  const variant = useUserVariant();
 
   const filteredApplications = (applications || []).filter((app) => {
     const searchLower = search.toLowerCase();
@@ -28,6 +34,7 @@ export const ApplicationList = ({ search = "" }: { search?: string }) => {
       renderItem={({ item, index }) => <ApplicationListItem application={item} index={index} />}
       type="applications"
       isLoading={isFetching}
+      variant={variant}
     />
   );
 };

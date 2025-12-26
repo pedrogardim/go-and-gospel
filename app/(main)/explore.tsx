@@ -17,8 +17,8 @@ import {
 } from "@/opportunity/components";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
-import { UserType } from "@/user/domain/User";
 import { useTranslation } from "react-i18next";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 export default function Explore() {
   const { top, bottom } = useSafeAreaInsets();
@@ -30,11 +30,7 @@ export default function Explore() {
   const { focused, opportunities, setFocused, filters, opportunity } =
     useExploreOpportunities(location);
 
-  const variant: "visitor" | "volunteer" | "organization" = !user?.id
-    ? "visitor"
-    : user.user_type === UserType.Organization
-    ? "organization"
-    : "volunteer";
+  const variant = useUserVariant();
 
   const filtersCount = Object.entries(filters.getValues()).filter(
     (filter) => !!filter[1] && (!Array.isArray(filter[1]) || filter[1].length)
@@ -57,7 +53,6 @@ export default function Explore() {
     <>
       <View className="bg-white" style={{ paddingTop: top }}>
         <HomeHeader
-          variant={variant}
           userName={user?.email?.split("@")[0]}
           notificationCount={0}
           title={t("screen.explore", "Explore")}

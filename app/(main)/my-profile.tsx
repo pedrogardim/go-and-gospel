@@ -16,7 +16,7 @@ import { useAuthStore } from "@/auth/store/useAuthStore";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
-import { UserType } from "@/user/domain/User";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
@@ -27,11 +27,7 @@ export default function MyProfile() {
   const { top } = useSafeAreaInsets();
   const { user } = useUserStore();
 
-  const variant: "visitor" | "volunteer" | "organization" = !user?.id
-    ? "visitor"
-    : user.user_type === UserType.Organization
-    ? "organization"
-    : "volunteer";
+  const variant = useUserVariant();
 
   const profile = useUserProfile();
 
@@ -45,7 +41,6 @@ export default function MyProfile() {
     <View className="flex-1">
       <View className="bg-white" style={{ paddingTop: top }}>
         <HomeHeader
-          variant={variant}
           userName={user?.email?.split("@")[0]}
           notificationCount={0}
           title={t("screen.profile", "Profile")}

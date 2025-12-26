@@ -761,7 +761,19 @@
       },
       "applications": {
         "title": "Nenhuma candidatura ainda",
-        "text": "Você ainda não se conectou com nenhum ministério ou voluntário. Encontre um agora!"
+        "text": "As candidaturas que você enviar ou receber aparecerão aqui.",
+        "volunteer": {
+          "text": "Candidate-se a oportunidades para encontrar o seu lugar no Reino!",
+          "button": "Explorar oportunidades"
+        },
+        "visitor": {
+          "text": "Faça login para ver e gerenciar suas candidaturas.",
+          "button": "Entrar"
+        },
+        "organization": {
+          "text": "Quando alguém se candidatar às suas oportunidades, aparece aqui.",
+          "button": "Criar oportunidade"
+        }
       },
       "feedbackReceived": {
         "title": "Nenhum feedback ainda",

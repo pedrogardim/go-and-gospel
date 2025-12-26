@@ -7,7 +7,7 @@ import { useListOpportunities } from "@/opportunity/application/useListOpportuni
 import { opportunityListTypes } from "@/opportunity/domain/OpportunityListType";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
-import { UserType } from "@/user/domain/User";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -22,11 +22,7 @@ export default function Opportunities() {
   } = useListOpportunities();
   const { user } = useUserStore();
 
-  const variant: "visitor" | "volunteer" | "organization" = !user?.id
-    ? "visitor"
-    : user.user_type === UserType.Organization
-    ? "organization"
-    : "volunteer";
+  const variant = useUserVariant();
 
   const listTypesIcons = {
     myOpportunities: "account",
@@ -37,7 +33,6 @@ export default function Opportunities() {
     <View className="flex-1">
       <View className="bg-white" style={{ paddingTop: top }}>
         <HomeHeader
-          variant={variant}
           userName={user?.email?.split("@")[0]}
           notificationCount={0}
           title={t("screen.opportunities")}
