@@ -7,7 +7,11 @@ export const useListApplications = () => {
   const { user } = useUserStore();
   return useQuery({
     queryKey: ["applications", user?.id],
-    queryFn: () => repo?.application.getForUser(user?.id),
+    queryFn: async () => {
+      if (!repo) return [];
+      return repo.application.getForUser(user?.id);
+    },
+    enabled: !!repo,
   });
 };
 

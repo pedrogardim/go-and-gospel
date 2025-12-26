@@ -207,6 +207,7 @@ export default function Index() {
           isVerified={false}
           hasNewMatches={false}
           notificationCount={0}
+          showMetrics={true}
           metrics={metrics}
           metricsLoading={metricsLoading}
         />

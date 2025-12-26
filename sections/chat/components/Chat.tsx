@@ -5,7 +5,7 @@ import { useEffect, useMemo } from "react";
 import { indigo, neutral } from "tailwindcss/colors";
 
 type ChatProps = {
-  channelId: number;
+  channelId: string | number;
 };
 
 export const Chat = ({ channelId }: ChatProps) => {
@@ -30,7 +30,7 @@ export const Chat = ({ channelId }: ChatProps) => {
       text: text as string,
       user_id: user._id as string,
       created_at: new Date(),
-      connection_id: channelId,
+      application_id: channelId as string,
     });
   };
 

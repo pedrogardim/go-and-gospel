@@ -655,7 +655,8 @@
       "send": "Send",
       "delete": "Delete",
       "back": "Back",
-      "skip": "Skip for now"
+      "skip": "Skip for now",
+      "search": "Search"
     },
     "media": {
       "launchCamera": "Launch Camera",
@@ -767,6 +768,23 @@
       "connections": {
         "title": "No connections yet",
         "text": "You haven't connected with any ministries or volunteers yet. Find one now!"
+      },
+      "opportunities": {
+        "title": "No opportunities found",
+        "text": "There are no opportunities that match your search criteria. Try again with different filters."
+      },
+      "myOpportunities": {
+        "title": "No opportunities yet",
+        "text": "You haven't created any opportunities yet. Create one now!",
+        "button": "Create an opportunity"
+      },
+      "applied": {
+        "title": "No applications yet",
+        "text": "Find opportunities that interest you and apply to them"
+      },
+      "applications": {
+        "title": "No applications yet",
+        "text": "Send applications to join opportunities and grow your network"
       },
       "feedbackReceived": {
         "title": "No feedback yet",

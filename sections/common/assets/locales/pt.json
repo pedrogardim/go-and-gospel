@@ -653,7 +653,8 @@
       "send": "Enviar",
       "delete": "Excluir",
       "back": "Voltar",
-      "skip": "Pular por enquanto"
+      "skip": "Pular por enquanto",
+      "search": "Buscar"
     },
     "media": {
       "launchCamera": "Abrir Câmera",
@@ -666,7 +667,7 @@
     },
     "screen": {
       "home": "Início",
-      "explore": "Início",
+      "explore": "Explorar",
       "applications": "Candidaturas",
       "profile": "Perfil",
       "opportunities": "Oportunidades"

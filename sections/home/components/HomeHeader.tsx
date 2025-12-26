@@ -17,6 +17,8 @@ interface HomeHeaderProps {
   isVerified?: boolean;
   hasNewMatches?: boolean;
   notificationCount?: number;
+  title?: string;
+  showMetrics?: boolean;
   // Organization-specific props
   metrics?: HomeMetrics;
   metricsLoading?: boolean;
@@ -30,6 +32,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   isVerified = false,
   hasNewMatches = false,
   notificationCount = 0,
+  title,
+  showMetrics = false,
   metrics,
   metricsLoading = false,
 }) => {
@@ -55,7 +59,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         {/* Logo and app name - aligned left */}
         <View className="flex-row items-center gap-2">
           <RNImage source={APP_LOGO} className="w-8 h-8" resizeMode="contain" />
-          <Text className="text-xl font-bold text-primary">Ide.</Text>
+          <Text className="text-xl font-bold text-primary">{title || "Ide."}</Text>
         </View>
 
         {/* Login button */}
@@ -81,7 +85,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           <View className="flex-1">
             <View className="flex-row items-center gap-2 mb-0.5">
               <RNImage source={APP_LOGO} className="w-6 h-6" resizeMode="contain" />
-              <Text className="text-lg font-bold text-primary">Ide.</Text>
+              <Text className="text-lg font-bold text-primary">{title || "Ide."}</Text>
             </View>
             <Text
               className={`text-sm ${
@@ -148,7 +152,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         <View className="flex-row items-center gap-2">
           <RNImage source={APP_LOGO} className="w-6 h-6" resizeMode="contain" />
           <View>
-            <Text className="text-lg font-bold text-primary">Ide.</Text>
+            <Text className="text-lg font-bold text-primary">{title || "Ide."}</Text>
             {/* Org name with verified badge */}
             <View className="flex-row items-center">
               <Text className="text-xs font-semibold text-neutral-600 mr-1">
@@ -198,8 +202,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         </View>
       </View>
 
-      {/* Compact Metrics - Only for organization */}
-      {metrics && <CompactMetricsHeader metrics={metrics} loading={metricsLoading} />}
+      {/* Compact Metrics - Only for organization and if explicitly requested */}
+      {showMetrics && metrics && (
+        <CompactMetricsHeader metrics={metrics} loading={metricsLoading} />
+      )}
     </View>
   );
 };
