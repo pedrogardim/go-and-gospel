@@ -8,7 +8,7 @@ import { useOpportunityCreation } from "@/opportunity/application/useOpportunity
 import { useRouter, useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 import { useUserVariant } from "@/user/application/useUserVariant";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 
 export default function OpportunityCreation() {
   const router = useRouter();

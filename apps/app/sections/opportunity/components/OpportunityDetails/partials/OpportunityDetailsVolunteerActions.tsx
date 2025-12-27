@@ -6,7 +6,7 @@ import { Button } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { Application, ApplicationStatus } from "@/application/domain/Application";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 import { useSaveOpportunity } from "@/opportunity/application/useSaveOpportunity";
 import { shareOpportunity } from "@/opportunity/utils/sharing";
 

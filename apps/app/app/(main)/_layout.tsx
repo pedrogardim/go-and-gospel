@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 import { navigationOptions } from "@/navigation/domain/NavigationOptions";
 import { CustomTabBar } from "@/navigation/components/CustomTabBar";
 import { UserType } from "@/user/domain/User";

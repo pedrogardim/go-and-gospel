@@ -9,7 +9,7 @@ import { opportunityListTypes } from "@/opportunity/domain/OpportunityListType";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

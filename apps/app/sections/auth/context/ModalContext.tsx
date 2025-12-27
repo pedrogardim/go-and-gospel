@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { useSegments } from "expo-router";
 
@@ -6,6 +6,7 @@ import AuthGateModal from "../components/AuthGateModal";
 import HelpModal from "@/user/components/HelpModal";
 import { useAuthGate } from "../hooks/useAuthGate";
 import { AuthGateScenario } from "../hooks/useAuthGate";
+import { ModalContext } from "./modalContext";
 
 type ModalType = "auth" | "help" | "auth-gate";
 
@@ -13,14 +14,6 @@ interface AuthGateModalState {
   open: boolean;
   scenario: AuthGateScenario | null;
 }
-
-const ModalContext = createContext({
-  openModal: (modal: ModalType) => {},
-  closeModal: () => {},
-  openAuthGate: (scenario: AuthGateScenario) => {},
-});
-
-export const useModal = () => useContext(ModalContext);
 
 export const ModalProvider = ({ children }: { children: React.ReactElement }) => {
   const [modal, setModal] = useState<null | ModalType>(null);
