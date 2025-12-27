@@ -27,7 +27,7 @@ export const OpportunityDetailsVolunteerActions = ({
 
   const handleApply = () => {
     if (!user?.id) {
-      return openModal("auth");
+      return openModal("auth-gate");
     }
     // TODO: Navigate to application form or show modal
     router.push(`/applications/request/${opportunity.id}`);
@@ -39,7 +39,7 @@ export const OpportunityDetailsVolunteerActions = ({
 
   const handleSave = () => {
     if (!user?.id) {
-      return openModal("auth");
+      return openModal("auth-gate");
     }
     toggleSave();
   };

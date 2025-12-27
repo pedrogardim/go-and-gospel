@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { useRouter } from "expo-router";
+import { useRouter, useFocusEffect } from "expo-router";
+import { useCallback } from "react";
 
 import { Container, IconButton, Text, ButtonBar } from "@/components";
 import { useListOpportunities } from "@/opportunity/application/useListOpportunities";
@@ -8,6 +9,7 @@ import { opportunityListTypes } from "@/opportunity/domain/OpportunityListType";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
+import { useModal } from "@/auth/context/ModalContext";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -23,6 +25,20 @@ export default function Opportunities() {
   const { user } = useUserStore();
 
   const variant = useUserVariant();
+  const { openModal } = useModal();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (variant === "visitor") {
+        openModal("auth-gate");
+        router.replace("/(main)");
+      }
+    }, [variant, openModal, router])
+  );
+
+  if (variant === "visitor") {
+    return null;
+  }
 
   const listTypesIcons = {
     myOpportunities: "account",

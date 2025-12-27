@@ -10,12 +10,14 @@ export const useSendOtp = () => {
   return useMutation(sendOtpToEmail(client));
 };
 
+import { navigateToIntendedRoute } from "../utils/intendedRoute";
+
 export const useVerifyOtp = () => {
   const router = useRouter();
   const { client } = useApi();
 
   const onSuccess = async () => {
-    router.push("/(main)");
+    await navigateToIntendedRoute(router, "/(main)");
   };
 
   return useMutation(verifyEmailOtp(client), { onSuccess });

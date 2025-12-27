@@ -24,6 +24,22 @@ export const HelpModal = ({ open, onClose, setOpen }: HelpModalProps) => {
   const shownHelp = useAsyncStorage(Flags.HasShownHelp);
   const { user } = useUserStore();
 
+  // Mapeo de keys de navigationOptions a claves de traducción
+  const sectionKeyMap: Record<string, string> = {
+    index: "explore",
+    applications: "connections",
+    opportunities: "missions",
+    profile: "profile",
+  };
+
+  // Mapeo de iconos de Ionicons a MaterialCommunityIcons
+  const iconMap: Record<string, MaterialIconType> = {
+    home: "home",
+    chatbubbles: "message",
+    briefcase: "briefcase",
+    person: "account",
+  };
+
   const onLogin = () => {
     router.push("/onboarding/auth/login");
     onClose();
@@ -51,7 +67,7 @@ export const HelpModal = ({ open, onClose, setOpen }: HelpModalProps) => {
   return (
     <BottomSheetModal
       ref={ref}
-      name="auth"
+      name="help"
       backdropComponent={(props) => (
         <BottomSheetBackdrop {...props} appearsOnIndex={0} disappearsOnIndex={-1} />
       )}
@@ -73,22 +89,22 @@ export const HelpModal = ({ open, onClose, setOpen }: HelpModalProps) => {
           />
           <Text className="font-bold text-center">{t("onboarding.modal.subtitle")}</Text>
           <Text className="">{t("onboarding.modal.description")}</Text>
-          {navigationOptions.map((item) => (
-            <View key={item.key} className="">
-              <View className="flex-row items-center mt-2 mb-1" key={item.key}>
-                <Icon
-                  name={item.icon.replace("-outline", "") as MaterialIconType}
-                  className="mr-1 text-neutral-600 text-base"
-                />
-                <Text className="flex-1 font-bold text-lg text-neutral-600">
-                  {t(`onboarding.modal.sections.${item.key}.title`)}
-                </Text>
+          {navigationOptions.map((item) => {
+            const translationKey = sectionKeyMap[item.key] || item.key;
+            const iconName = item.icon.replace("-outline", "");
+            const materialIcon = iconMap[iconName] || (iconName as MaterialIconType);
+            const titleKey = `onboarding.modal.sections.${translationKey}.title`;
+            const descriptionKey = `onboarding.modal.sections.${translationKey}.description`;
+            return (
+              <View key={item.key} className="mb-3">
+                <View className="flex-row items-center mb-1">
+                  <Icon name={materialIcon} className="mr-2 text-neutral-600 text-base" />
+                  <Text className="flex-1 font-bold text-lg text-neutral-600">{t(titleKey)}</Text>
+                </View>
+                <Text className="text-base text-neutral-700 ml-7">{t(descriptionKey)}</Text>
               </View>
-              <Text className="flex-1">
-                {t(`onboarding.modal.sections.${item.key}.description`)}
-              </Text>
-            </View>
-          ))}
+            );
+          })}
           <View className="items-center mt-2 mb-1 gap-y-2">
             <Text className="font-bold text-neutral-600 text-center">
               {t(`onboarding.modal.footer.message`)}

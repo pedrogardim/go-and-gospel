@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import { View, ScrollView, ActivityIndicator } from "react-native";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
+import { useRouter, useFocusEffect } from "expo-router";
 import colors from "tailwindcss/colors";
 
 import { Container, Icon, TagCloud, Text } from "@/components";
@@ -205,6 +206,7 @@ const ParticipationsSection = ({ t }: { t: any }) => {
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
   const { t } = useTranslation();
+  const router = useRouter();
   const logout = useLogout();
   const { openModal } = useModal();
   const { top } = useSafeAreaInsets();
@@ -212,10 +214,23 @@ export default function MyProfile() {
 
   const variant = useUserVariant();
 
+  // Todos los hooks deben llamarse ANTES de cualquier early return
   const volunteerProfile = useUserProfile();
   const { profile: orgProfile, isLoading: orgLoading } = useOrganizationProfile();
-  
   const { skills } = useVolunteerSkills();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (variant === "visitor") {
+        openModal("auth-gate");
+        router.replace("/(main)");
+      }
+    }, [variant, openModal, router])
+  );
+
+  if (variant === "visitor") {
+    return null;
+  }
 
   // Unified Profile Data
   const isOrg = variant === "organization";

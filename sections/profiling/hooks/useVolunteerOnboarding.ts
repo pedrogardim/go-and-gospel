@@ -12,6 +12,8 @@ import { useUserStore } from "@/user/store/useUserStore";
 import { useApi } from "@/common/context/ApiContext";
 import { ProfileVolunteer } from "@/user/domain/ProfileVolunteer";
 import { UserType } from "@/user/domain/User";
+import { navigateToIntendedRoute } from "@/auth/utils/intendedRoute";
+
 
 interface UseVolunteerOnboardingParams {
   onSuccess?: () => void;
@@ -110,7 +112,8 @@ export const useVolunteerOnboarding = ({ onSuccess }: UseVolunteerOnboardingPara
       if (onSuccess) {
         onSuccess();
       } else {
-        router.replace("/(main)");
+        // Navigate to intended route or default to main
+        navigateToIntendedRoute(router, "/(main)");
       }
     },
     onError: (error) => {
