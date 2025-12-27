@@ -8,7 +8,7 @@ import { useRouter, useFocusEffect } from "expo-router";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 
 export default function Applications() {
   const { top } = useSafeAreaInsets();

@@ -4,7 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text } from "@/components";
 import { useTranslation } from "react-i18next";
 import { useRouter, Href } from "expo-router";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 
 export type EmptyStateType =
   | "visitor"

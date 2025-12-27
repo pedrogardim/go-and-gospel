@@ -12,7 +12,7 @@ import { useLogout } from "@/auth/application/useLogout";
 import { ProfileOptions } from "@/user/components/ProfileOptions";
 import VerifyCodeSheet from "@/user/components/VerifyCodeSheet";
 import { useUserProfile } from "@/user/application/useUserProfile";
-import { useModal } from "@/auth/context/ModalContext";
+import { useModal } from "@/auth/context/modalContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
