@@ -1,5 +1,5 @@
 import React from "react";
-import { View, TouchableOpacity, Image as RNImage } from "react-native";
+import { View, TouchableOpacity, Image } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text } from "@/components";
 import { useRouter } from "expo-router";
@@ -8,7 +8,7 @@ import CompactMetricsHeader from "./CompactMetricsHeader";
 import { HomeMetrics } from "../domain/HomeMetrics";
 import { useUserVariant } from "@/user/application/useUserVariant";
 
-const APP_LOGO = require("@/assets/images/icon.png");
+const APP_LOGO = require("@/assets/images/icon_32px.png");
 
 interface HomeHeaderProps {
   userName?: string;
@@ -58,7 +58,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
       <View className="bg-white px-5 py-4 flex-row items-center justify-between border-b border-neutral-100">
         {/* Logo and app name - aligned left */}
         <View className="flex-row items-center gap-2">
-          <RNImage source={APP_LOGO} className="w-8 h-8" resizeMode="contain" />
+          <Image source={APP_LOGO} className="w-8 h-8" resizeMode="contain" />
           <Text className="text-xl font-bold text-primary">{title || "Ide."}</Text>
         </View>
 
@@ -84,7 +84,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           {/* Logo, app name and greeting */}
           <View className="flex-1">
             <View className="flex-row items-center gap-2 mb-0.5">
-              <RNImage source={APP_LOGO} className="w-6 h-6" resizeMode="contain" />
+              <Image source={APP_LOGO} className="w-6 h-6" resizeMode="contain" />
               <Text className="text-lg font-bold text-primary">{title || "Ide."}</Text>
             </View>
             <Text
@@ -127,7 +127,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
               accessibilityRole="button"
             >
               {userAvatar ? (
-                <RNImage
+                <Image
                   source={{ uri: userAvatar }}
                   className="w-10 h-10 rounded-full border-2 border-accent"
                 />
@@ -150,7 +150,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
       <View className="px-5 py-4 flex-row items-center justify-between border-b border-neutral-100">
         {/* Logo and app name - aligned left */}
         <View className="flex-row items-center gap-2">
-          <RNImage source={APP_LOGO} className="w-6 h-6" resizeMode="contain" />
+          <Image source={APP_LOGO} className="w-6 h-6" resizeMode="contain" />
           <View>
             <Text className="text-lg font-bold text-primary">{title || "Ide."}</Text>
             {/* Org name with verified badge */}
@@ -189,7 +189,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             accessibilityRole="button"
           >
             {userAvatar ? (
-              <RNImage
+              <Image
                 source={{ uri: userAvatar }}
                 className="w-10 h-10 rounded-full border-2 border-primary"
               />

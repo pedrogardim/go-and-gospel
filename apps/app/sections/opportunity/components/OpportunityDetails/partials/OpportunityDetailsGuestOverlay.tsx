@@ -12,8 +12,8 @@ export const OpportunityDetailsGuestOverlay = () => {
 
   return (
     <View
-      className="fixed top-0 left-0 right-0 bg-primary py-3 px-1 gap-y-1"
-      style={{ paddingBottom: bottom }}
+      className="left-0 right-0 bg-primary py-3 px-1 gap-y-1"
+      style={{ paddingBottom: bottom + 8 }}
     >
       <Text className="text-center font-bold text-white text-md">
         {t("opportunity.details.guest.title")}
