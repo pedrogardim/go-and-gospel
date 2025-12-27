@@ -582,8 +582,23 @@
         "edit": "Editar perfil",
         "joined": "Participações",
         "myOpportunities": "Minhas oportunidades",
+        "sections": {
+          "account": "Conta",
+          "support": "Suporte",
+          "stats": "Sua Atividade",
+          "participations": "Participações"
+        },
+        "stats": {
+          "applicationsSent": "Candidaturas Enviadas",
+          "opportunitiesJoined": "Oportunidades Participadas",
+          "activeOpportunities": "Oportunidades Ativas",
+          "totalApplicants": "Total de Candidatos",
+          "noStats": "Nenhuma atividade ainda"
+        },
         "options": {
           "profile": "Perfil",
+          "edit": "Editar Perfil",
+          "verify": "Verificar Conta",
           "done": "Missões concluídas",
           "feedback": "Testemunhos",
           "connectedVolunteers": "Voluntários conectados",
@@ -592,6 +607,10 @@
           "notification": "Notificações",
           "verificationCode": "Código de verificação",
           "logout": "Sair"
+        },
+        "empty": {
+          "noParticipations": "Nenhuma participação ainda",
+          "noParticipationsSubtitle": "Comece a se candidatar a oportunidades para vê-las aqui"
         }
       },
       "verificationCode": {

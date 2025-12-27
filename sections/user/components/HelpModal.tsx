@@ -62,8 +62,7 @@ export const HelpModal = ({ open, onClose, setOpen }: HelpModalProps) => {
       onDismiss={onClose}
     >
       <BottomSheetScrollView
-        className="items-center"
-        contentContainerStyle={{ paddingBottom: bottom + 32 }}
+        contentContainerStyle={{ paddingBottom: bottom + 32, alignItems: "center" }}
       >
         <View className="px-4 gap-y-4">
           <Text className="font-bold text-2xl">{t("auth.modal.title")}</Text>
