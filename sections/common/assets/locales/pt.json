@@ -687,7 +687,7 @@
     "screen": {
       "home": "Início",
       "explore": "Explorar",
-      "applications": "Conectar",
+      "applications": "Conversas",
       "profile": "Perfil",
       "opportunities": "Oportunidades"
     },
@@ -777,14 +777,14 @@
         "text": "Você ainda não se candidatou a nenhuma oportunidade. Encontre uma agora!"
       },
       "applications": {
-        "title": "Nenhuma candidatura ainda",
-        "text": "As candidaturas que você enviar ou receber aparecerão aqui.",
+        "title": "Sem conversas ainda",
+        "text": "As conversas que você tiver aparecerão aqui.",
         "volunteer": {
-          "text": "Candidate-se a oportunidades para encontrar o seu lugar no Reino!",
-          "button": "Explorar oportunidades"
+          "text": "Quando você se candidatar, a conversa com a organização aparece aqui.",
+          "button": "Ver oportunidades"
         },
         "visitor": {
-          "text": "Faça login para ver e gerenciar suas candidaturas.",
+          "text": "Entre para ver e enviar mensagens.",
           "button": "Entrar"
         },
         "organization": {

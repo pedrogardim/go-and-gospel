@@ -668,7 +668,7 @@
     "screen": {
       "home": "Inicio",
       "explore": "Explorar",
-      "applications": "Postulaciones",
+      "applications": "Conversaciones",
       "profile": "Perfil",
       "opportunities": "Oportunidades"
     },
@@ -758,14 +758,14 @@
         "text": "Encuentra oportunidades que te interesen y postúlate a ellas"
       },
       "applications": {
-        "title": "Aún no hay postulaciones",
-        "text": "Las postulaciones que envíes o recibas aparecerán aquí.",
+        "title": "Sin conversaciones aún",
+        "text": "Las conversaciones que tengas aparecerán aquí.",
         "volunteer": {
-          "text": "¡Postúlate a oportunidades para encontrar tu lugar en el Reino!",
-          "button": "Explorar oportunidades"
+          "text": "Cuando te postules, la conversación con la organización aparecerá aquí.",
+          "button": "Ver oportunidades"
         },
         "visitor": {
-          "text": "Inicia sesión para ver y gestionar tus postulaciones.",
+          "text": "Inicia sesión para ver y enviar mensajes.",
           "button": "Iniciar sesión"
         },
         "organization": {

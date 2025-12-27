@@ -689,7 +689,7 @@
     "screen": {
       "home": "Home",
       "explore": "Explore",
-      "applications": "Connect",
+      "applications": "Conversations",
       "profile": "Profile",
       "opportunities": "Opportunities"
     },
@@ -800,15 +800,15 @@
         "text": "Find opportunities that interest you and apply to them"
       },
       "applications": {
-        "title": "No applications yet",
-        "text": "Applications you send or receive will appear here.",
+        "title": "No conversations yet",
+        "text": "Conversations you have will appear here.",
         "volunteer": {
-          "text": "Apply to opportunities to find your place in the Kingdom!",
-          "button": "Explore opportunities"
+          "text": "When you apply, the conversation with the organization will appear here.",
+          "button": "View opportunities"
         },
         "visitor": {
-          "text": "Log in to view and manage your applications.",
-          "button": "Login"
+          "text": "Sign in to view and send messages.",
+          "button": "Sign In"
         },
         "organization": {
           "text": "When someone applies to your opportunities, they will appear here.",
