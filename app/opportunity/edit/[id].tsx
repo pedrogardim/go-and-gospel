@@ -155,7 +155,7 @@ export default function OpportunityEdit() {
                     key={period.value}
                     onPress={() => handlePeriodSelect(period.value, period.time)}
                     className={clsx(
-                      "flex-1 py-3 px-2 rounded-full border-2",
+                      "flex-1 py-3 px-2 rounded-full border",
                       selectedPeriod === period.value
                         ? "bg-primary border-primary"
                         : "bg-white border-gray-400"

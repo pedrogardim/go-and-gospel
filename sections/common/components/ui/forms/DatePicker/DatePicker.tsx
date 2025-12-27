@@ -100,7 +100,7 @@ const DatePicker = ({
         {label && <Text className={clsx("text-xs text-gray-500 mb-1 font-medium")}>{label}</Text>}
         <TouchableOpacity
           className={clsx(
-            "bg-white rounded-full border-2",
+            "bg-white rounded-full border",
             disabled ? "border-gray-200" : "border-gray-400",
             "focus:border-gray-500",
             error && "border-danger",

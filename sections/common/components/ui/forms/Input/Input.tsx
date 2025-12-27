@@ -92,7 +92,7 @@ const Input: React.FC<InputProps> = ({
 
   const containerClasses = clsx(
     // Base styles
-    "flex-row items-center border-2",
+    "flex-row items-center border",
 
     // Border styles
     // {
