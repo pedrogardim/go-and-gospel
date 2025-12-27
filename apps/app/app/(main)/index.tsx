@@ -56,13 +56,14 @@ export default function Index() {
 
   // Hooks
   const { location, loading: locationLoading } = useGeolocation();
-  const { opportunities, loading, loadingMore, hasMore, loadMore, refetch } = useExploreOpportunities({
-    userType: variant === "visitor" ? null : user.user_type || null,
-    location,
-    userSkills: [], // TODO: Get from user profile
-    filters, // Pass the active filters
-    organizationId: variant === "organization" ? user.id : undefined,
-  });
+  const { opportunities, loading, loadingMore, hasMore, loadMore, refetch } =
+    useExploreOpportunities({
+      userType: variant === "visitor" ? null : user.user_type || null,
+      location,
+      userSkills: [], // TODO: Get from user profile
+      filters, // Pass the active filters
+      organizationId: variant === "organization" ? user.id : undefined,
+    });
   const { metrics, loading: metricsLoading } = useHomeMetrics(
     variant === "organization" ? user.id : undefined
   );
@@ -145,8 +146,6 @@ export default function Index() {
     [toggleActiveMutation]
   );
 
-
-
   // Render item
   const renderItem = useCallback(
     ({ item }: { item: Opportunity }) => (
@@ -166,26 +165,26 @@ export default function Index() {
 
   // Fixed Header (DNS Layout)
   const renderFixedHeader = useCallback(() => {
-     // Gate: Hide controls for visitors or if organization 
+    // Gate: Hide controls for visitors or if organization
 
-     if (variant === "organization") return null;
-     if (variant === "visitor") return <HomeBanner variant="top" />;
-     
-     return (
-        <ExploreControlBar
-            viewMode={viewMode}
-            onToggleView={setViewMode}
-            onFilterPress={handleOpenFilters}
-            onSortPress={handleOpenSort}
-            activeFilterCount={activeFilterCount}
-            sortMode={filters.sortMode}
-        />
-     );
+    if (variant === "organization") return null;
+    if (variant === "visitor") return <HomeBanner variant="top" />;
+
+    return (
+      <ExploreControlBar
+        viewMode={viewMode}
+        onToggleView={setViewMode}
+        onFilterPress={handleOpenFilters}
+        onSortPress={handleOpenSort}
+        activeFilterCount={activeFilterCount}
+        sortMode={filters.sortMode}
+      />
+    );
   }, [variant, viewMode, activeFilterCount, filters.sortMode, handleOpenFilters, handleOpenSort]);
 
   // List footer
   const renderFooter = useCallback(() => {
-    if (loadingMore ) {
+    if (loadingMore) {
       return (
         <>
           <SkeletonCard />
@@ -196,9 +195,9 @@ export default function Index() {
 
     if (!hasMore && opportunities.length > 0 && variant === "visitor") {
       return (
-         <View className="pb-8">
-             <HomeBanner variant="bottom" />
-         </View>
+        <View className="pb-8">
+          <HomeBanner variant="bottom" />
+        </View>
       );
     }
 
@@ -236,63 +235,64 @@ export default function Index() {
           metricsLoading={metricsLoading}
         />
       </View>
-      
+
       {/* Fixed Toggle & Filters (DNS) */}
       {renderFixedHeader()}
 
       {/* Feed Content */}
       <View className="flex-1">
-          {viewMode === "list" ? (
-             <FlatList
-                data={opportunities}
-                renderItem={renderItem}
-                keyExtractor={(item) => item.id}
-                ListEmptyComponent={renderEmpty}
-                ListFooterComponent={renderFooter}
-                contentContainerStyle={{
-                  paddingBottom: bottom + 8 + 72,
-                  paddingHorizontal: 8,
-                  paddingTop: 16, // Top padding for list content elements
-                }}
-                ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
-                onEndReached={handleEndReached}
-                onEndReachedThreshold={0.8}
-                onScroll={handleScroll}
-                scrollEventThrottle={400}
-                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+        {viewMode === "list" ? (
+          <FlatList
+            data={opportunities}
+            className="max-w-screen-md mx-auto w-full"
+            renderItem={renderItem}
+            keyExtractor={(item) => item.id}
+            ListEmptyComponent={renderEmpty}
+            ListFooterComponent={renderFooter}
+            contentContainerStyle={{
+              paddingBottom: bottom + 8 + 72,
+              paddingHorizontal: 8,
+              paddingTop: 16, // Top padding for list content elements
+            }}
+            ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
+            onEndReached={handleEndReached}
+            onEndReachedThreshold={0.8}
+            onScroll={handleScroll}
+            scrollEventThrottle={400}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
+          />
+        ) : (
+          <View className="flex-1 relative">
+            <ExploreMap
+              opportunities={opportunities}
+              userLocation={location}
+              onSelectOpportunity={(opp) => router.push(`/opportunity/${opp.id}`)}
+              variant={variant}
             />
-          ) : (
-             <View className="flex-1 relative">
-                <ExploreMap 
-                    opportunities={opportunities} 
-                    userLocation={location}
-                    onSelectOpportunity={(opp) => router.push(`/opportunity/${opp.id}`)}
-                    variant={variant}
-                />
-             </View>
-          )}
+          </View>
+        )}
       </View>
 
       {/* Modals & Sheets */}
-      <ExploreFilterSheet 
+      <ExploreFilterSheet
         bottomSheetRef={filterSheetRef}
         filters={filters}
         userLocation={location ? "Curitiba" : null}
         onApply={(newFilters) => {
-             Object.entries(newFilters).forEach(([key, value]) => {
-                 updateFilter(key as keyof typeof filters, value);
-             });
-             filterSheetRef.current?.close();
+          Object.entries(newFilters).forEach(([key, value]) => {
+            updateFilter(key as keyof typeof filters, value);
+          });
+          filterSheetRef.current?.close();
         }}
         onClose={() => filterSheetRef.current?.close()}
       />
 
-      <ExploreSortSheet 
+      <ExploreSortSheet
         bottomSheetRef={sortSheetRef}
         currentSort={filters.sortMode}
         onSelectSort={(sort) => {
-            updateFilter("sortMode", sort);
-            sortSheetRef.current?.close();
+          updateFilter("sortMode", sort);
+          sortSheetRef.current?.close();
         }}
         onClose={() => sortSheetRef.current?.close()}
       />
@@ -304,7 +304,7 @@ export default function Index() {
           onClose={handleCloseConversionModal}
         />
       )}
-      
+
       {variant === "organization" && (
         <IconButton
           className="absolute right-4"

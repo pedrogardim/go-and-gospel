@@ -5,7 +5,7 @@ import { Container, Skeleton } from "@/components";
 
 export const OpportunityDetailsSkeleton = () => {
   return (
-    <Container showBack scroll>
+    <Container showBack scroll className="max-w-screen-lg mx-auto w-full">
       {/* Header Section */}
       <View className="mb-2">
         {/* Title */}
@@ -111,4 +111,3 @@ export const OpportunityDetailsSkeleton = () => {
     </Container>
   );
 };
-

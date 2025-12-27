@@ -6,7 +6,7 @@ import { Button } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { Application, ApplicationStatus } from "@/application/domain/Application";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useModal } from "@/auth/context/modalContext";
+import { useAuthStore } from "@/auth/store/useAuthStore";
 import { useSaveOpportunity } from "@/opportunity/application/useSaveOpportunity";
 import { shareOpportunity } from "@/opportunity/utils/sharing";
 
@@ -22,15 +22,17 @@ export const OpportunityDetailsVolunteerActions = ({
   const { t } = useTranslation();
   const router = useRouter();
   const { user } = useUserStore();
-  const { openModal } = useModal();
+  const { session } = useAuthStore();
   const { isSaved, toggleSave } = useSaveOpportunity(opportunity.id);
 
   const handleApply = () => {
-    if (!user?.id) {
-      return openModal("auth-gate");
+    if (!session || !user?.id) {
+      Alert.alert("Faça login para continuar");
+      router.push("/onboarding/auth/login" as any);
+      return;
     }
     // TODO: Navigate to application form or show modal
-    router.push(`/applications/request/${opportunity.id}`);
+    router.push(`/applications/request/${opportunity.id}` as any);
   };
 
   const handleShare = async () => {
@@ -38,8 +40,10 @@ export const OpportunityDetailsVolunteerActions = ({
   };
 
   const handleSave = () => {
-    if (!user?.id) {
-      return openModal("auth-gate");
+    if (!session || !user?.id) {
+      Alert.alert("Faça login para continuar");
+      router.push("/onboarding/auth/login" as any);
+      return;
     }
     toggleSave();
   };
