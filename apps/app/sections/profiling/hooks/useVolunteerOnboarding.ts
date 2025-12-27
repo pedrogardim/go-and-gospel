@@ -14,7 +14,6 @@ import { ProfileVolunteer } from "@/user/domain/ProfileVolunteer";
 import { UserType } from "@/user/domain/User";
 import { navigateToIntendedRoute } from "@/auth/utils/intendedRoute";
 
-
 interface UseVolunteerOnboardingParams {
   onSuccess?: () => void;
 }
