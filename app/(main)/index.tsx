@@ -185,7 +185,7 @@ export default function Index() {
 
   // List footer
   const renderFooter = useCallback(() => {
-    if (loadingMore) {
+    if (loadingMore ) {
       return (
         <>
           <SkeletonCard />

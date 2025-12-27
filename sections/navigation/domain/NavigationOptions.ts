@@ -9,7 +9,7 @@ export const navigationOptions = [
     key: "index",
   },
   {
-    title: "screen.applications", // "Conectar"
+    title: "screen.applications", // "Conversas"
     url: "/applications" as const,
     icon: "chatbubbles-outline",
     activeIcon: "chatbubbles",
