@@ -24,7 +24,7 @@ import ExploreMap from "@/explore/features/ExploreMap";
 import ExploreOpportunityCard from "@/explore/components/ExploreOpportunityCard";
 import ExploreFilterChips from "@/explore/components/ExploreFilterChips";
 import SkeletonCard from "@/home/components/SkeletonCard";
-import EmptyState from "@/home/components/EmptyState";
+import EmptyState from "@/common/components/ui/feedback/EmptyState/EmptyState";
 import ConversionBottomSheet from "@/home/components/ConversionBottomSheet";
 
 import { Opportunity } from "@/opportunity/domain/Opportunity";
@@ -121,7 +121,7 @@ export default function Index() {
 
   const handleEmptyAction = useCallback(() => {
     if (variant === "visitor") {
-      router.push("/onboarding/auth/signup");
+      router.push("/onboarding/auth/login");
     } else if (variant === "volunteer") {
       handleOpenFilters();
     } else {

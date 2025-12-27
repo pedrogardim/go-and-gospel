@@ -4,5 +4,5 @@ export { default as OpportunityFeedCard } from "./OpportunityFeedCard";
 export { default as MetricsGrid } from "./MetricsGrid";
 export { default as FilterChips } from "./FilterChips";
 export { default as SkeletonCard } from "./SkeletonCard";
-export { default as EmptyState } from "./EmptyState";
+export { default as EmptyState } from "../../common/components/ui/feedback/EmptyState/EmptyState";
 export { default as ConversionBottomSheet } from "./ConversionBottomSheet";

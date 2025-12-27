@@ -726,26 +726,24 @@
         "pause": "Pausar",
         "candidatesList": "La lista de candidatos aparecería aquí",
         "dateNotSet": "Fecha por determinar"
-      },
-      "empty": {
-        "visitor": {
-          "title": "Descubre oportunidades misioneras",
-          "subtitle": "Regístrate para ver oportunidades cerca de ti",
-          "action": "Registrarse"
-        },
-        "volunteer": {
-          "title": "No hay oportunidades ahora mismo",
-          "subtitle": "Intenta ajustar tus habilidades o ubicación",
-          "action": "Actualizar Filtros"
-        },
-        "organization": {
-          "title": "Sin oportunidades activas",
-          "subtitle": "Crea tu primera oportunidad",
-          "action": "Crear Oportunidad"
-        }
       }
     },
     "noResults": {
+      "visitor": {
+        "title": "Descubre oportunidades misioneras",
+        "text": "Regístrate para ver oportunidades cerca de ti",
+        "button": "Registrarse"
+      },
+      "volunteer": {
+        "title": "No hay oportunidades ahora mismo",
+        "text": "Intenta ajustar tus habilidades o ubicación",
+        "button": "Actualizar Filtros"
+      },
+      "organization": {
+        "title": "Sin oportunidades activas",
+        "text": "Crea tu primera oportunidad",
+        "button": "Crear Oportunidad"
+      },
       "opportunities": {
         "title": "No hemos encontrado oportunidades",
         "text": "No hemos encontrado oportunidades que coincidan con tus criterios de búsqueda. Intenta de nuevo con diferentes filtros."

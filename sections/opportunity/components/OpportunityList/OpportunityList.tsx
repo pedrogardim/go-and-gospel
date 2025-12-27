@@ -3,12 +3,12 @@ import { FlatListProps } from "react-native";
 import OpportunityListItem from "../OpportunityListItem/OpportunityListItem";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { List } from "@/common/components/ui";
-import { NoResultsType } from "@/common/components/ui/feedback/NoResults/NoResults";
+import { EmptyStateType } from "@/common/components/ui/feedback/EmptyState";
 
 interface OpportunityListProps extends Omit<FlatListProps<Opportunity>, "data" | "renderItem"> {
   opportunities: Opportunity[];
   isLoading?: boolean;
-  mode: NoResultsType;
+  mode: EmptyStateType;
   onPlanSelected?: (index: number) => void;
 }
 

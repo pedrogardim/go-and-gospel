@@ -1,3 +1,3 @@
 export * from "./UserStatus";
-export * from "./NoResults";
+export * from "./EmptyState";
 export * from "./ProgressBar";

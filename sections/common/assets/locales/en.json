@@ -747,26 +747,24 @@
         "pause": "Pause",
         "candidatesList": "Candidates list would appear here",
         "dateNotSet": "Date TBD"
-      },
-      "empty": {
-        "visitor": {
-          "title": "Discover missionary opportunities",
-          "subtitle": "Sign up to see opportunities near you",
-          "action": "Sign Up"
-        },
-        "volunteer": {
-          "title": "No opportunities right now",
-          "subtitle": "Try adjusting your skills or location",
-          "action": "Update Filters"
-        },
-        "organization": {
-          "title": "No active opportunities",
-          "subtitle": "Create your first opportunity",
-          "action": "Create Opportunity"
-        }
       }
     },
     "noResults": {
+      "visitor": {
+        "title": "Discover missionary opportunities",
+        "text": "Sign up to see opportunities near you",
+        "button": "Sign Up"
+      },
+      "volunteer": {
+        "title": "No opportunities right now",
+        "text": "Try adjusting your skills or location",
+        "button": "Update Filters"
+      },
+      "organization": {
+        "title": "No active opportunities",
+        "text": "Create your first opportunity",
+        "button": "Create Opportunity"
+      },
       "missions": {
         "title": "No missions found",
         "text": "There are no missions that match your search criteria. Try again with different filters."

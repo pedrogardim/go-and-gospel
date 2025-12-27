@@ -745,26 +745,24 @@
         "pause": "Pausar",
         "candidatesList": "A lista de candidatos apareceria aqui",
         "dateNotSet": "Data a definir"
-      },
-      "empty": {
-        "visitor": {
-          "title": "Descubra oportunidades missionárias",
-          "subtitle": "Cadastre-se para ver oportunidades perto de você",
-          "action": "Cadastrar"
-        },
-        "volunteer": {
-          "title": "Sem oportunidades agora",
-          "subtitle": "Tente ajustar suas habilidades ou localização",
-          "action": "Atualizar Filtros"
-        },
-        "organization": {
-          "title": "Sem oportunidades ativas",
-          "subtitle": "Crie sua primeira oportunidade",
-          "action": "Criar Oportunidade"
-        }
       }
     },
     "noResults": {
+      "visitor": {
+        "title": "Descubra oportunidades missionárias",
+        "text": "Cadastre-se para ver oportunidades perto de você",
+        "button": "Cadastrar"
+      },
+      "volunteer": {
+        "title": "Sem oportunidades agora",
+        "text": "Tente ajustar suas habilidades ou localização",
+        "button": "Atualizar Filtros"
+      },
+      "organization": {
+        "title": "Sem oportunidades ativas",
+        "text": "Crie sua primeira oportunidade",
+        "button": "Criar Oportunidade"
+      },
       "opportunities": {
         "title": "Nenhuma oportunidade encontrada",
         "text": "Não há oportunidades que correspondam aos seus critérios de pesquisa. Tente novamente com filtros diferentes."
