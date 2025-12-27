@@ -21,7 +21,7 @@ export const OpportunityDetailsGuestOverlay = () => {
       <Text className="text-sm text-center text-white">
         {t("opportunity.details.guest.message")}
       </Text>
-      <TouchableOpacity onPress={() => openModal("auth")}>
+      <TouchableOpacity onPress={() => openModal("auth-gate")}>
         <Text className="text-sm text-secondary text-center font-semibold">
           {t("opportunity.details.guest.action") + " →"}
         </Text>

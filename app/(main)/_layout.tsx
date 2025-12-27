@@ -9,15 +9,21 @@ import { navigationOptions } from "@/navigation/domain/NavigationOptions";
 import { CustomTabBar } from "@/navigation/components/CustomTabBar";
 import { UserType } from "@/user/domain/User";
 import { Href } from "expo-router";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 export default function TabLayout() {
   const { t } = useTranslation();
   const { user } = useUserStore();
   const router = useRouter();
   const { openModal } = useModal();
+  const variant = useUserVariant();
 
-  const handleNavigation = (route: string) => {
-    if (!user.id) return openModal("auth");
+  const handleNavigation = async (route: string) => {
+    // Si es visitor y intenta navegar a una ruta que no sea index, mostrar modal y no navegar
+    if (variant === "visitor" && route !== "/index") {
+      openModal("auth-gate");
+      return;
+    }
     router.push(`/(main)${route}` as Href);
   };
 

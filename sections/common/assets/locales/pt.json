@@ -61,6 +61,20 @@
         "terms": "Termos",
         "and": "e",
         "privacy": "Política de Privacidade"
+      },
+      "authGate": {
+        "title": "Bem-vindo ao Go&Gospel",
+        "subtitle": "Oportunidades reais de servir, perto de você.",
+        "bullets": {
+          "findMissions": "Encontre missões por habilidades e localização.",
+          "chatMinistries": "Converse com ministérios pelo chat.",
+          "trackImpact": "Acompanhe seu impacto."
+        },
+        "buttons": {
+          "signup": "Criar conta grátis",
+          "login": "Entrar",
+          "continueAsVisitor": "Continuar como visitante"
+        }
       }
     },
     "onboarding": {

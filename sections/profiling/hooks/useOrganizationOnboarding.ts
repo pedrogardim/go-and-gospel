@@ -12,6 +12,7 @@ import { useUserStore } from "@/user/store/useUserStore";
 import { useApi } from "@/common/context/ApiContext";
 import { ProfileOrganization } from "@/user/domain/ProfileOrganization";
 import { UserType } from "@/user/domain/User";
+import { navigateToIntendedRoute } from "@/auth/utils/intendedRoute";
 
 interface UseOrganizationOnboardingParams {
   onSuccess?: () => void;
@@ -102,8 +103,8 @@ export const useOrganizationOnboarding = ({ onSuccess }: UseOrganizationOnboardi
       if (onSuccess) {
         onSuccess();
       } else {
-        // Redirect directly to create opportunity screen
-        router.replace("/(main)/");
+        // Navigate to intended route or default to main
+        navigateToIntendedRoute(router, "/(main)");
       }
     },
     onError: (error) => {

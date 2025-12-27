@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { useRouter, Href } from "expo-router";
 import { useModal } from "@/auth/context/ModalContext";
 
-
 export type EmptyStateType =
   | "visitor"
   | "volunteer"
@@ -62,12 +61,12 @@ const EmptyState: React.FC<EmptyStateProps> = ({ type, variant, onAction, ...pro
 
   const getTarget = () => {
     if (onAction) return { action: onAction };
-    
+
     if (!isApplications) return { link: emptyStateLinks[type] };
 
     if (variant === "organization") return { link: "/opportunity/creation" as Href };
     if (variant === "volunteer") return { link: "/opportunities" as Href };
-    if (variant === "visitor") return { action: () => openModal("auth") };
+    if (variant === "visitor") return { action: () => openModal("auth-gate") };
 
     return {};
   };
