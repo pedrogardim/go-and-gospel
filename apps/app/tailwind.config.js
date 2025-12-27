@@ -6,6 +6,7 @@ module.exports = {
     "./sections/**/*.{js,jsx,ts,tsx}",
   ],
   presets: [require("nativewind/preset")],
+  darkMode: "class", // Use 'class' mode to allow manual dark mode control
   theme: {
     extend: {
       colors: {
