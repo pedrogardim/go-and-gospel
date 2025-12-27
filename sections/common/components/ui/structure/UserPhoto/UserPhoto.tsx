@@ -37,6 +37,7 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   disabled,
   onPress,
   onButtonPress,
+  className,
   style,
 }) => {
   const [size, setSize] = useState(0);
@@ -77,7 +78,7 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
   return (
     <TouchableOpacity
       style={style}
-      className={clsx("items-center bg-white rounded-full")}
+      className={clsx("items-center bg-white rounded-full", className)}
       onPress={onPress}
       activeOpacity={0.5}
       onLayout={(event) => {
@@ -88,13 +89,23 @@ const UserPhoto: React.FC<UserPhotoProps> = ({
     >
       <View className={clsx("w-full")}>
         {/* prevent the image from loading on first render before size is provided */}
-        {!!size && (
+        {!!size && sourceUri?.uri && !loadFailed && (
           <Image
             source={imageSource}
             blurRadius={blur ? blurAmount : undefined}
             className={clsx("rounded-full aspect-square")}
             onError={() => setLoadFailed(true)}
           />
+        )}
+        {/* Placeholder when no image or load failed */}
+        {!!size && (!sourceUri?.uri || loadFailed) && (
+          <View className="rounded-full aspect-square bg-neutral-200 items-center justify-center">
+            <Icon 
+              name="account" 
+              style={[{ fontSize: size * 0.6 }]}
+              className="text-neutral-400"
+            />
+          </View>
         )}
         {iconButton && !disabled && (
           <IconButton
