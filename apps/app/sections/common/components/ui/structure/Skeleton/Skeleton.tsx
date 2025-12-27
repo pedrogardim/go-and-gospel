@@ -38,7 +38,7 @@ const Skeleton: React.FC<SkeletonProps> = ({ style, duration = 1500 }) => {
     <View style={style} className={clsx("h-full w-full", "overflow-hidden")}>
       <Animated.View
         className={clsx("w-full h-full")}
-        style={{ backgroundColor: interpolatedColor }}
+        style={{ backgroundColor: interpolatedColor, height: "100%" }}
       />
     </View>
   );
