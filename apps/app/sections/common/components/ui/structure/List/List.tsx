@@ -11,7 +11,13 @@ interface ListProps<T> extends FlatListProps<T> {
   variant?: "visitor" | "volunteer" | "organization";
 }
 
-export const List = <T,>({ isLoading, type, variant, contentContainerStyle, ...props }: ListProps<T>) => {
+export const List = <T,>({
+  isLoading,
+  type,
+  variant,
+  contentContainerStyle,
+  ...props
+}: ListProps<T>) => {
   const [isScrolling, setIsScrolling] = useState(false);
   return (
     <View className="flex-1">
@@ -28,10 +34,7 @@ export const List = <T,>({ isLoading, type, variant, contentContainerStyle, ...p
             <EmptyState type={type} variant={variant} />
           )
         }
-        contentContainerStyle={[
-          { paddingBottom: 64, flexGrow: 1 },
-          contentContainerStyle as any,
-        ]}
+        contentContainerStyle={[{ paddingBottom: 64, flexGrow: 1 }, contentContainerStyle as any]}
       />
       {isScrolling && (
         <LinearGradient

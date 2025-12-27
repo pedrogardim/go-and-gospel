@@ -1,7 +1,7 @@
 import React from "react";
 import { useRouter } from "expo-router";
 
-import { Container } from "@/components";
+import { Container, Text } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { Application } from "@/application/domain/Application";
 import { useUserStore } from "@/user/store/useUserStore";
@@ -14,7 +14,6 @@ import { OpportunityDetailsInfoCard } from "./partials/OpportunityDetailsInfoCar
 import { OpportunityDetailsVolunteerActions } from "./partials/OpportunityDetailsVolunteerActions";
 import { OpportunityDetailsOrgActions } from "./partials/OpportunityDetailsOrgActions";
 import { OpportunityDetailsApplicants } from "./partials/OpportunityDetailsApplicants";
-import { OpportunityDetailsGuestOverlay } from "./partials/OpportunityDetailsGuestOverlay";
 import { OpportunityDetailsSocial } from "./partials/OpportunityDetailsSocial";
 
 interface OpportunityDetailsScreenProps {
@@ -79,15 +78,19 @@ export const OpportunityDetailsScreen = ({
               opportunity={opportunity}
               userApplication={userApplication}
             />
+
+            {/* Small text for non-logged users */}
+            {isGuest && (
+              <Text className="text-center text-xs text-neutral-500 mb-4">
+                Faça login para se candidatar
+              </Text>
+            )}
           </>
         )}
 
         {/* Additional Details - Only duration and contact */}
         {/* <OpportunityDetailsInfo opportunity={opportunity} /> */}
-
-        {/* Guest Overlay */}
       </Container>
-      {isGuest && <OpportunityDetailsGuestOverlay />}
     </>
   );
 };

@@ -54,6 +54,7 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
         onPress={onPress}
         accessibilityLabel={accessibilityLabel}
         accessibilityRole="button"
+        className="rounded-3xl overflow-hidden"
         style={{
           shadowColor: "#000",
           shadowOffset: { width: 0, height: 5 },
@@ -62,7 +63,7 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
           elevation: 5,
         }}
       >
-        <View className={`bg-white rounded-3xl overflow-hidden`}>
+        <View className="bg-white">
           <CardImage
             imageUri={opportunity.images?.[0] || opportunity.profiles_organizations?.photo_url}
             variant={variant}

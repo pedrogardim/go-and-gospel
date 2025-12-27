@@ -76,17 +76,17 @@ export const OpportunityDetailsInfoCard = ({ opportunity }: OpportunityDetailsIn
     return { value: cityState, subtext };
   };
 
-  // Vacancies display with special "Ilimitado" handling
+  // Vacancies display - simplified calculation
   const getVacanciesDisplay = () => {
+    // If no vacancies data, return null to hide the card
     if (vacancies === undefined || vacancies === null) {
-      return { value: t("opportunity.details.unlimited"), color: "text-green-600" };
+      return null;
     }
-    if (vacancies === 0) {
-      return { value: t("opportunity.details.noVacancies"), color: "text-red-500" };
-    }
+    
+    // Show available slots
     return {
-      value: t("opportunity.details.vacanciesCount", { count: vacancies }),
-      color: undefined,
+      value: `Vagas: ${vacancies}`,
+      color: vacancies === 0 ? "text-red-500" : undefined,
     };
   };
 
@@ -118,12 +118,14 @@ export const OpportunityDetailsInfoCard = ({ opportunity }: OpportunityDetailsIn
           label={t("opportunity.details.labels.time")}
           value={getTimeDisplay()}
         />
-        <InfoCardItem
-          icon="account-multiple"
-          label={t("opportunity.details.labels.spots")}
-          value={vacanciesInfo.value}
-          valueColor={vacanciesInfo.color}
-        />
+        {vacanciesInfo && (
+          <InfoCardItem
+            icon="account-multiple"
+            label={t("opportunity.details.labels.spots")}
+            value={vacanciesInfo.value}
+            valueColor={vacanciesInfo.color}
+          />
+        )}
       </View>
     </View>
   );

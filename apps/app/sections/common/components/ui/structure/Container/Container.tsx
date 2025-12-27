@@ -53,7 +53,7 @@ const Container: React.FC<ContainerProps> = ({
 
     return (
       <WrapperComponent
-        className={clsx("flex-1 bg-neutral-100", className)}
+        className={clsx("flex-1 bg-neutral-100", "max-w-screen-lg mx-auto w-full", className)}
         behavior="height"
         style={[style?.find((e) => e["backgroundColor"])]}
       >
