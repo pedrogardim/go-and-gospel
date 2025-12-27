@@ -1,14 +1,12 @@
 import React, { useEffect, useRef } from "react";
-import { View } from "react-native";
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView } from "@gorhom/bottom-sheet";
-import { useTranslation } from "react-i18next";
+import { TouchableOpacity, View } from "react-native";
+import { BottomSheetBackdrop, BottomSheetModal } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Button, Icon, Image, MaterialIconType, Text } from "@/components";
-import { useRouter } from "expo-router";
-import { useAsyncStorage } from "@react-native-async-storage/async-storage";
-import { Flags, FlagValues } from "@/common/interface/flags";
-import { navigationOptions } from "@/navigation/domain/NavigationOptions";
+import { useRouter, useSegments } from "expo-router";
+import { Icon, Text } from "@/components";
 import { useUserStore } from "@/user/store/useUserStore";
+import { useUserVariant } from "@/user/application/useUserVariant";
+import { openWhatsAppSupport } from "@/common/utils/support";
 
 type HelpModalProps = {
   open: boolean;
@@ -16,49 +14,80 @@ type HelpModalProps = {
   onClose: () => void;
 };
 
-export const HelpModal = ({ open, onClose, setOpen }: HelpModalProps) => {
-  const { t } = useTranslation();
+export const HelpModal = ({ open, onClose }: HelpModalProps) => {
   const { bottom } = useSafeAreaInsets();
   const ref = useRef<BottomSheetModal>(null);
-  const router = useRouter();
-  const shownHelp = useAsyncStorage(Flags.HasShownHelp);
   const { user } = useUserStore();
+  const variant = useUserVariant();
+  const segments = useSegments();
+  const router = useRouter();
 
-  // Mapeo de keys de navigationOptions a claves de traducción
-  const sectionKeyMap: Record<string, string> = {
-    index: "explore",
-    applications: "connections",
-    opportunities: "missions",
-    profile: "profile",
+  const isOrganization = variant === "organization";
+  const role = isOrganization ? "organization" : "volunteer";
+
+  const handleContactSupport = async () => {
+    const currentScreen = segments.length > 0 ? segments.join("/") : "help";
+    await openWhatsAppSupport({
+      role,
+      userId: user.id,
+      screen: currentScreen,
+    });
+    onClose();
   };
 
-  // Mapeo de iconos de Ionicons a MaterialCommunityIcons
-  const iconMap: Record<string, MaterialIconType> = {
-    home: "home",
-    chatbubbles: "message",
-    briefcase: "briefcase",
-    person: "account",
+  const handleViewOpportunities = () => {
+    router.push("/(main)/");
+    onClose();
   };
 
-  const onLogin = () => {
+  const handleLoginProblems = () => {
     router.push("/onboarding/auth/login");
     onClose();
   };
 
-  const openIfNotShown = async () => {
-    const item = await shownHelp.getItem();
-    if (item !== FlagValues.True) {
-      setOpen();
-      shownHelp.setItem(FlagValues.True);
-    }
+  const handleCreateOpportunity = () => {
+    router.push("/opportunity/creation");
+    onClose();
   };
 
-  useEffect(() => {
-    openIfNotShown();
-    return () => {
-      onClose();
-    };
-  }, []);
+  const handleVerifyAccount = () => {
+    router.push("/(main)/my-profile");
+    onClose();
+  };
+
+  // Variación (A) Voluntário
+  const volunteerContent = {
+    title: "Ajuda",
+    context: "Precisa de ajuda para encontrar oportunidades ou usar o app?",
+    actions: [
+      {
+        label: "Ver oportunidades perto",
+        icon: "map-marker" as const,
+        onPress: handleViewOpportunities,
+      },
+      { label: "Problemas com login", icon: "lock" as const, onPress: handleLoginProblems },
+      { label: "Falar com suporte", icon: "email" as const, onPress: handleContactSupport },
+    ],
+    guideLink: "Ver guia completo",
+  };
+
+  // Variación (B) Organização
+  const organizationContent = {
+    title: "Ajuda",
+    context: "Precisa de ajuda para gerenciar missões ou usar o app?",
+    actions: [
+      {
+        label: "Criar oportunidade",
+        icon: "plus-circle" as const,
+        onPress: handleCreateOpportunity,
+      },
+      { label: "Verificar conta", icon: "check-decagram" as const, onPress: handleVerifyAccount },
+      { label: "Falar com suporte", icon: "email" as const, onPress: handleContactSupport },
+    ],
+    guideLink: "Ver guia completo",
+  };
+
+  const content = isOrganization ? organizationContent : volunteerContent;
 
   useEffect(() => {
     open ? ref.current?.present() : ref.current?.dismiss();
@@ -74,56 +103,34 @@ export const HelpModal = ({ open, onClose, setOpen }: HelpModalProps) => {
       animateOnMount
       enablePanDownToClose={!!user.id}
       enableDynamicSizing={false}
-      snapPoints={["85%"]}
+      snapPoints={["50%"]}
       onDismiss={onClose}
     >
-      <BottomSheetScrollView
-        contentContainerStyle={{ paddingBottom: bottom + 32, alignItems: "center" }}
-      >
-        <View className="px-4 gap-y-4">
-          <Text className="font-bold text-2xl">{t("auth.modal.title")}</Text>
-          <Image
-            source={require("@/assets/images/illustration/explore.png")}
-            className="aspect-[2] mt-8 w-[80%] mx-auto"
-            resizeMode="contain"
-          />
-          <Text className="font-bold text-center">{t("onboarding.modal.subtitle")}</Text>
-          <Text className="">{t("onboarding.modal.description")}</Text>
-          {navigationOptions.map((item) => {
-            const translationKey = sectionKeyMap[item.key] || item.key;
-            const iconName = item.icon.replace("-outline", "");
-            const materialIcon = iconMap[iconName] || (iconName as MaterialIconType);
-            const titleKey = `onboarding.modal.sections.${translationKey}.title`;
-            const descriptionKey = `onboarding.modal.sections.${translationKey}.description`;
-            return (
-              <View key={item.key} className="mb-3">
-                <View className="flex-row items-center mb-1">
-                  <Icon name={materialIcon} className="mr-2 text-neutral-600 text-base" />
-                  <Text className="flex-1 font-bold text-lg text-neutral-600">{t(titleKey)}</Text>
-                </View>
-                <Text className="text-base text-neutral-700 ml-7">{t(descriptionKey)}</Text>
-              </View>
-            );
-          })}
-          <View className="items-center mt-2 mb-1 gap-y-2">
-            <Text className="font-bold text-neutral-600 text-center">
-              {t(`onboarding.modal.footer.message`)}
-            </Text>
-            <Text className="font-bold text-neutral-600">{t(`onboarding.modal.footer.verse`)}</Text>
-          </View>
-          {!user.id && (
-            <>
-              <Button
-                label={t("onboarding.modal.footer.cta")}
-                className="mt-4"
-                onPress={onClose}
-                variant="secondary"
-              />
-              <Button label={t("auth.modal.button")} className="my-4" onPress={onLogin} />
-            </>
-          )}
+      <View className="flex-1 px-6 pt-6" style={{ paddingBottom: bottom + 24 }}>
+        <Text className="font-bold text-2xl mb-3">{content.title}</Text>
+        <Text className="text-base text-neutral-600 mb-6">{content.context}</Text>
+
+        <View className="gap-3 mb-6">
+          {content.actions.map((action, index) => (
+            <TouchableOpacity
+              key={index}
+              activeOpacity={0.7}
+              onPress={action.onPress}
+              className="flex-row items-center bg-neutral-50 border border-neutral-200 rounded-2xl p-4"
+            >
+              <Icon name={action.icon} className="text-primary text-xl mr-3" />
+              <Text className="font-semibold text-base text-neutral-900 flex-1">
+                {action.label}
+              </Text>
+              <Icon name="chevron-right" className="text-neutral-400 text-xl" />
+            </TouchableOpacity>
+          ))}
         </View>
-      </BottomSheetScrollView>
+
+        <TouchableOpacity activeOpacity={0.7} onPress={() => {}} className="self-center">
+          <Text className="text-sm text-primary underline">{content.guideLink}</Text>
+        </TouchableOpacity>
+      </View>
     </BottomSheetModal>
   );
 };
