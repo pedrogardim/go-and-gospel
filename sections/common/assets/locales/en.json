@@ -584,8 +584,23 @@
         "favorites": "Favorites",
         "joined": "Joined",
         "myMissions": "My missions",
+        "sections": {
+          "account": "Account",
+          "support": "Support",
+          "stats": "Your Activity",
+          "participations": "Participations"
+        },
+        "stats": {
+          "applicationsSent": "Applications Sent",
+          "opportunitiesJoined": "Opportunities Joined",
+          "activeOpportunities": "Active Opportunities",
+          "totalApplicants": "Total Applicants",
+          "noStats": "No activity yet"
+        },
         "options": {
           "profile": "Profile",
+          "edit": "Edit Profile",
+          "verify": "Verify Account",
           "done": "Completed missions",
           "feedback": "Testimonials",
           "connectedVolunteers": "Connected volunteers",
@@ -594,6 +609,10 @@
           "notification": "Notifications",
           "verificationCode": "Verification code",
           "logout": "Logout"
+        },
+        "empty": {
+          "noParticipations": "No participations yet",
+          "noParticipationsSubtitle": "Start applying to opportunities to see them here"
         }
       },
       "verificationCode": {
