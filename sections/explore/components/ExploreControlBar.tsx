@@ -94,7 +94,7 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
             color={activeFilterCount > 0 ? "#0369A1" : "#64748B"} 
           />
           {activeFilterCount > 0 && (
-            <View className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white" />
+            <View className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border border-white" />
           )}
         </TouchableOpacity>
       </View>
