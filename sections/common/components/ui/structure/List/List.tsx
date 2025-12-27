@@ -3,10 +3,10 @@ import { FlatList, FlatListProps, View, ActivityIndicator } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { neutral } from "tailwindcss/colors";
 
-import { NoResults, NoResultsType } from "../../feedback/NoResults/NoResults";
+import { EmptyState, EmptyStateType } from "../../feedback/EmptyState";
 
 interface ListProps<T> extends FlatListProps<T> {
-  type: NoResultsType;
+  type: EmptyStateType;
   isLoading?: boolean;
   variant?: "visitor" | "volunteer" | "organization";
 }
@@ -25,7 +25,7 @@ export const List = <T,>({ isLoading, type, variant, contentContainerStyle, ...p
               <ActivityIndicator color="#1E3A8A" size="large" />
             </View>
           ) : (
-            <NoResults type={type} variant={variant} />
+            <EmptyState type={type} variant={variant} />
           )
         }
         contentContainerStyle={[
