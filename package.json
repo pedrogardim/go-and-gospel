@@ -12,7 +12,8 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "clean": "turbo run clean",
-    "app:run": "cd apps/app && yarn start"
+    "app:run": "cd apps/app && yarn start",
+    "dashboard:run": "cd apps/dashboard && yarn dev"
   },
   "devDependencies": {
     "turbo": "^2.3.0"
