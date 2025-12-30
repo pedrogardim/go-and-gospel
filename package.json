@@ -2,23 +2,22 @@
   "name": "gogospel-monorepo",
   "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",
     "clean": "turbo run clean",
-    "app:run": "cd apps/app && yarn start",
-    "dashboard:run": "cd apps/dashboard && yarn dev"
+    "app:run": "cd apps/app && pnpm start",
+    "dashboard:run": "cd apps/dashboard && pnpm dev",
+    "android": "cd apps/app && pnpm android",
+    "ios": "cd apps/app && pnpm ios",
+    "app:prebuild": "cd apps/app && pnpm prebuild"
   },
   "devDependencies": {
     "turbo": "^2.3.0"
   },
-  "packageManager": "yarn@1.22.0",
+  "packageManager": "pnpm@9.0.0",
   "engines": {
     "node": ">=18.0.0"
   }
