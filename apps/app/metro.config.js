@@ -1,23 +1,61 @@
 const { getDefaultConfig } = require("expo/metro-config");
 const { withNativeWind } = require("nativewind/metro");
 const path = require("path");
+const fs = require("fs");
 
 const config = getDefaultConfig(__dirname);
 
 // Agregar extensiones web
 config.resolver.sourceExts.push("web.tsx", "web.ts", "web.jsx", "web.js");
 
-// Configurar nodeModulesPaths para monorepo (buscar módulos en el root también)
+// Configurar nodeModulesPaths para monorepo con pnpm
+// CRÍTICO: Priorizar node_modules locales sobre el workspace root
+// Esto evita conflictos con dependencias del dashboard (React web vs React Native)
 const projectRoot = __dirname;
 const workspaceRoot = path.resolve(projectRoot, "../..");
 if (!config.resolver.nodeModulesPaths) {
   config.resolver.nodeModulesPaths = [];
 }
-config.resolver.nodeModulesPaths.push(path.resolve(workspaceRoot, "node_modules"));
+// Priorizar node_modules locales (apps/app/node_modules)
+// pnpm con node-linker=hoisted crea node_modules tradicionales aquí
 config.resolver.nodeModulesPaths.push(path.resolve(projectRoot, "node_modules"));
+// Luego el workspace root como fallback
+config.resolver.nodeModulesPaths.push(path.resolve(workspaceRoot, "node_modules"));
+
+// Agregar watchFolders para que Metro pueda detectar cambios en node_modules
+config.watchFolders = [
+  projectRoot,
+  path.resolve(projectRoot, "node_modules"),
+  path.resolve(workspaceRoot, "node_modules"),
+];
+
+// Habilitar resolución de symlinks (necesario para pnpm)
+config.resolver.unstable_enableSymlinks = true;
+
+// Configurar extraNodeModules para ayudar con la resolución en monorepo
+if (!config.resolver.extraNodeModules) {
+  config.resolver.extraNodeModules = {};
+}
 
 // Resolver paquetes problemáticos
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  // Resolver expo-router/entry específicamente
+  if (moduleName === "expo-router/entry") {
+    const entryPaths = [
+      path.resolve(projectRoot, "node_modules/expo-router/entry.js"),
+      path.resolve(workspaceRoot, "node_modules/expo-router/entry.js"),
+    ];
+
+    for (const entryPath of entryPaths) {
+      if (fs.existsSync(entryPath)) {
+        return {
+          type: "sourceFile",
+          filePath: entryPath,
+        };
+      }
+    }
+  }
+
   // Para web, evitar cargar react-native-maps (no compatible con web)
   // Basado en: https://stackoverflow.com/questions/76629674/unable-to-resolve-utilities-platform-error-with-metro-bundler
   if (platform === "web") {
