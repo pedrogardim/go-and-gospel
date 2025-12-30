@@ -1,7 +1,7 @@
 import React from "react";
 import { View, TouchableOpacity, ViewProps } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { Text } from "@/components";
+import { Text } from "../../foundation/Text";
 import { useTranslation } from "react-i18next";
 import { useRouter, Href } from "expo-router";
 import { useModal } from "@/auth/context/modalContext";
