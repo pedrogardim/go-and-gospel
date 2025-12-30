@@ -5,19 +5,20 @@
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "node ../../node_modules/expo/bin/cli run:android",
-    "ios": "node ../../node_modules/expo/bin/cli run:ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
-    "prebuild": "node ../../node_modules/expo/bin/cli prebuild",
+    "prebuild": "expo prebuild",
     "test": "jest --watchAll",
     "lint": "expo lint",
-    "postinstall": "node ./scripts/fix-expo-localization.js"
+    "postinstall": "node ./scripts/fix-expo-localization.js && node ./scripts/fix-expo-dev-menu.js"
   },
   "jest": {
     "preset": "jest-expo"
   },
   "dependencies": {
     "@aws-sdk/credential-providers": "^3.906.0",
+    "@babel/runtime": "^7.20.0",
     "@expo-google-fonts/quicksand": "^0.2.3",
     "@expo/react-native-action-sheet": "^4.1.0",
     "@expo/vector-icons": "^14.0.0",
@@ -30,6 +31,7 @@
     "@react-native-community/datetimepicker": "8.0.1",
     "@react-native-google-signin/google-signin": "^13.1.0",
     "@react-native-picker/picker": "2.7.5",
+    "@react-native/assets-registry": "^0.83.1",
     "@react-navigation/native": "^6.0.2",
     "@react-oauth/google": "^0.12.2",
     "@supabase/supabase-js": "^2.44.3",
