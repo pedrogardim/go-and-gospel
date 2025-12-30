@@ -56,6 +56,49 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     }
   }
 
+  // Resolver @react-native/assets-registry desde workspace root
+  if (moduleName.startsWith("@react-native/assets-registry")) {
+    // Manejar subpaths como /registry
+    const baseModule = moduleName.split("/")[0];
+    const subPath = moduleName.includes("/") ? moduleName.split("/").slice(1).join("/") : "";
+
+    const assetRegistryPaths = [
+      path.resolve(projectRoot, "node_modules", baseModule),
+      path.resolve(workspaceRoot, "node_modules", baseModule),
+    ];
+
+    for (const assetPath of assetRegistryPaths) {
+      if (!fs.existsSync(assetPath)) continue;
+
+      // Si hay un subpath, resolverlo
+      if (subPath) {
+        const subPathFile = path.join(assetPath, subPath + ".js");
+        if (fs.existsSync(subPathFile)) {
+          return {
+            type: "sourceFile",
+            filePath: subPathFile,
+          };
+        }
+      } else {
+        // Sin subpath, intentar index.js o el archivo principal
+        const possiblePaths = [
+          path.join(assetPath, "index.js"),
+          path.join(assetPath, "registry.js"),
+          assetPath + ".js",
+        ];
+
+        for (const possiblePath of possiblePaths) {
+          if (fs.existsSync(possiblePath)) {
+            return {
+              type: "sourceFile",
+              filePath: possiblePath,
+            };
+          }
+        }
+      }
+    }
+  }
+
   // Para web, evitar cargar react-native-maps (no compatible con web)
   // Basado en: https://stackoverflow.com/questions/76629674/unable-to-resolve-utilities-platform-error-with-metro-bundler
   if (platform === "web") {
