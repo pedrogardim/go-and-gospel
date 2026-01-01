@@ -30,7 +30,7 @@ export const ApplicationList = () => {
         <Table.Column dataIndex="id" title="ID" />
         <Table.Column
           dataIndex="user_id"
-          title="Voluntario"
+          title="Voluntário"
           render={(value: string) => {
             const volunteer = volunteersData?.data?.find((vol: any) => vol.user_id === value);
             return (
@@ -42,7 +42,7 @@ export const ApplicationList = () => {
         />
         <Table.Column
           dataIndex="opportunity_id"
-          title="Oportunidad"
+          title="Oportunidade"
           render={(value: string) => {
             const opportunity = opportunitiesData?.data?.find((opp: any) => opp.id === value);
             return (
@@ -54,7 +54,7 @@ export const ApplicationList = () => {
         />
         <Table.Column
           dataIndex="status"
-          title="Estado"
+          title="Status"
           render={(value: string) => {
             const colors: Record<string, string> = {
               pending: "orange",
@@ -63,14 +63,14 @@ export const ApplicationList = () => {
             };
             return (
               <Tag color={colors[value] || "default"}>
-                {value === "pending" ? "Pendiente" : value === "approved" ? "Aprobado" : "Denegado"}
+                {value === "pending" ? "Pendente" : value === "approved" ? "Aprovada" : "Negada"}
               </Tag>
             );
           }}
         />
-        <Table.Column dataIndex="applied_at" title="Fecha Aplicación" />
+        <Table.Column dataIndex="applied_at" title="Data da Candidatura" />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>

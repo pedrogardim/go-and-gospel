@@ -15,43 +15,43 @@ export const OpportunityEdit = () => {
           <Input />
         </Form.Item>
         <Form.Item
-          label="Descripción"
+          label="Descrição"
           name="description"
           rules={[{ required: true }]}
         >
           <Input.TextArea rows={6} />
         </Form.Item>
-        <Form.Item label="Dirección" name="location_address">
+        <Form.Item label="Endereço" name="location_address">
           <Input.TextArea rows={2} />
         </Form.Item>
-        <Form.Item label="Fecha Inicio" name="start_date">
+        <Form.Item label="Data Início" name="start_date">
           <DatePicker />
         </Form.Item>
-        <Form.Item label="Fecha Fin" name="end_date">
+        <Form.Item label="Data Fim" name="end_date">
           <DatePicker />
         </Form.Item>
-        <Form.Item label="Duración (horas)" name="duration">
+        <Form.Item label="Duração (horas)" name="duration">
           <InputNumber min={0} />
         </Form.Item>
-        <Form.Item label="Vacantes" name="vacancies">
+        <Form.Item label="Vagas" name="vacancies">
           <InputNumber min={0} />
         </Form.Item>
         <Form.Item label="País" name="country">
           <Input />
         </Form.Item>
-        <Form.Item label="Aprobado" name="approved" valuePropName="checked">
+        <Form.Item label="Aprovado" name="approved" valuePropName="checked">
           <Switch />
         </Form.Item>
-        <Form.Item label="Activo" name="active" valuePropName="checked">
+        <Form.Item label="Ativo" name="active" valuePropName="checked">
           <Switch />
         </Form.Item>
-        <Form.Item label="Nombre Contacto" name="contact_name">
+        <Form.Item label="Nome do Contato" name="contact_name">
           <Input />
         </Form.Item>
-        <Form.Item label="Email Contacto" name="contact_email">
+        <Form.Item label="Email do Contato" name="contact_email">
           <Input type="email" />
         </Form.Item>
-        <Form.Item label="Teléfono Contacto" name="contact_phone">
+        <Form.Item label="Telefone do Contato" name="contact_phone">
           <Input />
         </Form.Item>
       </Form>

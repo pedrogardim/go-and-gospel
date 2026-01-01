@@ -8,7 +8,7 @@ export const UserEdit = () => {
     <Edit saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="Tipo de Usuario"
+          label="Tipo de Usuário"
           name="user_type"
           rules={[
             {
@@ -17,8 +17,8 @@ export const UserEdit = () => {
           ]}
         >
           <Select>
-            <Select.Option value="volunteer">Voluntario</Select.Option>
-            <Select.Option value="organization">Organización</Select.Option>
+            <Select.Option value="volunteer">Voluntário</Select.Option>
+            <Select.Option value="organization">Organização</Select.Option>
           </Select>
         </Form.Item>
       </Form>

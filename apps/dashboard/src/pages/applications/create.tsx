@@ -8,31 +8,31 @@ export const ApplicationCreate = () => {
     <Create saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="ID Voluntario"
+          label="ID Voluntário"
           name="user_id"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
         <Form.Item
-          label="ID Oportunidad"
+          label="ID Oportunidade"
           name="opportunity_id"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
         <Form.Item
-          label="Estado"
+          label="Status"
           name="status"
           initialValue="pending"
         >
           <Select>
-            <Select.Option value="pending">Pendiente</Select.Option>
-            <Select.Option value="approved">Aprobado</Select.Option>
-            <Select.Option value="denied">Denegado</Select.Option>
+            <Select.Option value="pending">Pendente</Select.Option>
+            <Select.Option value="approved">Aprovada</Select.Option>
+            <Select.Option value="denied">Negada</Select.Option>
           </Select>
         </Form.Item>
-        <Form.Item label="Mensaje de Aplicación" name="application_message">
+        <Form.Item label="Mensagem da Candidatura" name="application_message">
           <Input.TextArea rows={4} />
         </Form.Item>
       </Form>
