@@ -26,8 +26,8 @@ SELECT
     o.title,
     o.description,
     o.location_address,
-    gis.ST_Y(o.location_geography::gis.geometry) as lat,
-    gis.ST_X(o.location_geography::gis.geometry) as long,
+    ST_Y(o.location_geography::geometry) as lat,
+    ST_X(o.location_geography::geometry) as long,
     o.requirements,
     o.start_date,
     o.period,
@@ -90,8 +90,8 @@ BEGIN
         o.title,
         o.description,
         o.location_address,
-        gis.ST_Y(o.location_geography::gis.geometry) as lat,
-        gis.ST_X(o.location_geography::gis.geometry) as long,
+        ST_Y(o.location_geography::geometry) as lat,
+        ST_X(o.location_geography::geometry) as long,
         o.requirements,
         o.start_date,
         o.period,
@@ -109,9 +109,9 @@ BEGIN
         o.updated_at,
         CASE 
             WHEN p_lat IS NOT NULL AND p_long IS NOT NULL THEN
-                gis.ST_Distance(
+                ST_Distance(
                     o.location_geography,
-                    gis.ST_SetSRID(gis.ST_MakePoint(p_long, p_lat), 4326)::gis.geography
+                    ST_SetSRID(ST_MakePoint(p_long, p_lat), 4326)::geography
                 ) / 1000.0
             ELSE NULL
         END as distance,
@@ -131,9 +131,9 @@ BEGIN
         AND (p_max_distance IS NULL 
             OR p_lat IS NULL 
             OR p_long IS NULL
-            OR gis.ST_DWithin(
+            OR ST_DWithin(
                 o.location_geography,
-                gis.ST_SetSRID(gis.ST_MakePoint(p_long, p_lat), 4326)::gis.geography,
+                ST_SetSRID(ST_MakePoint(p_long, p_lat), 4326)::geography,
                 p_max_distance * 1000
             ))
         AND (p_requirements IS NULL 
@@ -143,9 +143,9 @@ BEGIN
     ORDER BY 
         CASE 
             WHEN p_lat IS NOT NULL AND p_long IS NOT NULL THEN
-                gis.ST_Distance(
+                ST_Distance(
                     o.location_geography,
-                    gis.ST_SetSRID(gis.ST_MakePoint(p_long, p_lat), 4326)::gis.geography
+                    ST_SetSRID(ST_MakePoint(p_long, p_lat), 4326)::geography
                 )
             ELSE 0
         END;
@@ -194,8 +194,8 @@ BEGIN
         o.title,
         o.description,
         o.location_address,
-        gis.ST_Y(o.location_geography::gis.geometry) as lat,
-        gis.ST_X(o.location_geography::gis.geometry) as long,
+        ST_Y(o.location_geography::geometry) as lat,
+        ST_X(o.location_geography::geometry) as long,
         o.requirements,
         o.start_date,
         o.period,
@@ -224,9 +224,9 @@ BEGIN
     LEFT JOIN public.profiles_organizations po ON o.org_user_id = po.user_id
     WHERE o.approved = true
         AND o.active = true
-        AND gis.ST_Within(
-            o.location_geography::gis.geometry,
-            gis.ST_MakeEnvelope(min_long, min_lat, max_long, max_lat, 4326)
+        AND ST_Within(
+            o.location_geography::geometry,
+            ST_MakeEnvelope(min_long, min_lat, max_long, max_lat, 4326)
         );
 END;
 $$;

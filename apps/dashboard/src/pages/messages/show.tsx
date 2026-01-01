@@ -64,17 +64,17 @@ export const MessageShow = () => {
       <Title level={5}>ID</Title>
       <Text>{record?.id}</Text>
 
-      <Title level={5}>Remitente</Title>
+      <Title level={5}>Remetente</Title>
       <Link to={`/users/show/${record?.sender_id}`} style={{ color: "#1890ff" }}>
         {getSenderName()}
       </Link>
 
-      <Title level={5}>Receptor</Title>
+      <Title level={5}>Destinatário</Title>
       <Link to={`/users/show/${record?.receiver_id}`} style={{ color: "#1890ff" }}>
         {getReceiverName()}
       </Link>
 
-      <Title level={5}>Aplicación</Title>
+      <Title level={5}>Candidatura</Title>
       {record?.application_id ? (
         <Link to={`/applications/show/${record?.application_id}`} style={{ color: "#1890ff" }}>
           {applicationData?.data?.id || record?.application_id}
@@ -83,14 +83,14 @@ export const MessageShow = () => {
         <Text>N/A</Text>
       )}
 
-      <Title level={5}>Contenido</Title>
+      <Title level={5}>Conteúdo</Title>
       <Text>{record?.content}</Text>
 
       <Title level={5}>Enviado</Title>
       <Text>{record?.sent_at}</Text>
 
-      <Title level={5}>Leído</Title>
-      <Text>{record?.read_at || "No leído"}</Text>
+      <Title level={5}>Lido</Title>
+      <Text>{record?.read_at || "Não lido"}</Text>
     </Show>
   );
 };

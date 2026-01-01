@@ -1,4 +1,4 @@
-import { Refine } from "@refinedev/core";
+import { Refine, Authenticated } from "@refinedev/core";
 import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 import {
   ErrorComponent,
@@ -15,7 +15,7 @@ import routerBindings, {
   NavigateToResource,
   UnsavedChangesNotifier,
 } from "@refinedev/react-router-v6";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import { ConfigProvider, App as AntdApp } from "antd";
 import { Login } from "./pages/login";
 import { UserList } from "./pages/users/list";
@@ -72,7 +72,7 @@ function App() {
                   name: "dashboard",
                   list: "/dashboard",
                   meta: {
-                    label: "Dashboard",
+                    label: "Painel",
                     icon: "📊",
                   },
                 },
@@ -83,7 +83,7 @@ function App() {
                   edit: "/users/edit/:id",
                   show: "/users/show/:id",
                   meta: {
-                    label: "Usuarios",
+                    label: "Usuários",
                     icon: "👥",
                   },
                 },
@@ -94,7 +94,7 @@ function App() {
                   edit: "/volunteers/edit/:id",
                   show: "/volunteers/show/:id",
                   meta: {
-                    label: "Voluntarios",
+                    label: "Voluntários",
                     icon: "🙋",
                   },
                 },
@@ -105,7 +105,7 @@ function App() {
                   edit: "/organizations/edit/:id",
                   show: "/organizations/show/:id",
                   meta: {
-                    label: "Organizaciones",
+                    label: "Organizações",
                     icon: "🏢",
                   },
                 },
@@ -127,7 +127,7 @@ function App() {
                   edit: "/applications/edit/:id",
                   show: "/applications/show/:id",
                   meta: {
-                    label: "Aplicaciones",
+                    label: "Candidaturas",
                     icon: "📝",
                   },
                 },
@@ -136,7 +136,7 @@ function App() {
                   list: "/messages",
                   show: "/messages/show/:id",
                   meta: {
-                    label: "Mensajes",
+                    label: "Mensagens",
                     icon: "💬",
                   },
                 },
@@ -176,7 +176,7 @@ function App() {
                   create: "/verification/create",
                   show: "/verification/show/:id",
                   meta: {
-                    label: "Códigos de Verificación",
+                    label: "Códigos de Verificação",
                     icon: "🔐",
                   },
                 },
@@ -191,12 +191,17 @@ function App() {
               <Routes>
                 <Route
                   element={
-                    <ThemedLayoutV2
-                      Header={() => <ThemedHeaderV2 />}
-                      Sider={() => <ThemedSiderV2 />}
+                    <Authenticated
+                      key="authenticated-layout"
+                      fallback={<Navigate to="/login" replace />}
                     >
-                      <Outlet />
-                    </ThemedLayoutV2>
+                      <ThemedLayoutV2
+                        Header={() => <ThemedHeaderV2 />}
+                        Sider={() => <ThemedSiderV2 />}
+                      >
+                        <Outlet />
+                      </ThemedLayoutV2>
+                    </Authenticated>
                   }
                 >
                   <Route index element={<NavigateToResource resource="dashboard" />} />

@@ -12,27 +12,27 @@ export const OrganizationShow = () => {
 
   return (
     <Show isLoading={isLoading}>
-      <Title level={5}>ID Usuario</Title>
+      <Title level={5}>ID Usuário</Title>
       <Text>{record?.user_id}</Text>
 
-      <Title level={5}>Nombre</Title>
+      <Title level={5}>Nome</Title>
       <Text>{record?.org_name}</Text>
 
-      <Title level={5}>Sitio Web</Title>
+      <Title level={5}>Site Web</Title>
       <Text>{record?.website || "N/A"}</Text>
 
       <Title level={5}>CNPJ</Title>
       <Text>{record?.cnpj || "N/A"}</Text>
 
-      <Title level={5}>Descripción</Title>
+      <Title level={5}>Descrição</Title>
       <Text>{record?.description || "N/A"}</Text>
 
-      <Title level={5}>Dirección</Title>
+      <Title level={5}>Endereço</Title>
       <Text>{record?.location_address || "N/A"}</Text>
 
       <Title level={5}>Verificado</Title>
       <Tag color={record?.is_verified ? "green" : "red"}>
-        {record?.is_verified ? "Sí" : "No"}
+        {record?.is_verified ? "Sim" : "Não"}
       </Tag>
     </Show>
   );

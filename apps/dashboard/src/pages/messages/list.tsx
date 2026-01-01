@@ -15,7 +15,8 @@ export const MessageList = () => {
     ]),
   ];
 
-  const { data: usersData } = useMany({
+  // Note: usersData is fetched but not currently used - keeping for future use
+  useMany({
     resource: "users",
     ids: allUserIds,
     queryOptions: {
@@ -63,7 +64,7 @@ export const MessageList = () => {
         <Table.Column dataIndex="id" title="ID" />
         <Table.Column
           dataIndex="sender_id"
-          title="Remitente"
+          title="Remetente"
           render={(value: string) => (
             <Link to={`/users/show/${value}`} style={{ color: "#1890ff" }}>
               {getUserName(value)}
@@ -72,7 +73,7 @@ export const MessageList = () => {
         />
         <Table.Column
           dataIndex="receiver_id"
-          title="Receptor"
+          title="Destinatário"
           render={(value: string) => (
             <Link to={`/users/show/${value}`} style={{ color: "#1890ff" }}>
               {getUserName(value)}
@@ -81,7 +82,7 @@ export const MessageList = () => {
         />
         <Table.Column
           dataIndex="application_id"
-          title="Aplicación"
+          title="Candidatura"
           render={(value: string) => {
             if (!value) return "N/A";
             const application = applicationsData?.data?.find((app: any) => app.id === value);
@@ -92,10 +93,10 @@ export const MessageList = () => {
             );
           }}
         />
-        <Table.Column dataIndex="content" title="Contenido" ellipsis />
+        <Table.Column dataIndex="content" title="Conteúdo" ellipsis />
         <Table.Column dataIndex="sent_at" title="Enviado" />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>

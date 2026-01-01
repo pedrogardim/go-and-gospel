@@ -2,9 +2,13 @@
 -- SEED DATA - Ide APP
 -- Datos de prueba para desarrollo y testing
 -- =====================================================
--- ⚠️ NOTA: Este script asume que ya tienes usuarios creados en auth.users
--- Para producción, deberás crear usuarios reales primero
+-- Este script crea usuarios completos en auth.users y public.users
+-- Todos los usuarios tienen password: password123
 -- =====================================================
+
+-- Pre-computed bcrypt hash for password "password123"
+-- Generated with: bcrypt.hashpw(b'password123', bcrypt.gensalt())
+-- This avoids needing pgcrypto extension in seed context
 
 -- Limpiar datos existentes (opcional, comentar si no quieres eliminar)
 -- TRUNCATE TABLE public.messages CASCADE;
@@ -23,21 +27,152 @@
 -- =====================================================
 -- 1. USUARIOS BASE
 -- =====================================================
--- Nota: En Supabase, los usuarios se crean en auth.users
--- Aquí solo agregamos la extensión pública
+-- Crear usuarios en auth.users primero, luego en public.users
+-- Nota: En producción, los usuarios se crean vía Supabase Auth API
 
--- Voluntarios (IDs de ejemplo - reemplazar con tus UUIDs reales de auth.users)
-INSERT INTO public.users (id, user_type, created_at) VALUES
-('8b68790d-4328-4022-8725-48fd242dab07', 'volunteer', now() - interval '30 days'),
-('3b27a1c6-5e5e-4a32-b111-4f4e87fb37c1', 'volunteer', now() - interval '20 days'),
-('0128ed48-b463-4c09-bd14-7fdee0bedc2a', 'volunteer', now() - interval '15 days')
+-- Voluntarios - Crear en auth.users
+-- Note: Including all string fields as empty strings to avoid NULL scan errors
+-- confirmed_at is a generated column, so we don't include it
+-- phone has UNIQUE constraint, so we omit it (will be NULL)
+INSERT INTO auth.users (
+    instance_id,
+    id,
+    aud,
+    role,
+    email,
+    encrypted_password,
+    email_confirmed_at,
+    created_at,
+    updated_at,
+    raw_app_meta_data,
+    raw_user_meta_data,
+    confirmation_token,
+    recovery_token,
+    email_change,
+    email_change_token_new,
+    last_sign_in_at
+) VALUES
+(
+    '00000000-0000-0000-0000-000000000000',
+    '8b68790d-4328-4022-8725-48fd242dab07',
+    'authenticated',
+    'authenticated',
+    'volunteer1@example.com',
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
+    now(),
+    now() - interval '30 days',
+    now() - interval '30 days',
+    '{"provider":"email","providers":["email"]}',
+    '{}',
+    '',
+    '',
+    '',
+    '',
+    now() - interval '30 days'
+),
+(
+    '00000000-0000-0000-0000-000000000000',
+    '3b27a1c6-5e5e-4a32-b111-4f4e87fb37c1',
+    'authenticated',
+    'authenticated',
+    'volunteer2@example.com',
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
+    now(),
+    now() - interval '20 days',
+    now() - interval '20 days',
+    '{"provider":"email","providers":["email"]}',
+    '{}',
+    '',
+    '',
+    '',
+    '',
+    now() - interval '20 days'
+),
+(
+    '00000000-0000-0000-0000-000000000000',
+    '0128ed48-b463-4c09-bd14-7fdee0bedc2a',
+    'authenticated',
+    'authenticated',
+    'volunteer3@example.com',
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
+    now(),
+    now() - interval '15 days',
+    now() - interval '15 days',
+    '{"provider":"email","providers":["email"]}',
+    '{}',
+    '',
+    '',
+    '',
+    '',
+    now() - interval '15 days'
+)
 ON CONFLICT (id) DO NOTHING;
 
--- Organizaciones (IDs de ejemplo - reemplazar con tus UUIDs reales de auth.users)
-INSERT INTO public.users (id, user_type, created_at) VALUES
-('bfbb7576-7074-4f1d-a619-7d636daca2a9', 'organization', now() - interval '60 days'),
-('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 'organization', now() - interval '45 days'),
-('0128ed48-b463-4c09-bd14-7fdee0bedc2a', 'organization', now() - interval '30 days')
+-- Organizaciones - Crear en auth.users
+INSERT INTO auth.users (
+    instance_id,
+    id,
+    aud,
+    role,
+    email,
+    encrypted_password,
+    email_confirmed_at,
+    created_at,
+    updated_at,
+    raw_app_meta_data,
+    raw_user_meta_data,
+    confirmation_token,
+    recovery_token,
+    email_change,
+    email_change_token_new,
+    last_sign_in_at
+) VALUES
+(
+    '00000000-0000-0000-0000-000000000000',
+    'bfbb7576-7074-4f1d-a619-7d636daca2a9',
+    'authenticated',
+    'authenticated',
+    'org1@example.com',
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
+    now(),
+    now() - interval '60 days',
+    now() - interval '60 days',
+    '{"provider":"email","providers":["email"]}',
+    '{}',
+    '',
+    '',
+    '',
+    '',
+    now() - interval '60 days'
+),
+(
+    '00000000-0000-0000-0000-000000000000',
+    '879c5e73-c7c1-48cb-8bcd-67d5245517f2',
+    'authenticated',
+    'authenticated',
+    'org2@example.com',
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
+    now(),
+    now() - interval '45 days',
+    now() - interval '45 days',
+    '{"provider":"email","providers":["email"]}',
+    '{}',
+    '',
+    '',
+    '',
+    '',
+    now() - interval '45 days'
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Ahora crear en public.users
+-- Note: is_super_admin is defined in public.users, not auth.users
+INSERT INTO public.users (id, user_type, created_at, is_super_admin) VALUES
+('8b68790d-4328-4022-8725-48fd242dab07', 'volunteer', now() - interval '30 days', false),
+('3b27a1c6-5e5e-4a32-b111-4f4e87fb37c1', 'volunteer', now() - interval '20 days', false),
+('0128ed48-b463-4c09-bd14-7fdee0bedc2a', 'volunteer', now() - interval '15 days', false),
+('bfbb7576-7074-4f1d-a619-7d636daca2a9', 'organization', now() - interval '60 days', true),  -- org1 is super admin
+('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 'organization', now() - interval '45 days', false)
 ON CONFLICT (id) DO NOTHING;
 
 -- =====================================================
@@ -145,7 +280,7 @@ INSERT INTO public.profiles_organizations (
     '12.345.678/0001-90',
     'Somos uma igreja comprometida com a transformação social através do evangelho. Desenvolvemos diversos projetos sociais em comunidades carentes de São Paulo.',
     'Rua das Flores, 123 - Vila Mariana, São Paulo - SP',
-    gis.ST_SetSRID(ST_MakePoint(-46.6333, -23.5505), 4326)::gis.geography,
+    ST_SetSRID(ST_MakePoint(-46.6333, -23.5505), 4326)::geography,
     true,
     'https://picsum.photos/seed/church1/400/400'
 ),
@@ -156,20 +291,9 @@ INSERT INTO public.profiles_organizations (
     '98.765.432/0001-10',
     'Trabalhamos com crianças em situação de vulnerabilidade social, oferecendo educação, alimentação e apoio espiritual. Atuamos há 15 anos no Rio de Janeiro.',
     'Avenida Brasil, 456 - Centro, Rio de Janeiro - RJ',
-    gis.ST_SetSRID(ST_MakePoint(-43.1729, -22.9068), 4326)::gis.geography,
+    ST_SetSRID(ST_MakePoint(-43.1729, -22.9068), 4326)::geography,
     true,
     'https://picsum.photos/seed/ngo1/400/400'
-),
-(
-    '0128ed48-b463-4c09-bd14-7fdee0bedc2a',
-    'Ministério Jovens em Ação',
-    'https://jovensemacao.com',
-    '11.222.333/0001-44',
-    'Ministério focado em jovens e adolescentes. Realizamos eventos, retiros, e trabalhos sociais em favelas e periferias de Belo Horizonte.',
-    'Rua da Juventude, 789 - Savassi, Belo Horizonte - MG',
-    gis.ST_SetSRID(ST_MakePoint(-43.9378, -19.9167), 4326)::gis.geography,
-    false,
-    'https://picsum.photos/seed/ministry1/400/400'
 )
 ON CONFLICT (user_id) DO NOTHING;
 
@@ -182,14 +306,13 @@ INSERT INTO public.organization_areas_mapping (user_id, area_id) VALUES
 ('bfbb7576-7074-4f1d-a619-7d636daca2a9', 3), -- Ministério
 -- ONG Luz e Esperança
 ('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 2), -- ONG
-('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 4), -- Fundação
--- Ministério Jovens em Ação
-('0128ed48-b463-4c09-bd14-7fdee0bedc2a', 3)  -- Ministério
+('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 4)  -- Fundação
 ON CONFLICT (user_id, area_id) DO NOTHING;
 
 -- =====================================================
 -- 8. OPORTUNIDADES
 -- =====================================================
+-- Note: requirements now uses INTEGER[] (skill IDs) instead of TEXT[]
 INSERT INTO public.opportunities (
     org_user_id, title, description, location_address, location_geography,
     requirements, start_date, end_date, duration, vacancies, images,
@@ -200,8 +323,8 @@ INSERT INTO public.opportunities (
     'Professor Voluntário para Aulas de Reforço',
     'Buscamos professores voluntários para dar aulas de reforço escolar para crianças de 7 a 12 anos em comunidades carentes. As aulas acontecem duas vezes por semana no período da tarde. Não é necessário ter formação pedagógica, mas é importante gostar de ensinar e ter paciência com crianças.',
     'Rua das Flores, 123 - Vila Mariana, São Paulo - SP',
-    gis.ST_SetSRID(ST_MakePoint(-46.6333, -23.5505), 4326)::gis.geography,
-    ARRAY['teaching', 'children-and-youth', 'compassion', 'evangelism'],
+    ST_SetSRID(ST_MakePoint(-46.6333, -23.5505), 4326)::geography,
+    ARRAY[2, 1], -- Ensino (2), Evangelismo (1)
     current_date + interval '7 days',
     current_date + interval '97 days',
     90,
@@ -219,8 +342,8 @@ INSERT INTO public.opportunities (
     'Voluntários para Distribuição de Alimentos',
     'Precisamos de voluntários para ajudar na separação e distribuição de cestas básicas para famílias carentes. O trabalho é aos sábados pela manhã, das 8h às 12h. É uma oportunidade incrível de fazer a diferença na vida de muitas famílias!',
     'Avenida Brasil, 456 - Centro, Rio de Janeiro - RJ',
-    gis.ST_SetSRID(ST_MakePoint(-43.1729, -22.9068), 4326)::gis.geography,
-    ARRAY['compassion', 'poor-and-marginalized', 'community-development'],
+    ST_SetSRID(ST_MakePoint(-43.1729, -22.9068), 4326)::geography,
+    ARRAY[1], -- Evangelismo (1) - compassion/poor-and-marginalized not in skills, using closest match
     current_date + interval '3 days',
     current_date + interval '93 days',
     90,
@@ -238,8 +361,8 @@ INSERT INTO public.opportunities (
     'Músicos para Grupo de Louvor',
     'Estamos formando um grupo de louvor para ministrar em eventos evangelísticos. Buscamos músicos (violão, teclado, baixo, bateria) e cantores. Não é necessário ser profissional, mas é importante ter disponibilidade para ensaios semanais.',
     'Rua das Flores, 123 - Vila Mariana, São Paulo - SP',
-    gis.ST_SetSRID(ST_MakePoint(-46.6333, -23.5505), 4326)::gis.geography,
-    ARRAY['music', 'worship', 'evangelism', 'performing-arts'],
+    ST_SetSRID(ST_MakePoint(-46.6333, -23.5505), 4326)::geography,
+    ARRAY[3, 1], -- Música (3), Evangelismo (1)
     current_date + interval '14 days',
     NULL,
     NULL,
@@ -253,31 +376,12 @@ INSERT INTO public.opportunities (
     '+55 11 98765-4321'
 ),
 (
-    '0128ed48-b463-4c09-bd14-7fdee0bedc2a',
-    'Acampamento de Jovens - Equipe de Apoio',
-    'Vamos realizar um acampamento de 3 dias para jovens e precisamos de equipe de apoio: cozinheiros, monitores, segurança, e equipe de limpeza. Alimentação e hospedagem incluídas. É uma experiência transformadora!',
-    'Fazenda Betel - Km 45 da BR-040, Belo Horizonte - MG',
-    gis.ST_SetSRID(ST_MakePoint(-43.9378, -19.9167), 4326)::gis.geography,
-    ARRAY['children-and-youth', 'adventure', 'leadership', 'family'],
-    current_date + interval '30 days',
-    current_date + interval '33 days',
-    3,
-    15,
-    ARRAY['https://picsum.photos/seed/opp4/800/600', 'https://picsum.photos/seed/opp4b/800/600'],
-    'Brasil',
-    true,
-    true,
-    'Pastor Marcos',
-    'eventos@jovensemacao.com',
-    '+55 31 96543-2109'
-),
-(
     '879c5e73-c7c1-48cb-8bcd-67d5245517f2',
     'Profissional de TI para Site da ONG',
     'Buscamos um desenvolvedor web voluntário para criar e manter o site da nossa ONG. Conhecimentos em WordPress ou HTML/CSS são desejáveis. Trabalho remoto com reuniões mensais presenciais.',
     'Remoto - Reuniões em Rio de Janeiro - RJ',
-    gis.ST_SetSRID(ST_MakePoint(-43.1729, -22.9068), 4326)::gis.geography,
-    ARRAY['technology', 'media', 'design'],
+    ST_SetSRID(ST_MakePoint(-43.1729, -22.9068), 4326)::geography,
+    ARRAY[4], -- Tecnologia (4)
     current_date + interval '5 days',
     current_date + interval '95 days',
     90,
@@ -295,8 +399,8 @@ INSERT INTO public.opportunities (
     'Evangelismo de Rua - Equipe Semanal',
     'Grupo de evangelismo que vai às ruas todas as sextas-feiras à noite para compartilhar o evangelho, distribuir sopas e orar com pessoas em situação de rua. Experiência não é necessária, apenas um coração disposto!',
     'Praça da Sé - Centro, São Paulo - SP',
-    gis.ST_SetSRID(ST_MakePoint(-46.6334, -23.5505), 4326)::gis.geography,
-    ARRAY['evangelism', 'compassion', 'poor-and-marginalized', 'urban'],
+    ST_SetSRID(ST_MakePoint(-46.6334, -23.5505), 4326)::geography,
+    ARRAY[1], -- Evangelismo (1)
     current_date + interval '2 days',
     NULL,
     NULL,
@@ -406,5 +510,4 @@ ON CONFLICT (user_id) DO NOTHING;
 -- ✅ 3 mensagens
 -- ✅ 3 códigos de verificação
 -- =====================================================
-
 

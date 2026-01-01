@@ -36,7 +36,7 @@ export const DocumentShow = () => {
       <Title level={5}>ID</Title>
       <Text>{record?.id}</Text>
 
-      <Title level={5}>Usuario</Title>
+      <Title level={5}>Usuário</Title>
       <Link to={`/users/show/${record?.user_id}`} style={{ color: "#1890ff" }}>
         {getUserName()}
       </Link>
@@ -44,10 +44,10 @@ export const DocumentShow = () => {
       <Title level={5}>Tipo</Title>
       <Text>{record?.type}</Text>
 
-      <Title level={5}>URL del Archivo</Title>
+      <Title level={5}>URL do Arquivo</Title>
       <Text>{record?.file_url}</Text>
 
-      <Title level={5}>Subido</Title>
+      <Title level={5}>Enviado</Title>
       <Text>{record?.uploaded_at}</Text>
     </Show>
   );
