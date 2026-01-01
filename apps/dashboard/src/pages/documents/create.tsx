@@ -8,7 +8,7 @@ export const DocumentCreate = () => {
     <Create saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="ID Usuario"
+          label="ID Usuário"
           name="user_id"
           rules={[{ required: true }]}
         >
@@ -20,13 +20,13 @@ export const DocumentCreate = () => {
           rules={[{ required: true }]}
         >
           <Select>
-            <Select.Option value="identity">Identidad</Select.Option>
-            <Select.Option value="proof_of_address">Comprobante de Domicilio</Select.Option>
-            <Select.Option value="other">Otro</Select.Option>
+            <Select.Option value="identity">Identidade</Select.Option>
+            <Select.Option value="proof_of_address">Comprovante de Endereço</Select.Option>
+            <Select.Option value="other">Outro</Select.Option>
           </Select>
         </Form.Item>
         <Form.Item
-          label="URL del Archivo"
+          label="URL do Arquivo"
           name="file_url"
           rules={[{ required: true }]}
         >

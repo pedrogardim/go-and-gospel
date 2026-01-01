@@ -109,7 +109,7 @@ export const authProvider: AuthProvider = {
         redirectTo: "/login",
         logout: true,
         error: {
-          message: "Access denied. Super admin privileges required.",
+          message: "Acesso negado. Privilégios de super administrador necessários.",
           name: "AccessDenied",
         },
       };

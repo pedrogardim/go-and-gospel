@@ -27,25 +27,25 @@ export const OpportunityShow = () => {
       <Title level={5}>Título</Title>
       <Text>{record?.title}</Text>
 
-      <Title level={5}>Organización</Title>
+      <Title level={5}>Organização</Title>
       <Link to={`/organizations/show/${record?.org_user_id}`} style={{ color: "#1890ff" }}>
         {organizationData?.data?.org_name || record?.org_user_id}
       </Link>
 
-      <Title level={5}>Descripción</Title>
+      <Title level={5}>Descrição</Title>
       <Text>{record?.description}</Text>
 
-      <Title level={5}>Ubicación</Title>
+      <Title level={5}>Localização</Title>
       <Text>{record?.location_address || "N/A"}</Text>
 
-      <Title level={5}>Aprobado</Title>
+      <Title level={5}>Aprovado</Title>
       <Tag color={record?.approved ? "green" : "orange"}>
-        {record?.approved ? "Sí" : "Pendiente"}
+        {record?.approved ? "Sim" : "Pendente"}
       </Tag>
 
-      <Title level={5}>Activo</Title>
+      <Title level={5}>Ativo</Title>
       <Tag color={record?.active ? "blue" : "red"}>
-        {record?.active ? "Sí" : "No"}
+        {record?.active ? "Sim" : "Não"}
       </Tag>
     </Show>
   );

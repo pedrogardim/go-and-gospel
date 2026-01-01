@@ -7,13 +7,13 @@ export const VerificationCreate = () => {
   return (
     <Create saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
-        <Form.Item label="Descripción" name="description">
+        <Form.Item label="Descrição" name="description">
           <Input.TextArea rows={3} />
         </Form.Item>
-        <Form.Item label="ID Usuario Creador" name="created_by_user_id">
+        <Form.Item label="ID Usuário Criador" name="created_by_user_id">
           <Input />
         </Form.Item>
-        <Form.Item label="Límite de Uso" name="usage_limit">
+        <Form.Item label="Limite de Uso" name="usage_limit">
           <InputNumber min={0} />
         </Form.Item>
       </Form>

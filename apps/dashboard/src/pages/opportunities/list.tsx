@@ -22,7 +22,7 @@ export const OpportunityList = () => {
         <Table.Column dataIndex="title" title="Título" />
         <Table.Column
           dataIndex="org_user_id"
-          title="Organización"
+          title="Organização"
           render={(value: string) => {
             console.log(organizationsData?.data);
             const organization = organizationsData?.data?.find((org: any) => org.user_id === value);
@@ -33,23 +33,23 @@ export const OpportunityList = () => {
             );
           }}
         />
-        <Table.Column dataIndex="location_address" title="Ubicación" />
+        <Table.Column dataIndex="location_address" title="Localização" />
         <Table.Column
           dataIndex="approved"
-          title="Aprobado"
+          title="Aprovado"
           render={(value: boolean) => (
-            <Tag color={value ? "green" : "orange"}>{value ? "Sí" : "Pendiente"}</Tag>
+            <Tag color={value ? "green" : "orange"}>{value ? "Sim" : "Pendente"}</Tag>
           )}
         />
         <Table.Column
           dataIndex="active"
-          title="Activo"
+          title="Ativo"
           render={(value: boolean) => (
-            <Tag color={value ? "blue" : "red"}>{value ? "Sí" : "No"}</Tag>
+            <Tag color={value ? "blue" : "red"}>{value ? "Sim" : "Não"}</Tag>
           )}
         />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>

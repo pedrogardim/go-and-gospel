@@ -42,7 +42,7 @@ export const DocumentList = () => {
         <Table.Column dataIndex="id" title="ID" />
         <Table.Column
           dataIndex="user_id"
-          title="Usuario"
+          title="Usuário"
           render={(value: string) => (
             <Link to={`/users/show/${value}`} style={{ color: "#1890ff" }}>
               {getUserName(value)}
@@ -50,10 +50,10 @@ export const DocumentList = () => {
           )}
         />
         <Table.Column dataIndex="type" title="Tipo" />
-        <Table.Column dataIndex="file_url" title="URL Archivo" ellipsis />
-        <Table.Column dataIndex="uploaded_at" title="Subido" />
+        <Table.Column dataIndex="file_url" title="URL do Arquivo" ellipsis />
+        <Table.Column dataIndex="uploaded_at" title="Enviado" />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>

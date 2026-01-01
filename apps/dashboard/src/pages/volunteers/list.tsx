@@ -9,21 +9,21 @@ export const VolunteerList = () => {
   return (
     <List>
       <Table {...tableProps} rowKey="user_id">
-        <Table.Column dataIndex="user_id" title="ID Usuario" />
-        <Table.Column dataIndex="full_name" title="Nombre Completo" />
-        <Table.Column dataIndex="city" title="Ciudad" />
+        <Table.Column dataIndex="user_id" title="ID Usuário" />
+        <Table.Column dataIndex="full_name" title="Nome Completo" />
+        <Table.Column dataIndex="city" title="Cidade" />
         <Table.Column dataIndex="state" title="Estado" />
         <Table.Column
           dataIndex="is_verified"
           title="Verificado"
           render={(value: boolean) => (
             <Tag color={value ? "green" : "red"}>
-              {value ? "Sí" : "No"}
+              {value ? "Sim" : "Não"}
             </Tag>
           )}
         />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>

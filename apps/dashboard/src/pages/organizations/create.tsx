@@ -8,35 +8,35 @@ export const OrganizationCreate = () => {
     <Create saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="ID Usuario"
+          label="ID Usuário"
           name="user_id"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
         <Form.Item
-          label="Nombre de la Organización"
+          label="Nome da Organização"
           name="org_name"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
-        <Form.Item label="Sitio Web" name="website">
+        <Form.Item label="Site Web" name="website">
           <Input />
         </Form.Item>
         <Form.Item label="CNPJ" name="cnpj">
           <Input />
         </Form.Item>
-        <Form.Item label="Descripción" name="description">
+        <Form.Item label="Descrição" name="description">
           <Input.TextArea rows={4} />
         </Form.Item>
-        <Form.Item label="Dirección" name="location_address">
+        <Form.Item label="Endereço" name="location_address">
           <Input.TextArea rows={2} />
         </Form.Item>
         <Form.Item label="Verificado" name="is_verified" valuePropName="checked">
           <Switch />
         </Form.Item>
-        <Form.Item label="URL Foto" name="photo_url">
+        <Form.Item label="URL da Foto" name="photo_url">
           <Input />
         </Form.Item>
       </Form>

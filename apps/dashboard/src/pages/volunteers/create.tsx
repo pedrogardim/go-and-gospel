@@ -8,45 +8,45 @@ export const VolunteerCreate = () => {
     <Create saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="ID Usuario"
+          label="ID Usuário"
           name="user_id"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
         <Form.Item
-          label="Nombre Completo"
+          label="Nome Completo"
           name="full_name"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
-        <Form.Item label="Fecha de Nacimiento" name="birth_date">
+        <Form.Item label="Data de Nascimento" name="birth_date">
           <DatePicker />
         </Form.Item>
-        <Form.Item label="Género" name="gender">
+        <Form.Item label="Gênero" name="gender">
           <Select>
             <Select.Option value="male">Masculino</Select.Option>
-            <Select.Option value="female">Femenino</Select.Option>
-            <Select.Option value="other">Otro</Select.Option>
+            <Select.Option value="female">Feminino</Select.Option>
+            <Select.Option value="other">Outro</Select.Option>
           </Select>
         </Form.Item>
-        <Form.Item label="Teléfono" name="phone">
+        <Form.Item label="Telefone" name="phone">
           <Input />
         </Form.Item>
-        <Form.Item label="Ciudad" name="city">
+        <Form.Item label="Cidade" name="city">
           <Input />
         </Form.Item>
         <Form.Item label="Estado" name="state">
           <Input />
         </Form.Item>
-        <Form.Item label="Biografía" name="bio">
+        <Form.Item label="Biografia" name="bio">
           <Input.TextArea rows={4} />
         </Form.Item>
         <Form.Item label="Verificado" name="is_verified" valuePropName="checked">
           <Switch />
         </Form.Item>
-        <Form.Item label="URL Foto" name="photo_url">
+        <Form.Item label="URL da Foto" name="photo_url">
           <Input />
         </Form.Item>
       </Form>
