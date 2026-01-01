@@ -1,5 +1,5 @@
 {
-  "name": "@gogospel/supabase",
+  "name": "@ide/supabase",
   "version": "1.0.0",
   "private": true,
   "description": "Supabase migrations and database schema",
@@ -8,4 +8,3 @@
     "lint": "echo 'No linting configured for supabase package'"
   }
 }
-

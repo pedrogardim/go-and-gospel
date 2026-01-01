@@ -12,7 +12,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 
 2. Configure environment variables
 
-   Create a `.env` file in this directory (`apps/app/`) with the following variables:
+   Create a `.env` file in this directory (`apps/native-app/`) with the following variables:
 
    ```bash
    # Google OAuth
@@ -31,16 +31,19 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 3. Start the app
 
    From the monorepo root:
+
    ```bash
    yarn dev
    ```
 
    Or from this directory:
+
    ```bash
    yarn dev
    ```
 
    For web development:
+
    ```bash
    yarn web
    ```

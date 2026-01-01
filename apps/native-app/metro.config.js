@@ -16,7 +16,7 @@ const workspaceRoot = path.resolve(projectRoot, "../..");
 if (!config.resolver.nodeModulesPaths) {
   config.resolver.nodeModulesPaths = [];
 }
-// Priorizar node_modules locales (apps/app/node_modules)
+// Priorizar node_modules locales (apps/native-app/node_modules)
 // pnpm con node-linker=hoisted crea node_modules tradicionales aquí
 config.resolver.nodeModulesPaths.push(path.resolve(projectRoot, "node_modules"));
 // Luego el workspace root como fallback
