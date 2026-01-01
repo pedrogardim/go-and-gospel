@@ -15,7 +15,8 @@ export const MessageList = () => {
     ]),
   ];
 
-  const { data: usersData } = useMany({
+  // Note: usersData is fetched but not currently used - keeping for future use
+  useMany({
     resource: "users",
     ids: allUserIds,
     queryOptions: {

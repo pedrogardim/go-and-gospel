@@ -32,6 +32,7 @@ export const liveProvider = {
       unsubscribe: () => {},
     };
   },
+  unsubscribe: () => {},
 };
 
 export const authProvider: AuthProvider = {
