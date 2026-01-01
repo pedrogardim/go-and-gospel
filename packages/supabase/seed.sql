@@ -31,6 +31,9 @@
 -- Nota: En producción, los usuarios se crean vía Supabase Auth API
 
 -- Voluntarios - Crear en auth.users
+-- Note: Including all string fields as empty strings to avoid NULL scan errors
+-- confirmed_at is a generated column, so we don't include it
+-- phone has UNIQUE constraint, so we omit it (will be NULL)
 INSERT INTO auth.users (
     instance_id,
     id,
@@ -43,9 +46,11 @@ INSERT INTO auth.users (
     updated_at,
     raw_app_meta_data,
     raw_user_meta_data,
-    is_super_admin,
     confirmation_token,
-    recovery_token
+    recovery_token,
+    email_change,
+    email_change_token_new,
+    last_sign_in_at
 ) VALUES
 (
     '00000000-0000-0000-0000-000000000000',
@@ -53,15 +58,17 @@ INSERT INTO auth.users (
     'authenticated',
     'authenticated',
     'volunteer1@example.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', -- Password: password123 (pre-computed bcrypt)
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
     now(),
     now() - interval '30 days',
     now() - interval '30 days',
     '{"provider":"email","providers":["email"]}',
     '{}',
-    false,
     '',
-    ''
+    '',
+    '',
+    '',
+    now() - interval '30 days'
 ),
 (
     '00000000-0000-0000-0000-000000000000',
@@ -69,15 +76,17 @@ INSERT INTO auth.users (
     'authenticated',
     'authenticated',
     'volunteer2@example.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', -- Password: password123 (pre-computed bcrypt)
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
     now(),
     now() - interval '20 days',
     now() - interval '20 days',
     '{"provider":"email","providers":["email"]}',
     '{}',
-    false,
     '',
-    ''
+    '',
+    '',
+    '',
+    now() - interval '20 days'
 ),
 (
     '00000000-0000-0000-0000-000000000000',
@@ -85,15 +94,17 @@ INSERT INTO auth.users (
     'authenticated',
     'authenticated',
     'volunteer3@example.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', -- Password: password123 (pre-computed bcrypt)
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
     now(),
     now() - interval '15 days',
     now() - interval '15 days',
     '{"provider":"email","providers":["email"]}',
     '{}',
-    false,
     '',
-    ''
+    '',
+    '',
+    '',
+    now() - interval '15 days'
 )
 ON CONFLICT (id) DO NOTHING;
 
@@ -110,9 +121,11 @@ INSERT INTO auth.users (
     updated_at,
     raw_app_meta_data,
     raw_user_meta_data,
-    is_super_admin,
     confirmation_token,
-    recovery_token
+    recovery_token,
+    email_change,
+    email_change_token_new,
+    last_sign_in_at
 ) VALUES
 (
     '00000000-0000-0000-0000-000000000000',
@@ -120,15 +133,17 @@ INSERT INTO auth.users (
     'authenticated',
     'authenticated',
     'org1@example.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', -- Password: password123 (pre-computed bcrypt)
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
     now(),
     now() - interval '60 days',
     now() - interval '60 days',
     '{"provider":"email","providers":["email"]}',
     '{}',
-    false,
     '',
-    ''
+    '',
+    '',
+    '',
+    now() - interval '60 days'
 ),
 (
     '00000000-0000-0000-0000-000000000000',
@@ -136,25 +151,28 @@ INSERT INTO auth.users (
     'authenticated',
     'authenticated',
     'org2@example.com',
-    '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', -- Password: password123 (pre-computed bcrypt)
+    '$2a$12$MvBpxtFGd6Fr000gpmrwReLsn.dY426Po.zdiclFqrgrgKeHV9RpG', -- Password: password123
     now(),
     now() - interval '45 days',
     now() - interval '45 days',
     '{"provider":"email","providers":["email"]}',
     '{}',
-    false,
     '',
-    ''
+    '',
+    '',
+    '',
+    now() - interval '45 days'
 )
 ON CONFLICT (id) DO NOTHING;
 
 -- Ahora crear en public.users
-INSERT INTO public.users (id, user_type, created_at) VALUES
-('8b68790d-4328-4022-8725-48fd242dab07', 'volunteer', now() - interval '30 days'),
-('3b27a1c6-5e5e-4a32-b111-4f4e87fb37c1', 'volunteer', now() - interval '20 days'),
-('0128ed48-b463-4c09-bd14-7fdee0bedc2a', 'volunteer', now() - interval '15 days'),
-('bfbb7576-7074-4f1d-a619-7d636daca2a9', 'organization', now() - interval '60 days'),
-('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 'organization', now() - interval '45 days')
+-- Note: is_super_admin is defined in public.users, not auth.users
+INSERT INTO public.users (id, user_type, created_at, is_super_admin) VALUES
+('8b68790d-4328-4022-8725-48fd242dab07', 'volunteer', now() - interval '30 days', false),
+('3b27a1c6-5e5e-4a32-b111-4f4e87fb37c1', 'volunteer', now() - interval '20 days', false),
+('0128ed48-b463-4c09-bd14-7fdee0bedc2a', 'volunteer', now() - interval '15 days', false),
+('bfbb7576-7074-4f1d-a619-7d636daca2a9', 'organization', now() - interval '60 days', true),  -- org1 is super admin
+('879c5e73-c7c1-48cb-8bcd-67d5245517f2', 'organization', now() - interval '45 days', false)
 ON CONFLICT (id) DO NOTHING;
 
 -- =====================================================

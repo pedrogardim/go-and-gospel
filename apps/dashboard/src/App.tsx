@@ -1,4 +1,4 @@
-import { Refine } from "@refinedev/core";
+import { Refine, Authenticated } from "@refinedev/core";
 import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 import {
   ErrorComponent,
@@ -15,7 +15,7 @@ import routerBindings, {
   NavigateToResource,
   UnsavedChangesNotifier,
 } from "@refinedev/react-router-v6";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import { ConfigProvider, App as AntdApp } from "antd";
 import { Login } from "./pages/login";
 import { UserList } from "./pages/users/list";
@@ -191,12 +191,17 @@ function App() {
               <Routes>
                 <Route
                   element={
-                    <ThemedLayoutV2
-                      Header={() => <ThemedHeaderV2 />}
-                      Sider={() => <ThemedSiderV2 />}
+                    <Authenticated
+                      key="authenticated-layout"
+                      fallback={<Navigate to="/login" replace />}
                     >
-                      <Outlet />
-                    </ThemedLayoutV2>
+                      <ThemedLayoutV2
+                        Header={() => <ThemedHeaderV2 />}
+                        Sider={() => <ThemedSiderV2 />}
+                      >
+                        <Outlet />
+                      </ThemedLayoutV2>
+                    </Authenticated>
                   }
                 >
                   <Route index element={<NavigateToResource resource="dashboard" />} />
