@@ -50,6 +50,13 @@ export const useUserInit = ({
   useEffect(() => {
     if (session && profileVolunteerRepository && profileOrganizationRepository) {
       fetchUserProfile();
+    } else if (!session) {
+      // Clear user state when session is null (user signed out)
+      setUser({
+        id: undefined,
+        email: undefined,
+        user_type: undefined,
+      });
     }
   }, [session, profileVolunteerRepository, profileOrganizationRepository]);
 };
