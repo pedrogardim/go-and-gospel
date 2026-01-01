@@ -567,6 +567,12 @@ LANGUAGE plpgsql
 SECURITY DEFINER
 AS $$
 BEGIN
+    -- Allow if auth.uid() is NULL (service role context, e.g., SQL Editor)
+    -- This allows admins to set initial super admin via SQL Editor
+    IF auth.uid() IS NULL THEN
+        RETURN NEW;
+    END IF;
+    
     -- If user is trying to change is_super_admin and they're not already a super admin
     -- (checked via the is_super_admin function), prevent the change
     IF OLD.is_super_admin != NEW.is_super_admin THEN
