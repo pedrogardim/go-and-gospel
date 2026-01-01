@@ -1,5 +1,5 @@
 -- =====================================================
--- SEED DATA - GO&GOSPEL APP
+-- SEED DATA - Ide APP
 -- Datos de prueba para desarrollo y testing
 -- =====================================================
 -- ⚠️ NOTA: Este script asume que ya tienes usuarios creados en auth.users

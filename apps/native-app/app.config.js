@@ -1,11 +1,11 @@
 export default {
   expo: {
-    name: "Go&Gospel",
-    slug: "gogospel-app",
+    name: "Ide",
+    slug: "ide-app",
     version: "1.0.1",
     orientation: "portrait",
     icon: "./sections/common/assets/images/icon.png",
-    scheme: "gogospel",
+    scheme: "ide",
     owner: "lightstand-io",
     userInterfaceStyle: "automatic",
     splash: {
@@ -15,7 +15,7 @@ export default {
     },
     ios: {
       supportsTablet: true,
-      bundleIdentifier: "io.lightstand.gogospel",
+      bundleIdentifier: "io.lightstand.ide",
       config: {
         googleMapsApiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY,
       },
@@ -31,7 +31,7 @@ export default {
           apiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY,
         },
       },
-      package: "io.lightstand.gogospel",
+      package: "io.lightstand.ide",
       versionCode: 2,
     },
     web: {

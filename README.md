@@ -1,13 +1,14 @@
-# Go&Gospel Monorepo
+# Ide Monorepo
 
-Monorepo para Go&Gospel usando Turborepo.
+Monorepo para Ide usando Turborepo.
 
 ## Estructura
 
 ```
 .
 ├── apps/
-│   └── app/          # Aplicación Expo
+│   └── native-app/          # Aplicación Expo
+│   └── dashboard/           # Dashboard
 └── packages/
     └── supabase/     # Migraciones de Supabase
 ```
@@ -34,14 +35,14 @@ yarn dev
 ### Ejecutar solo la app
 
 ```bash
-cd apps/app
+cd apps/native-app
 yarn dev
 ```
 
 O desde la raíz:
 
 ```bash
-yarn workspace @gogospel/app dev
+pnpm dev
 ```
 
 ## Scripts Disponibles
@@ -54,7 +55,7 @@ yarn workspace @gogospel/app dev
 
 ## Configuración de Variables de Entorno
 
-Crea un archivo `.env` en `apps/app/` con las siguientes variables:
+Crea un archivo `.env` en `apps/native-app/` con las siguientes variables:
 
 ```bash
 # Google OAuth
@@ -73,11 +74,10 @@ EXPO_PUBLIC_SB_API_KEY=your_supabase_key
 EXPO_PUBLIC_S3_BUCKET=uploads
 ```
 
-Ver [apps/app/WEB_SETUP.md](apps/app/WEB_SETUP.md) para instrucciones detalladas.
+Ver [apps/native-app/WEB_SETUP.md](apps/native-app/WEB_SETUP.md) para instrucciones detalladas.
 
 ## Tecnologías
 
 - [Turborepo](https://turbo.build/repo) - Sistema de build para monorepos
 - [Expo](https://expo.dev) - Framework para React Native
 - [Supabase](https://supabase.com) - Backend as a Service
-

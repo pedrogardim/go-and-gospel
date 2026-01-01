@@ -1,6 +1,6 @@
-# Go&Gospel Dashboard
+# Ide Dashboard
 
-Dashboard administrativo para Go&Gospel construido con Refine y Supabase.
+Dashboard administrativo para Ide construido con Refine y Supabase.
 
 ## Características
 
@@ -13,27 +13,32 @@ Dashboard administrativo para Go&Gospel construido con Refine y Supabase.
 ## Configuración
 
 1. Copia el archivo `.env.example` a `.env`:
+
 ```bash
 cp .env.example .env
 ```
 
 2. Configura las variables de entorno:
+
 ```env
 VITE_SUPABASE_URL=your_supabase_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 3. Instala las dependencias:
+
 ```bash
 yarn install
 ```
 
 4. Ejecuta el servidor de desarrollo:
+
 ```bash
 yarn dev
 ```
 
 O desde la raíz del monorepo:
+
 ```bash
 yarn dashboard:run
 ```
@@ -58,4 +63,3 @@ yarn dashboard:run
 - Habilidades
 - Áreas
 - Códigos de Verificación
-

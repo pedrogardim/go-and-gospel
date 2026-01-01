@@ -2,7 +2,7 @@
   "translation": {
     "auth": {
       "modal": {
-        "title": "Bem-vindo ao Go&Gospel!",
+        "title": "Bem-vindo ao Ide!",
         "text": "Crie sua conta para começar",
         "items": {
           "connect": "Conecte-se com Ministérios e Voluntários",
@@ -63,7 +63,7 @@
         "privacy": "Política de Privacidade"
       },
       "authGate": {
-        "title": "Bem-vindo ao Go&Gospel",
+        "title": "Bem-vindo ao Ide",
         "subtitle": "Oportunidades reais de servir, perto de você.",
         "bullets": {
           "findMissions": "Encontre missões por habilidades e localização.",
@@ -208,7 +208,7 @@
           }
         },
         "footer": {
-          "message": "O Go&Gospel é mais que um app; é uma ferramenta para viver sua fé em ação. Explore, conecte-se e sirva! 🔥",
+          "message": "O Ide é mais que um app; é uma ferramenta para viver sua fé em ação. Explore, conecte-se e sirva! 🔥",
           "verse": "«Não nos cansemos de fazer o bem» (Gálatas 6:9)",
           "cta": "Continuar sem conta",
           "or": "ou"
@@ -248,12 +248,12 @@
         "edit": "Editar Perfil"
       },
       "welcome": {
-        "title": "Bem-vindo ao Go&Gospel!",
+        "title": "Bem-vindo ao Ide!",
         "text": "Complete seu perfil para aproveitar todos os recursos do aplicativo. Estamos animados para ajudá-lo a se conectar com outros ministérios e voluntários. Que essa experiência seja enriquecedora e cheia de bênçãos!"
       },
       "finish": {
         "title": "Perfil completo!",
-        "text": "Agora seu perfil está completo. Você já pode começar a se conectar com ministérios e voluntários, criar missões e muito mais. Bem-vindo ao Go&Gospel!"
+        "text": "Agora seu perfil está completo. Você já pode começar a se conectar com ministérios e voluntários, criar missões e muito mais. Bem-vindo ao Ide!"
       }
     },
     "opportunity": {
@@ -276,7 +276,7 @@
           "locationTime": "Onde e quando acontecerá a missão?",
           "description": "Conte em poucas palavras o propósito desta missão.",
           "categories": "Selecione uma ou mais categorias que melhor descrevem sua oportunidade. Pressione e segure para selecionar a categoria principal.",
-          "start": "Olá {ministry}, obrigado por fazer parte do Go&Gospel! Agora você será guiado pelos passos para criar sua própria oportunidade, na qual voluntários e missionários poderão colaborar. Vamos começar!",
+          "start": "Olá {ministry}, obrigado por fazer parte do Ide! Agora você será guiado pelos passos para criar sua própria oportunidade, na qual voluntários e missionários poderão colaborar. Vamos começar!",
           "duration": "Quando sua oportunidade começa e quanto tempo ela durará?",
           "location": "Selecione o local onde sua oportunidade acontecerá",
           "image": "Adicione uma imagem que represente sua oportunidade. É opcional, mas recomendado. Você pode alterá-la mais tarde, se desejar.",
@@ -365,7 +365,7 @@
         "confirm": "Excluir"
       },
       "status": {
-        "pending": "Aguardando revisão do Go&Gospel",
+        "pending": "Aguardando revisão do Ide",
         "approved": "Oportunidade revisada e aprovada"
       },
       "actions": {
@@ -629,7 +629,7 @@
       },
       "verificationCode": {
         "title": "Código de Verificação",
-        "text": "Digite o código que você recebeu do Go&Gospel para verificar seu ministério",
+        "text": "Digite o código que você recebeu do Ide para verificar seu ministério",
         "label": "Código",
         "errors": {
           "required": "O código é obrigatório",

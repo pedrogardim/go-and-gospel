@@ -10,7 +10,7 @@ interface OpenWhatsAppSupportParams {
   screen?: string;
 }
 
-const APP_NAME = Constants.expoConfig?.name || "Go&Gospel";
+const APP_NAME = Constants.expoConfig?.name || "Ide";
 
 /**
  * Abre WhatsApp con mensaje prellenada para soporte

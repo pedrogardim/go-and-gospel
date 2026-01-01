@@ -1,5 +1,5 @@
 {
-  "name": "gogospel-monorepo",
+  "name": "ide-monorepo",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -8,11 +8,11 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "clean": "turbo run clean",
-    "app:run": "cd apps/app && pnpm start",
+    "app:run": "cd apps/native-app && pnpm start",
     "dashboard:run": "cd apps/dashboard && pnpm dev",
-    "android": "cd apps/app && pnpm android",
-    "ios": "cd apps/app && pnpm ios",
-    "app:prebuild": "cd apps/app && pnpm prebuild"
+    "android": "cd apps/native-app && pnpm android",
+    "ios": "cd apps/native-app && pnpm ios",
+    "app:prebuild": "cd apps/native-app && pnpm prebuild"
   },
   "devDependencies": {
     "turbo": "^2.3.0"

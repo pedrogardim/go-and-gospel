@@ -185,7 +185,7 @@ function App() {
                 syncWithLocation: true,
                 warnWhenUnsavedChanges: true,
                 useNewQueryKeys: true,
-                projectId: "gogospel-dashboard",
+                projectId: "ide-dashboard",
               }}
             >
               <Routes>
@@ -199,10 +199,7 @@ function App() {
                     </ThemedLayoutV2>
                   }
                 >
-                  <Route
-                    index
-                    element={<NavigateToResource resource="dashboard" />}
-                  />
+                  <Route index element={<NavigateToResource resource="dashboard" />} />
                   <Route path="/dashboard">
                     <Route index element={<Dashboard />} />
                   </Route>
@@ -276,4 +273,3 @@ function App() {
 }
 
 export default App;
-
