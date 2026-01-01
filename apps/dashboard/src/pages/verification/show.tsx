@@ -18,16 +18,16 @@ export const VerificationShow = () => {
       <Title level={5}>Código</Title>
       <Text>{record?.code}</Text>
 
-      <Title level={5}>Descripción</Title>
+      <Title level={5}>Descrição</Title>
       <Text>{record?.description || "N/A"}</Text>
 
-      <Title level={5}>Creado por</Title>
+      <Title level={5}>Criado por</Title>
       <Text>{record?.created_by_user_id || "N/A"}</Text>
 
-      <Title level={5}>Límite de Uso</Title>
+      <Title level={5}>Limite de Uso</Title>
       <Text>{record?.usage_limit || "Ilimitado"}</Text>
 
-      <Title level={5}>Creado</Title>
+      <Title level={5}>Criado</Title>
       <Text>{record?.created_at}</Text>
     </Show>
   );

@@ -1,6 +1,7 @@
--- Extensões necessárias para UUID e PostGIS (geolocalização)
+-- Extensões necessárias para UUID, PostGIS (geolocalização) e pgcrypto (password hashing)
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- Tabela de Usuários (referencia auth.users do Supabase)
 -- Esta tabela é uma extensão do auth.users do Supabase
@@ -13,7 +14,7 @@ CREATE TABLE public.users (
 
 -- Perfis de Voluntários
 CREATE TABLE public.profiles_volunteers (
-    user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    user_id UUID PRIMARY KEY REFERENCES public.users(id) ON DELETE CASCADE,
     full_name VARCHAR(255) NOT NULL,
     birth_date DATE,
     gender VARCHAR(50),
@@ -54,13 +55,13 @@ CREATE TABLE public.availability (
 
 -- Perfis de Organizações
 CREATE TABLE public.profiles_organizations (
-    user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    user_id UUID PRIMARY KEY REFERENCES public.users(id) ON DELETE CASCADE,
     org_name VARCHAR(255) NOT NULL,
     website TEXT,
     cnpj VARCHAR(20) UNIQUE,
     description TEXT,
     location_address TEXT,
-    location_geography gis.geography(Point, 4326),
+    location_geography geography(Point, 4326),
     is_verified BOOLEAN NOT NULL DEFAULT false,
     reference_point TEXT,
     photo_url TEXT,
@@ -87,8 +88,8 @@ CREATE TABLE public.organization_areas_mapping (
 
 -- Documentos da organização/usuário
 CREATE TABLE public.documents (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES public.users(id) ON DELETE CASCADE,
     type VARCHAR(50) NOT NULL,
     file_url TEXT NOT NULL,
     uploaded_at TIMESTAMP WITH TIME ZONE DEFAULT now()
@@ -96,12 +97,12 @@ CREATE TABLE public.documents (
 
 -- Oportunidades criadas pelas organizações
 CREATE TABLE public.opportunities (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     org_user_id UUID REFERENCES public.profiles_organizations(user_id) ON DELETE CASCADE,
     title VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
     location_address TEXT,
-    location_geography gis.geography(Point, 4326),
+    location_geography geography(Point, 4326),
     requirements TEXT[],
     start_date DATE,
     end_date DATE,
@@ -120,7 +121,7 @@ CREATE TABLE public.opportunities (
 
 -- Candidaturas de voluntários às oportunidades
 CREATE TABLE public.applications (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES public.profiles_volunteers(user_id) ON DELETE CASCADE,
     opportunity_id UUID REFERENCES public.opportunities(id) ON DELETE CASCADE,
     status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'denied')),
@@ -131,9 +132,9 @@ CREATE TABLE public.applications (
 
 -- Mensagens entre usuários (relacionadas a candidaturas)
 CREATE TABLE public.messages (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    sender_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
-    receiver_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    sender_id UUID REFERENCES public.users(id) ON DELETE CASCADE,
+    receiver_id UUID REFERENCES public.users(id) ON DELETE CASCADE,
     application_id UUID REFERENCES public.applications(id) ON DELETE CASCADE,
     content TEXT NOT NULL,
     sent_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
@@ -145,7 +146,7 @@ CREATE TABLE public.verification_code (
     id BIGINT GENERATED ALWAYS AS IDENTITY NOT NULL,
     description TEXT,
     code TEXT DEFAULT md5((random())::text) UNIQUE,
-    created_by_user_id UUID REFERENCES auth.users(id),
+    created_by_user_id UUID REFERENCES public.users(id),
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(),
     usage_limit BIGINT,
     CONSTRAINT verification_code_pkey PRIMARY KEY (id),
@@ -155,7 +156,7 @@ CREATE TABLE public.verification_code (
 -- Relação entre usuários e códigos de verificação
 CREATE TABLE public.user_verification_code (
     id BIGINT GENERATED ALWAYS AS IDENTITY NOT NULL,
-    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
     verification_code_id BIGINT REFERENCES public.verification_code(id),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
     CONSTRAINT user_verification_code_pkey PRIMARY KEY (id),

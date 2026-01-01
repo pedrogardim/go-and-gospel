@@ -8,19 +8,19 @@ export const AreaEdit = () => {
     <Edit saveButtonProps={saveButtonProps}>
       <Form {...formProps} layout="vertical">
         <Form.Item
-          label="Nombre del Área"
+          label="Nome da Área"
           name="area_name"
           rules={[{ required: true }]}
         >
           <Input />
         </Form.Item>
-        <Form.Item label="Icono" name="icon">
+        <Form.Item label="Ícone" name="icon">
           <Input />
         </Form.Item>
-        <Form.Item label="Color" name="color">
+        <Form.Item label="Cor" name="color">
           <Input />
         </Form.Item>
-        <Form.Item label="Categoría" name="category">
+        <Form.Item label="Categoria" name="category">
           <Input />
         </Form.Item>
       </Form>

@@ -34,9 +34,9 @@ export const ApplicationShow = () => {
   };
 
   const statusLabels: Record<string, string> = {
-    pending: "Pendiente",
-    approved: "Aprobado",
-    denied: "Denegado",
+    pending: "Pendente",
+    approved: "Aprovada",
+    denied: "Negada",
   };
 
   return (
@@ -44,25 +44,25 @@ export const ApplicationShow = () => {
       <Title level={5}>ID</Title>
       <Text>{record?.id}</Text>
 
-      <Title level={5}>Voluntario</Title>
+      <Title level={5}>Voluntário</Title>
       <Link to={`/volunteers/show/${record?.user_id}`} style={{ color: "#1890ff" }}>
         {volunteerData?.data?.full_name || record?.user_id}
       </Link>
 
-      <Title level={5}>Oportunidad</Title>
+      <Title level={5}>Oportunidade</Title>
       <Link to={`/opportunities/show/${record?.opportunity_id}`} style={{ color: "#1890ff" }}>
         {opportunityData?.data?.title || record?.opportunity_id}
       </Link>
 
-      <Title level={5}>Estado</Title>
+      <Title level={5}>Status</Title>
       <Tag color={statusColors[record?.status] || "default"}>
         {statusLabels[record?.status] || record?.status}
       </Tag>
 
-      <Title level={5}>Mensaje de Aplicación</Title>
+      <Title level={5}>Mensagem da Candidatura</Title>
       <Text>{record?.application_message || "N/A"}</Text>
 
-      <Title level={5}>Fecha de Aplicación</Title>
+      <Title level={5}>Data da Candidatura</Title>
       <Text>{record?.applied_at || "N/A"}</Text>
     </Show>
   );

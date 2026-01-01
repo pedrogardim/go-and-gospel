@@ -12,7 +12,11 @@
     "dashboard:run": "cd apps/dashboard && pnpm dev",
     "android": "cd apps/native-app && pnpm android",
     "ios": "cd apps/native-app && pnpm ios",
-    "app:prebuild": "cd apps/native-app && pnpm prebuild"
+    "app:prebuild": "cd apps/native-app && pnpm prebuild",
+    "db:migrate": "cd packages/supabase && supabase db push",
+    "db:reset": "cd packages/supabase && supabase db reset",
+    "db:reset:remote": "cd packages/supabase && supabase db reset --linked",
+    "db:status": "cd packages/supabase && supabase migration list"
   },
   "devDependencies": {
     "turbo": "^2.3.0"

@@ -11,10 +11,10 @@ export const UserList = () => {
       <Table {...tableProps} rowKey="id">
         <Table.Column dataIndex="id" title="ID" />
         <Table.Column dataIndex="user_type" title="Tipo" />
-        <Table.Column dataIndex="created_at" title="Creado" />
+        <Table.Column dataIndex="created_at" title="Criado" />
         <Table.Column dataIndex="last_login" title="Último Login" />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>

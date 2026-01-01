@@ -6,11 +6,10 @@ export const Login = () => {
       type="login"
       formProps={{
         initialValues: {
-          email: "demo@refine.dev",
-          password: "demodemo",
+          email: "org1@example.com",
+          password: "password123",
         },
       }}
     />
   );
 };
-

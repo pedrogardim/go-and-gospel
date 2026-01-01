@@ -15,10 +15,10 @@ export const UserShow = () => {
       <Title level={5}>ID</Title>
       <Text>{record?.id}</Text>
 
-      <Title level={5}>Tipo de Usuario</Title>
+      <Title level={5}>Tipo de Usuário</Title>
       <Text>{record?.user_type}</Text>
 
-      <Title level={5}>Creado</Title>
+      <Title level={5}>Criado</Title>
       <Text>{record?.created_at}</Text>
 
       <Title level={5}>Último Login</Title>

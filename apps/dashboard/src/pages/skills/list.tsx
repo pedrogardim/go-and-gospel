@@ -10,10 +10,10 @@ export const SkillList = () => {
     <List headerButtons={<CreateButton />}>
       <Table {...tableProps} rowKey="id">
         <Table.Column dataIndex="id" title="ID" />
-        <Table.Column dataIndex="skill_name" title="Nombre" />
-        <Table.Column dataIndex="category" title="Categoría" />
+        <Table.Column dataIndex="skill_name" title="Nome" />
+        <Table.Column dataIndex="category" title="Categoria" />
         <Table.Column
-          title="Acciones"
+          title="Ações"
           dataIndex="actions"
           render={(_, record: any) => (
             <Space>
