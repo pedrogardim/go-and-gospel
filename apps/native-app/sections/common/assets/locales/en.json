@@ -802,7 +802,8 @@
       },
       "opportunities": {
         "title": "No opportunities found",
-        "text": "There are no opportunities that match your search criteria. Try again with different filters."
+        "text": "Tap 'See more opportunities' to expand your search.",
+        "button": "See more opportunities"
       },
       "myOpportunities": {
         "title": "No opportunities yet",

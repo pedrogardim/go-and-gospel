@@ -120,15 +120,23 @@ export default function Index() {
     sortSheetRef.current?.expand();
   }, []);
 
+  // Handler for expanding distance
   const handleEmptyAction = useCallback(() => {
     if (variant === "visitor") {
       router.push("/onboarding/auth/login");
     } else if (variant === "volunteer") {
-      handleOpenFilters();
+      // Para volunteers sem resultados: se tem filtros ativos, limpar; senão, expandir distância
+      const hasActiveFilters = activeFilterCount > 0 || filters.maxDistance !== 50;
+      if (hasActiveFilters) {
+        clearFilters();
+      } else {
+        // Expand distance filter
+        updateFilter("maxDistance", null);
+      }
     } else {
       router.push("/opportunity/creation");
     }
-  }, [variant, router, handleOpenFilters]);
+  }, [variant, router, activeFilterCount, filters.maxDistance, clearFilters, updateFilter]);
 
   const handleCloseConversionModal = useCallback(() => {
     setShowConversionModal(false);
@@ -216,8 +224,12 @@ export default function Index() {
       );
     }
 
-    return <EmptyState type={variant} onAction={handleEmptyAction} />;
-  }, [loading, locationLoading, variant, handleEmptyAction]);
+    // Usar tipo "opportunities" para volunteers quando não há resultados
+    const emptyStateType =
+      variant === "volunteer" && opportunities.length === 0 ? "opportunities" : variant;
+
+    return <EmptyState type={emptyStateType} variant={variant} onAction={handleEmptyAction} />;
+  }, [loading, locationLoading, variant, opportunities.length, handleEmptyAction]);
 
   return (
     <View className="flex-1 bg-neutral-200">
