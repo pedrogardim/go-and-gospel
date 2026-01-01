@@ -1,6 +1,5 @@
 import { Create, useForm } from "@refinedev/antd";
 import { Form, Input, DatePicker, Select, Switch } from "antd";
-import dayjs from "dayjs";
 
 export const VolunteerCreate = () => {
   const { formProps, saveButtonProps } = useForm();
