@@ -12,9 +12,9 @@ export const exploreFiltersSchema = z.object({
 export type ExploreFilters = z.infer<typeof exploreFiltersSchema>;
 
 export interface ExploreFiltersInput {
-  lat: number;
-  long: number;
-  distance: number;
+  lat: number | null;
+  long: number | null;
+  distance: number | null; // null = no distance filtering (show all opportunities)
   interests?: string[] | number[]; // Relaxed type
   categories?: number[];
   period?: "morning" | "afternoon" | "evening" | null;

@@ -759,8 +759,9 @@
         "button": "Crear Oportunidad"
       },
       "opportunities": {
-        "title": "No hemos encontrado oportunidades",
-        "text": "No hemos encontrado oportunidades que coincidan con tus criterios de búsqueda. Intenta de nuevo con diferentes filtros."
+        "title": "No se encontraron oportunidades",
+        "text": "Toca 'Ver más oportunidades' para ampliar tu búsqueda.",
+        "button": "Ver más oportunidades"
       },
       "myOpportunities": {
         "title": "Aún no has creado oportunidades",
