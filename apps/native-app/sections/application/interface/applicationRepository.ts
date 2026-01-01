@@ -9,21 +9,64 @@ export class ApplicationRepository extends Repository<Application> {
 
   getForUser = async (userId?: string): Promise<Application[]> => {
     if (!userId) return [];
-    const query = this.client
+
+    // PostgREST doesn't support filtering on nested relation fields in .or() clauses
+    // So we need to split into two queries:
+    // 1. Applications where user_id = userId (applications user submitted)
+    // 2. Applications for opportunities where org_user_id = userId (applications for user's opportunities)
+
+    const select = `*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name), profiles_organizations:profiles_organizations!user_id(photo_url, org_name), opportunity:opportunities(title), messages(content)`;
+
+    // Query 1: Applications submitted by the user
+    const userApplicationsQuery = this.client
       .from<string, Application>(this.tableName)
-      .select(
-        `*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name), profiles_organizations:profiles_organizations!user_id(photo_url, org_name), opportunity:opportunities(title), messages(content)`
-      )
-      .or(`user_id.eq.${userId},opportunity.org_user_id.eq.${userId}`)
+      .select(select)
+      .eq("user_id", userId)
       .neq("status", ApplicationStatus.Denied)
       .order("sent_at", { referencedTable: "messages", ascending: false })
       .limit(1, { foreignTable: "messages" });
 
-    const { data, error } = await query;
+    // Query 2: Get opportunity IDs owned by the user, then get applications for those opportunities
+    const { data: userOpportunities, error: opportunitiesError } = await this.client
+      .from("opportunities")
+      .select("id")
+      .eq("org_user_id", userId);
 
-    if (error) throw error;
+    if (opportunitiesError) throw opportunitiesError;
 
-    return data as unknown as Application[];
+    const opportunityIds = userOpportunities?.map((opp) => opp.id) || [];
+
+    let orgApplicationsQuery;
+    if (opportunityIds.length > 0) {
+      orgApplicationsQuery = this.client
+        .from<string, Application>(this.tableName)
+        .select(select)
+        .in("opportunity_id", opportunityIds)
+        .neq("status", ApplicationStatus.Denied)
+        .order("sent_at", { referencedTable: "messages", ascending: false })
+        .limit(1, { foreignTable: "messages" });
+    }
+
+    // Execute both queries in parallel
+    const [userAppsResult, orgAppsResult] = await Promise.all([
+      userApplicationsQuery,
+      orgApplicationsQuery || Promise.resolve({ data: [], error: null }),
+    ]);
+
+    if (userAppsResult.error) throw userAppsResult.error;
+    if (orgAppsResult.error) throw orgAppsResult.error;
+
+    // Combine and deduplicate by application ID
+    const allApplications = [
+      ...(userAppsResult.data || []),
+      ...(orgAppsResult.data || []),
+    ];
+
+    const uniqueApplications = Array.from(
+      new Map(allApplications.map((app) => [app.id, app])).values()
+    );
+
+    return uniqueApplications as unknown as Application[];
   };
 
   getByOpportunityId = async (opportunityId: string): Promise<Application[]> => {
