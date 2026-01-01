@@ -42,38 +42,56 @@ const createQueryKey = (
 
 // Fetch opportunities function for useQuery
 const fetchExploreOpportunities = async (
-  location: { lat: number; long: number },
+  location: { lat: number; long: number } | null,
   filters: FilterState | undefined,
   userSkills: VolunteerSkill[],
   repo: any,
-  organizationId?: string
+  organizationId?: string,
+  userType: UserType | null = null
 ): Promise<Opportunity[]> => {
   if (!repo?.opportunity) {
     throw new Error("Repository not initialized");
   }
 
-  // console.log("fetchExploreOpportunities", location, filters, userSkills, organizationId);
+  console.log("[useExploreOpportunities] Fetching opportunities", {
+    hasLocation: !!location,
+    userType,
+    organizationId,
+    filterCount: filters ? Object.keys(filters).length : 0,
+  });
 
   // If organizationId is provided, fetch organization's opportunities
   if (organizationId) {
     return await repo.opportunity.list("myOpportunities", organizationId);
   }
 
-  // Otherwise, fetch explore opportunities
-  // We pass the new filters to the repository
-  return await repo.opportunity.exploreOpportunities({
-    lat: location.lat,
-    long: location.long,
-    distance: filters?.maxDistance || 50,
+  // For visitors (userType === null), allow fetching even without location
+  // The RPC function handles NULL location gracefully
+  // Otherwise, location is required for volunteers
+  if (!location && userType !== null) {
+    console.warn("[useExploreOpportunities] Location required for non-visitor users");
+    return [];
+  }
+
+  // Fetch explore opportunities
+  const result = await repo.opportunity.exploreOpportunities({
+    lat: location?.lat ?? null,
+    long: location?.long ?? null,
+    distance: userType === null ? null : filters?.maxDistance,
     interests: userSkills,
-    // Add new filters here (assuming repo supports them or we filter after)
-    // If repo doesn't support them yet, we might need to filter manually here
     categories: filters?.categories,
     period: filters?.period,
     duration: filters?.duration,
     startDate: filters?.dateRange?.start,
     endDate: filters?.dateRange?.end,
   });
+
+  console.log("[useExploreOpportunities] Fetched opportunities", {
+    count: result.length,
+    hasLocation: !!location,
+  });
+
+  return result;
 };
 
 export const useExploreOpportunities = ({
@@ -106,10 +124,10 @@ export const useExploreOpportunities = ({
 
       // Manual client-side filtering if repo doesn't strictly support it yet (safe fallback)
       if (filters) {
-         if (filters.showFavoritesOnly) {
-           // TODO: Filter favorites
-         }
-         // Date range, periods etc could be double-checked here if needed
+        if (filters.showFavoritesOnly) {
+          // TODO: Filter favorites
+        }
+        // Date range, periods etc could be double-checked here if needed
       }
 
       if (userType === UserType.Volunteer) {
@@ -122,24 +140,24 @@ export const useExploreOpportunities = ({
         processedData.sort((a, b) => {
           // 1. Sort by sortMode
           if (filters?.sortMode === "recent") {
-             const dateA = new Date(a.created_at || 0).getTime();
-             const dateB = new Date(b.created_at || 0).getTime();
-             return dateB - dateA; // Newest first
+            const dateA = new Date(a.created_at || 0).getTime();
+            const dateB = new Date(b.created_at || 0).getTime();
+            return dateB - dateA; // Newest first
           }
-          
+
           if (filters?.sortMode === "urgent") {
-             // Assuming urgent logic (e.g. start_date soon or explicit urgent flag)
-             // For now, let's say "start_date" soonest
-             const dateA = new Date(a.start_date || a.created_at || 0).getTime();
-             const dateB = new Date(b.start_date || b.created_at || 0).getTime();
-             return dateA - dateB; 
+            // Assuming urgent logic (e.g. start_date soon or explicit urgent flag)
+            // For now, let's say "start_date" soonest
+            const dateA = new Date(a.start_date || a.created_at || 0).getTime();
+            const dateB = new Date(b.start_date || b.created_at || 0).getTime();
+            return dateA - dateB;
           }
 
           // Default: "proximity" or "relevant"
           // Mix of matchScore and distance
           const scoreA = a.matchScore || 0;
           const scoreB = b.matchScore || 0;
-          
+
           if (scoreA !== scoreB) return scoreB - scoreA;
           return (a.distance || 999) - (b.distance || 999);
         });
@@ -166,22 +184,27 @@ export const useExploreOpportunities = ({
   } = useQuery({
     queryKey,
     queryFn: () => {
-      // For organizations, location is not required
-      if (organizationId) {
-        return fetchExploreOpportunities(location!, filters, userSkills, repo, organizationId);
-      }
-      // For others, location is required
-      return location
-        ? fetchExploreOpportunities(location, filters, userSkills, repo)
-        : Promise.resolve([]);
+      return fetchExploreOpportunities(
+        location,
+        filters,
+        userSkills,
+        repo,
+        organizationId,
+        userType
+      );
     },
-    enabled: organizationId ? !!repo?.opportunity : !!location && !!repo?.opportunity,
+    // Enable query if:
+    // - Repository is available AND
+    // - (Organization mode OR Visitor mode OR (Volunteer mode with location))
+    enabled:
+      !!repo?.opportunity &&
+      (!!organizationId || userType === null || (userType !== null && !!location)),
     staleTime: 5 * 60 * 1000, // 5 minutes
     cacheTime: 10 * 60 * 1000, // 10 minutes
     retry: 3,
     retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000),
     onError: (error) => {
-      console.error("Error fetching opportunities:", error);
+      console.error("[useExploreOpportunities] Error fetching opportunities:", error);
     },
   });
 
@@ -206,8 +229,9 @@ export const useExploreOpportunities = ({
   }, [processedOpportunities, currentPage, userType]);
 
   // Real-time subscription for new opportunities
+  // Subscribe even without location (for visitors)
   useEffect(() => {
-    if (!client || !location) return;
+    if (!client) return;
 
     const channel = client
       .channel("explore-opportunities")
@@ -215,6 +239,7 @@ export const useExploreOpportunities = ({
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "opportunities" },
         (payload) => {
+          console.log("[useExploreOpportunities] New opportunity inserted, refetching");
           // Refetch when new opportunities are added
           refetch();
         }
@@ -224,7 +249,7 @@ export const useExploreOpportunities = ({
     return () => {
       channel.unsubscribe();
     };
-  }, [client, location, refetch]);
+  }, [client, refetch]);
 
   // Load more handler
   const loadMore = useCallback(() => {

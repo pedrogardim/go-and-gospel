@@ -46,6 +46,12 @@ export class OpportunityRepository extends Repository<Opportunity> {
 
   // Apply filters and location
   exploreOpportunities = async (input: ExploreFiltersInput): Promise<Opportunity[]> => {
+    console.log("[OpportunityRepository] exploreOpportunities called", {
+      hasLocation: input.lat !== null && input.long !== null,
+      distance: input.distance,
+      requirementsCount: input.categories?.length || input.interests?.length || 0,
+    });
+
     // If specific categories are selected, use them as requirements. Otherwise use user interests.
     // We cast interests/categories to any[] to avoid strict type issues with RPC if it expects int[] but we have strings.
     // Assuming backend handles or we rely on the relaxed types.
@@ -53,14 +59,40 @@ export class OpportunityRepository extends Repository<Opportunity> {
       ? input.categories 
       : input.interests;
 
-    const { data, error } = await this.client.rpc("explore_opportunities", {
-      p_lat: input.lat,
-      p_long: input.long,
-      p_max_distance: input.distance,
-      p_requirements: requirements,
+    // RPC function accepts NULL for lat/long and distance
+    // When distance is NULL, no distance filtering is applied (shows all opportunities)
+    const rpcParams = {
+      p_lat: input.lat ?? null,
+      p_long: input.long ?? null,
+      p_max_distance: input.distance ?? null, // null = no distance filter
+      p_requirements: requirements ?? null,
+      p_start_date: input.startDate ?? null,
+      p_end_date: input.endDate ?? null,
+    };
+
+    console.log("[OpportunityRepository] Calling RPC with params:", {
+      ...rpcParams,
+      p_requirements: Array.isArray(rpcParams.p_requirements) 
+        ? `${rpcParams.p_requirements.length} items` 
+        : rpcParams.p_requirements,
     });
 
-    if (error) throw error;
+    const { data, error } = await this.client.rpc("explore_opportunities", rpcParams);
+
+    if (error) {
+      console.error("[OpportunityRepository] RPC error:", {
+        message: error.message,
+        details: error.details,
+        hint: error.hint,
+        code: error.code,
+      });
+      throw error;
+    }
+
+    console.log("[OpportunityRepository] RPC returned opportunities", {
+      count: data?.length || 0,
+      sample: data?.[0] ? { id: data[0].id, title: data[0].title } : null,
+    });
     
     let opportunities = data as Opportunity[];
 
