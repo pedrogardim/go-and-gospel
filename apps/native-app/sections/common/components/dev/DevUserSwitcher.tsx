@@ -9,11 +9,17 @@ import { UserType } from "@/user/domain/User";
  * Only visible in __DEV__ mode.
  */
 export const DevUserSwitcher = () => {
-  const { switchUserType, getCurrentMockType, currentUserType, toggleMockIsOwner, mockIsOwner } =
-    useDevUserMock();
+  const {
+    switchUserType,
+    getCurrentMockType,
+    currentUserType,
+    toggleMockIsOwner,
+    mockIsOwner,
+    isLoading,
+    error,
+  } = useDevUserMock();
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeMock, setActiveMock] = useState<DevUserType | null>(null);
-  const [isSwitching, setIsSwitching] = useState(false);
 
   useEffect(() => {
     loadCurrentMock();
@@ -25,19 +31,16 @@ export const DevUserSwitcher = () => {
   };
 
   const handleSwitch = async (type: DevUserType) => {
-    setIsSwitching(true);
-    await switchUserType(type);
-    setActiveMock(type);
-
-    // Give a brief moment for queries to refetch
-    setTimeout(() => {
-      setIsSwitching(false);
-    }, 500);
+    try {
+      await switchUserType(type);
+      setActiveMock(type);
+    } catch (err) {
+      // Error is already handled in the hook and displayed via error state
+      console.error("Failed to switch user type:", err);
+    }
   };
 
   const handleToggleOwner = async () => {
-    setIsSwitching(true);
-
     if (mockIsOwner === null) {
       await toggleMockIsOwner(true);
     } else if (mockIsOwner === true) {
@@ -45,11 +48,6 @@ export const DevUserSwitcher = () => {
     } else {
       await toggleMockIsOwner(null);
     }
-
-    // Give a brief moment for queries to refetch
-    setTimeout(() => {
-      setIsSwitching(false);
-    }, 500);
   };
 
   // Only render in development mode
@@ -103,7 +101,7 @@ export const DevUserSwitcher = () => {
                 }`}
                 onPress={() => handleSwitch(type.value)}
                 activeOpacity={0.7}
-                disabled={isSwitching}
+                disabled={isLoading}
               >
                 <Text
                   className={`text-sm ${
@@ -131,7 +129,7 @@ export const DevUserSwitcher = () => {
               }`}
               onPress={handleToggleOwner}
               activeOpacity={0.7}
-              disabled={isSwitching}
+              disabled={isLoading}
             >
               <Text
                 className={`text-sm text-center ${
@@ -151,9 +149,15 @@ export const DevUserSwitcher = () => {
             </TouchableOpacity>
           </View>
 
-          {isSwitching && (
+          {isLoading && (
             <Text className="mt-2 text-xs text-orange-500 text-center font-semibold">
               ⏳ Updating...
+            </Text>
+          )}
+
+          {error && (
+            <Text className="mt-2 text-xs text-red-500 text-center font-semibold">
+              ⚠️ {error}
             </Text>
           )}
 

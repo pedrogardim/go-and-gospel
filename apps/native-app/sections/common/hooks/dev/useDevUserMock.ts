@@ -3,20 +3,37 @@ import { UserType } from "@/user/domain/User";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQueryClient } from "react-query";
 import { useState, useEffect } from "react";
+import { useApi } from "@/common/context/ApiContext";
+import { login, logout } from "@/auth/interface/authApi";
 
 const DEV_USER_TYPE_KEY = "@dev:user_type";
 const DEV_IS_OWNER_KEY = "@dev:is_owner";
 
+// Test user credentials from seed data
+const TEST_USERS = {
+  [UserType.Volunteer]: {
+    email: "volunteer1@example.com",
+    password: "password123",
+  },
+  [UserType.Organization]: {
+    email: "org1@example.com",
+    password: "password123",
+  },
+} as const;
+
 export type DevUserType = UserType | "visitor";
 
 /**
- * Hook for mocking user types in development.
- * Allows switching between volunteer, organization, and visitor (unauthenticated) modes.
+ * Hook for switching between user types in development.
+ * Performs real Supabase authentication to ensure RLS policies and API auth work correctly.
  */
 export const useDevUserMock = () => {
   const { user, setUser } = useUserStore();
   const queryClient = useQueryClient();
+  const { client } = useApi();
   const [mockIsOwner, setMockIsOwner] = useState<boolean | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   // Load mockIsOwner from storage on mount
   useEffect(() => {
@@ -33,35 +50,70 @@ export const useDevUserMock = () => {
   };
 
   /**
-   * Switch to a different user type for testing
+   * Switch to a different user type for testing.
+   * Performs real Supabase authentication to create proper sessions.
    */
-  const switchUserType = async (type: DevUserType) => {
+  const switchUserType = async (type: DevUserType): Promise<void> => {
+    if (!client) {
+      console.error("[DevUserMock] Supabase client not available");
+      setError("Supabase client not initialized");
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+
     try {
+      // Save selected user type to storage
       await AsyncStorage.setItem(DEV_USER_TYPE_KEY, type);
 
       if (type === "visitor") {
-        // Clear user to simulate unauthenticated state
+        // Sign out current session
+        await logout(client)();
+        // Explicitly clear user state since useUserInit doesn't handle null sessions
         setUser({
           id: undefined,
           email: undefined,
           user_type: undefined,
         });
+        console.log("[DevUserMock] Signed out (visitor mode)");
       } else {
-        // Set mock user with the selected type
-        setUser({
-          id: user.id || "00000000-0000-0000-0000-000000000000",
-          email: user.email || "dev@example.com",
-          user_type: type as UserType,
+        // Sign out current session first (if any) to avoid conflicts
+        const { data: currentSession } = await client.auth.getSession();
+        if (currentSession.session) {
+          await logout(client)();
+        }
+
+        // Perform real login with test credentials
+        const credentials = TEST_USERS[type as UserType];
+        if (!credentials) {
+          throw new Error(`No test credentials found for user type: ${type}`);
+        }
+
+        await login(client)({
+          email: credentials.email,
+          password: credentials.password,
         });
+
+        // Verify session was created
+        const { data: sessionData } = await client.auth.getSession();
+        if (!sessionData.session) {
+          throw new Error("Failed to create session after login");
+        }
+
+        console.log(`[DevUserMock] Logged in as ${credentials.email} (${type})`);
       }
 
       // Invalidate all queries to force refetch with new user type
-      // This ensures UI updates immediately when switching user types
+      // The useAuthInit and useUserInit hooks will handle setting user state from the session
       queryClient.invalidateQueries();
-
-      console.log(`[DevUserMock] Switched to user type: ${type}`);
-    } catch (error) {
-      console.error("Error switching user type:", error);
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to switch user type";
+      console.error("[DevUserMock] Error switching user type:", err);
+      setError(errorMessage);
+      throw err;
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -131,5 +183,7 @@ export const useDevUserMock = () => {
     clearMock,
     currentUserType: user.user_type,
     mockIsOwner,
+    isLoading,
+    error,
   };
 };
