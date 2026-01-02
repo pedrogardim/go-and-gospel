@@ -451,7 +451,8 @@
         "messages": {
           "applicationPending": "Sua candidatura está sendo analisada pela organização. Você será notificado quando houver uma atualização.",
           "noApplicants": "Ainda sem candidatos. Compartilhe esta oportunidade para alcançar mais voluntários!",
-          "comingSoon": "Este recurso estará disponível em breve!"
+          "comingSoon": "Este recurso estará disponível em breve!",
+          "loginToApply": "Faça login para se candidatar"
         },
         "guest": {
           "title": "Crie sua conta para continuar",
@@ -596,8 +597,12 @@
     },
     "applications": {
       "submission": {
-        "title": "Você quer se candidatar a {name}?",
+        "title": "Confirmar candidatura?",
+        "subtitle": "A organização vai analisar e responder pelo app.",
         "text": "{ministry} receberá uma notificação e poderá aceitar ou rejeitar sua candidatura. Você pode escrever uma mensagem para {ministry} se apresentando e explicando por que deseja participar desta oportunidade.",
+        "messageLabel": "Mensagem (opcional)",
+        "messagePlaceholder": "Se apresente em 1–2 linhas (opcional)",
+        "messageHelper": "Opcional: Adicione uma mensagem pessoal para se apresentar",
         "errors": {
           "message": "A mensagem é obrigatória e deve ter pelo menos 40 caracteres",
           "alreadySent": "Você já enviou uma candidatura para esta oportunidade",
@@ -619,6 +624,8 @@
           }
         },
         "actions": {
+          "send": "Candidatar-se",
+          "cancel": "Agora não",
           "delete": "Excluir",
           "viewDetails": "Ver detalhes"
         }
@@ -729,6 +736,7 @@
       "later": "Mais tarde",
       "done": "Concluído",
       "send": "Enviar",
+      "sending": "Enviando...",
       "delete": "Excluir",
       "back": "Voltar",
       "skip": "Pular por enquanto",

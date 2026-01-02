@@ -4,15 +4,22 @@ import { useSegments } from "expo-router";
 
 import AuthGateModal from "../components/AuthGateModal";
 import HelpModal from "@/user/components/HelpModal";
+import ApplicationModal from "@/application/components/ApplicationModal";
 import { useAuthGate } from "../hooks/useAuthGate";
 import { AuthGateScenario } from "../hooks/useAuthGate";
 import { ModalContext } from "./modalContext";
+import { Opportunity } from "@/opportunity/domain/Opportunity";
 
-type ModalType = "auth" | "help" | "auth-gate";
+type ModalType = "auth" | "help" | "auth-gate" | "application";
 
 interface AuthGateModalState {
   open: boolean;
   scenario: AuthGateScenario | null;
+}
+
+interface ApplicationModalState {
+  open: boolean;
+  opportunity: Opportunity | null;
 }
 
 export const ModalProvider = ({ children }: { children: React.ReactElement }) => {
@@ -20,6 +27,10 @@ export const ModalProvider = ({ children }: { children: React.ReactElement }) =>
   const [authGateModal, setAuthGateModal] = useState<AuthGateModalState>({
     open: false,
     scenario: null,
+  });
+  const [applicationModal, setApplicationModal] = useState<ApplicationModalState>({
+    open: false,
+    opportunity: null,
   });
   const authGate = useAuthGate();
   const segments = useSegments();
@@ -63,6 +74,17 @@ export const ModalProvider = ({ children }: { children: React.ReactElement }) =>
     }
   }, [setAuthGateModal, authGateModal.scenario, authGate]);
 
+  const openApplicationModal = useCallback(
+    (opportunity: Opportunity) => {
+      setApplicationModal({ open: true, opportunity });
+    },
+    [setApplicationModal]
+  );
+
+  const closeApplicationModal = useCallback(() => {
+    setApplicationModal({ open: false, opportunity: null });
+  }, [setApplicationModal]);
+
   const handleAuthGateSignup = useCallback(() => {
     // Intended route is already saved by openAuthGate/openModal
   }, []);
@@ -83,7 +105,7 @@ export const ModalProvider = ({ children }: { children: React.ReactElement }) =>
   }, [authGate.shouldShowModal, authGate.scenario]);
 
   return (
-    <ModalContext.Provider value={{ openModal, closeModal, openAuthGate }}>
+    <ModalContext.Provider value={{ openModal, closeModal, openAuthGate, openApplicationModal }}>
       <BottomSheetModalProvider>
         {children}
         <AuthGateModal
@@ -97,6 +119,11 @@ export const ModalProvider = ({ children }: { children: React.ReactElement }) =>
           }
         />
         <HelpModal open={modal === "help"} onClose={closeModal} setOpen={() => openModal("help")} />
+        <ApplicationModal
+          open={applicationModal.open}
+          opportunity={applicationModal.opportunity}
+          onClose={closeApplicationModal}
+        />
       </BottomSheetModalProvider>
     </ModalContext.Provider>
   );

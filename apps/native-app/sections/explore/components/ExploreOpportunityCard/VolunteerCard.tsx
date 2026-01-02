@@ -133,7 +133,7 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
             {/* Actions */}
             <CardActions
               variant={variant}
-              onApply={isVolunteer ? onApply : undefined}
+              onApply={onApply}
               onFavorite={isVolunteer ? onFavorite : undefined}
               isFavorited={isVolunteer ? isFavorited : undefined}
             />
