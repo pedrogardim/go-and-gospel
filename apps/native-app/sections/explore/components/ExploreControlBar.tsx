@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
 
 interface ExploreControlBarProps {
   viewMode: "list" | "map";
@@ -19,6 +20,8 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
   activeFilterCount = 0,
   sortMode = "proximity",
 }) => {
+  const { t } = useTranslation();
+
   return (
     <View className="flex-row items-center justify-between px-4 py-3 bg-white border-b border-neutral-100">
       <View className="flex-1 h-10 bg-neutral-100 rounded-lg flex-row p-1 mr-3 gap-1">
@@ -39,7 +42,7 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
               viewMode === "list" ? "text-neutral-900" : "text-neutral-500"
             }`}
           >
-            Lista
+            {t("explore.viewMode.list", "Lista")}
           </Text>
         </TouchableOpacity>
 
@@ -60,7 +63,7 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
               viewMode === "map" ? "text-neutral-900" : "text-neutral-500"
             }`}
           >
-            Mapa
+            {t("explore.viewMode.map", "Mapa")}
           </Text>
         </TouchableOpacity>
       </View>
@@ -94,7 +97,11 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
             color={activeFilterCount > 0 ? "#0369A1" : "#64748B"} 
           />
           {activeFilterCount > 0 && (
-            <View className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border border-white" />
+            <View className="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full border-2 border-white items-center justify-center px-1">
+              <Text className="text-[10px] font-bold text-white">
+                {activeFilterCount > 9 ? "9+" : activeFilterCount}
+              </Text>
+            </View>
           )}
         </TouchableOpacity>
       </View>
