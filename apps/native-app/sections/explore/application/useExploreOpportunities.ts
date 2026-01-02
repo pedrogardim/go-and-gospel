@@ -5,6 +5,7 @@ import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { UserType } from "@/user/domain/User";
 import { VolunteerSkill } from "@/user/domain/VolunteerSkill";
 import { FilterState } from "@/explore/application/useExploreFilters";
+import { getDateRangeFromPreset } from "@/explore/utils/datePresets";
 
 type OpportunityWithMatch = Opportunity & { matchScore?: number };
 
@@ -25,20 +26,24 @@ const createQueryKey = (
   filters: FilterState | undefined,
   userSkills: VolunteerSkill[],
   organizationId?: string
-) => [
-  "explore-opportunities",
-  location?.lat,
-  location?.long,
-  filters?.maxDistance,
-  filters?.categories?.join(","),
-  filters?.dateRange?.start?.toISOString(),
-  filters?.dateRange?.end?.toISOString(),
-  filters?.period,
-  filters?.duration,
-  filters?.showFavoritesOnly,
-  userSkills.sort().join(","), // Ensure consistent order for caching
-  organizationId,
-];
+) => {
+  const dateRange = filters?.datePreset ? getDateRangeFromPreset(filters.datePreset) : null;
+  return [
+    "explore-opportunities",
+    location?.lat,
+    location?.long,
+    filters?.maxDistance,
+    filters?.categories?.join(","),
+    dateRange?.start?.toISOString(),
+    dateRange?.end?.toISOString(),
+    filters?.datePreset,
+    filters?.period,
+    filters?.duration,
+    filters?.showFavoritesOnly,
+    userSkills.sort().join(","), // Ensure consistent order for caching
+    organizationId,
+  ];
+};
 
 // Fetch opportunities function for useQuery
 const fetchExploreOpportunities = async (
@@ -58,6 +63,7 @@ const fetchExploreOpportunities = async (
     userType,
     organizationId,
     filterCount: filters ? Object.keys(filters).length : 0,
+    maxDistance: filters?.maxDistance,
   });
 
   // If organizationId is provided, fetch organization's opportunities
@@ -73,17 +79,60 @@ const fetchExploreOpportunities = async (
     return [];
   }
 
+  // Convert date preset to date range
+  const dateRange = filters?.datePreset ? getDateRangeFromPreset(filters.datePreset) : null;
+
+  // Convert unlimited distance (null) to null for API
+  // Default to 50km if filters is undefined or maxDistance is not set
+  // For volunteers (userType !== null), always use at least 50km as default
+  // IMPORTANT: If maxDistance is explicitly null, it means unlimited (no distance filter)
+  const defaultDistance = 50;
+  let distance: number | null;
+  
+  if (!filters) {
+    // No filters, use default
+    distance = defaultDistance;
+  } else if ('maxDistance' in filters) {
+    // Property exists, check its value
+    if (filters.maxDistance === null) {
+      // Explicitly null means unlimited
+      distance = null;
+    } else if (filters.maxDistance !== undefined) {
+      // Use the provided value
+      distance = filters.maxDistance;
+    } else {
+      // Property exists but is undefined, use default
+      distance = defaultDistance;
+    }
+  } else {
+    // Property doesn't exist, use default
+    distance = defaultDistance;
+  }
+
+  // For volunteers, send distance (null = unlimited, number = specific distance)
+  // For visitors, always send null (no distance filter)
+  const finalDistance = userType === null ? null : distance;
+
+  console.log("[useExploreOpportunities] Distance calculation", {
+    userType,
+    hasFilters: !!filters,
+    filtersKeys: filters ? Object.keys(filters) : [],
+    filtersMaxDistance: filters && 'maxDistance' in filters ? filters.maxDistance : 'NOT_IN_OBJECT',
+    distance,
+    finalDistance,
+  });
+
   // Fetch explore opportunities
   const result = await repo.opportunity.exploreOpportunities({
     lat: location?.lat ?? null,
     long: location?.long ?? null,
-    distance: userType === null ? null : filters?.maxDistance,
+    distance: finalDistance,
     interests: userSkills,
     categories: filters?.categories,
     period: filters?.period,
     duration: filters?.duration,
-    startDate: filters?.dateRange?.start,
-    endDate: filters?.dateRange?.end,
+    startDate: dateRange?.start ?? null,
+    endDate: dateRange?.end ?? null,
   });
 
   console.log("[useExploreOpportunities] Fetched opportunities", {
