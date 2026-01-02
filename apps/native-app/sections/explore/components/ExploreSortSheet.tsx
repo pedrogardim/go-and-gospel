@@ -1,13 +1,15 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useEffect } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
-import BottomSheet, { BottomSheetBackdrop } from "@gorhom/bottom-sheet";
+import { BottomSheetModal, BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
 
 interface ExploreSortSheetProps {
-  bottomSheetRef: React.RefObject<BottomSheet>;
+  bottomSheetRef: React.RefObject<BottomSheetModal>;
   currentSort: "proximity" | "recent" | "urgent";
   onSelectSort: (sort: "proximity" | "recent" | "urgent") => void;
   onClose: () => void;
+  open?: boolean;
 }
 
 const ExploreSortSheet: React.FC<ExploreSortSheetProps> = ({
@@ -15,8 +17,19 @@ const ExploreSortSheet: React.FC<ExploreSortSheetProps> = ({
   currentSort,
   onSelectSort,
   onClose,
+  open = false,
 }) => {
+  const { t } = useTranslation();
   const snapPoints = useMemo(() => ["35%"], []);
+
+  // Control bottom sheet open/close
+  useEffect(() => {
+    if (open) {
+      bottomSheetRef.current?.present();
+    } else {
+      bottomSheetRef.current?.dismiss();
+    }
+  }, [open, bottomSheetRef]);
 
   const renderBackdrop = (props: any) => (
     <BottomSheetBackdrop
@@ -27,24 +40,43 @@ const ExploreSortSheet: React.FC<ExploreSortSheetProps> = ({
     />
   );
 
-  const options = [
-    { id: "proximity", label: "Próximas de mim", icon: "map-marker-radius", desc: "Baseado na sua localização" },
-    { id: "recent", label: "Recentes", icon: "clock-outline", desc: "Novas oportunidades primeiro" },
-    { id: "urgent", label: "Mais Urgentes", icon: "alert-circle-outline", desc: "Data de início próxima" },
-  ];
+  const options = useMemo(
+    () => [
+      {
+        id: "proximity",
+        label: t("explore.sort.proximity.label", "Próximas de mim"),
+        icon: "map-marker-radius",
+        desc: t("explore.sort.proximity.description", "Baseado na sua localização"),
+      },
+      {
+        id: "recent",
+        label: t("explore.sort.recent.label", "Recentes"),
+        icon: "clock-outline",
+        desc: t("explore.sort.recent.description", "Novas oportunidades primeiro"),
+      },
+      {
+        id: "urgent",
+        label: t("explore.sort.urgent.label", "Mais Urgentes"),
+        icon: "alert-circle-outline",
+        desc: t("explore.sort.urgent.description", "Data de início próxima"),
+      },
+    ],
+    [t]
+  );
 
   return (
-    <BottomSheet
+    <BottomSheetModal
       ref={bottomSheetRef}
-      index={-1}
       snapPoints={snapPoints}
       backdropComponent={renderBackdrop}
       enablePanDownToClose
-      onClose={onClose}
+      onDismiss={onClose}
+      enableDynamicSizing={false}
+      animateOnMount
     >
       <View className="flex-1 px-5 pb-8">
         <Text className="text-lg font-bold text-neutral-900 mb-4 text-center">
-          Ordenar por
+          {t("explore.sort.title", "Ordenar por")}
         </Text>
         
         <View className="gap-2">
@@ -81,7 +113,7 @@ const ExploreSortSheet: React.FC<ExploreSortSheetProps> = ({
             })}
         </View>
       </View>
-    </BottomSheet>
+    </BottomSheetModal>
   );
 };
 

@@ -1,7 +1,7 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useRef, useMemo } from "react";
 import { View, FlatList, RefreshControl, Platform } from "react-native";
 import { useRouter } from "expo-router";
-import BottomSheet from "@gorhom/bottom-sheet";
+import BottomSheet, { BottomSheetModal } from "@gorhom/bottom-sheet";
 
 import { useAuthStore } from "@/auth/store/useAuthStore";
 import { useUserStore } from "@/user/store/useUserStore";
@@ -48,17 +48,31 @@ export default function Index() {
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
 
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const filterSheetRef = useRef<BottomSheet>(null);
-  const sortSheetRef = useRef<BottomSheet>(null);
+  const filterSheetRef = useRef<BottomSheetModal>(null);
+  const sortSheetRef = useRef<BottomSheetModal>(null);
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+  const [sortSheetOpen, setSortSheetOpen] = useState(false);
 
   // Filter Hooks
-  const { filters, updateFilter, clearFilters, activeFilterCount } = useExploreFilters();
+  const { filters, updateFilter, clearFilters, expandFiltersToMaximum, activeFilterCount } =
+    useExploreFilters();
 
   // Hooks
   const { location, loading: locationLoading } = useGeolocation();
+  
+  // Determine userType: use variant as fallback if user.user_type is not yet loaded
+  const userType = useMemo(() => {
+    if (variant === "visitor") return null;
+    if (user.user_type) return user.user_type;
+    // Fallback: if variant is volunteer/organization but user_type not loaded, infer from variant
+    if (variant === "volunteer") return UserType.Volunteer;
+    if (variant === "organization") return UserType.Organization;
+    return null;
+  }, [variant, user.user_type]);
+
   const { opportunities, loading, loadingMore, hasMore, loadMore, refetch } =
     useExploreOpportunities({
-      userType: variant === "visitor" ? null : user.user_type || null,
+      userType,
       location,
       userSkills: [], // TODO: Get from user profile
       filters, // Pass the active filters
@@ -113,30 +127,24 @@ export default function Index() {
   );
 
   const handleOpenFilters = useCallback(() => {
-    filterSheetRef.current?.expand();
+    setFilterSheetOpen(true);
   }, []);
 
   const handleOpenSort = useCallback(() => {
-    sortSheetRef.current?.expand();
+    setSortSheetOpen(true);
   }, []);
 
-  // Handler for expanding distance
+  // Handler for expanding filters to maximum (most inclusive values)
   const handleEmptyAction = useCallback(() => {
     if (variant === "visitor") {
       router.push("/onboarding/auth/login");
     } else if (variant === "volunteer") {
-      // Para volunteers sem resultados: se tem filtros ativos, limpar; senão, expandir distância
-      const hasActiveFilters = activeFilterCount > 0 || filters.maxDistance !== 50;
-      if (hasActiveFilters) {
-        clearFilters();
-      } else {
-        // Expand distance filter
-        updateFilter("maxDistance", null);
-      }
+      // Expand all filters to maximum (most inclusive values)
+      expandFiltersToMaximum();
     } else {
       router.push("/opportunity/creation");
     }
-  }, [variant, router, activeFilterCount, filters.maxDistance, clearFilters, updateFilter]);
+  }, [variant, router, expandFiltersToMaximum]);
 
   const handleCloseConversionModal = useCallback(() => {
     setShowConversionModal(false);
@@ -290,23 +298,25 @@ export default function Index() {
         bottomSheetRef={filterSheetRef}
         filters={filters}
         userLocation={location ? "Curitiba" : null}
+        open={filterSheetOpen}
         onApply={(newFilters) => {
           Object.entries(newFilters).forEach(([key, value]) => {
             updateFilter(key as keyof typeof filters, value);
           });
-          filterSheetRef.current?.close();
+          setFilterSheetOpen(false);
         }}
-        onClose={() => filterSheetRef.current?.close()}
+        onClose={() => setFilterSheetOpen(false)}
       />
 
       <ExploreSortSheet
         bottomSheetRef={sortSheetRef}
         currentSort={filters.sortMode}
+        open={sortSheetOpen}
         onSelectSort={(sort) => {
           updateFilter("sortMode", sort);
-          sortSheetRef.current?.close();
+          setSortSheetOpen(false);
         }}
-        onClose={() => sortSheetRef.current?.close()}
+        onClose={() => setSortSheetOpen(false)}
       />
 
       {variant === "visitor" && (

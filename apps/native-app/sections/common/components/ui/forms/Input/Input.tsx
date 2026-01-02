@@ -117,8 +117,8 @@ const Input: React.FC<InputProps> = ({
 
     // Textarea specific styles
     {
-      "h-28 items-start max-h-32 rounded-3xl": type === "textarea",
-      "rounded-full": type !== "textarea",
+      "h-28 items-start max-h-32 rounded-xl": type === "textarea",
+      "rounded-xl": type !== "textarea",
     },
 
     // Shadow
