@@ -78,13 +78,6 @@ export const OpportunityDetailsScreen = ({
               opportunity={opportunity}
               userApplication={userApplication}
             />
-
-            {/* Small text for non-logged users */}
-            {isGuest && (
-              <Text className="text-center text-xs text-neutral-500 mb-4">
-                Faça login para se candidatar
-              </Text>
-            )}
           </>
         )}
 

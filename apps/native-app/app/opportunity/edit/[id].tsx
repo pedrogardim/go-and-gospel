@@ -255,6 +255,7 @@ export default function OpportunityEdit() {
             onPress={handleDeletePress}
             label={t("opportunity.edit.actions.delete")}
             variant="danger"
+            icon="delete"
             className="flex-1"
           />
 
@@ -263,6 +264,7 @@ export default function OpportunityEdit() {
             onPress={handleSaveAsDraft}
             label={t("opportunity.edit.actions.saveAsDraft")}
             variant="secondary"
+            icon="bookmark-outline"
             className="flex-1"
           />
 
@@ -273,6 +275,7 @@ export default function OpportunityEdit() {
           <Button
             onPress={handleSaveAndPublish}
             label={t("opportunity.edit.actions.update")}
+            icon="check"
             className="flex-1"
           />
         </View>

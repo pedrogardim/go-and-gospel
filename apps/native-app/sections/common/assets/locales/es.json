@@ -451,7 +451,8 @@
         "messages": {
           "applicationPending": "Tu postulación está siendo revisada por la organización. Te notificaremos cuando haya una actualización.",
           "noApplicants": "Aún no hay postulantes. ¡Comparte esta oportunidad para llegar a más voluntarios!",
-          "comingSoon": "¡Esta función estará disponible pronto!"
+          "comingSoon": "¡Esta función estará disponible pronto!",
+          "loginToApply": "Inicia sesión para postularte"
         },
         "guest": {
           "title": "Crea tu cuenta para continuar",
@@ -596,8 +597,12 @@
     },
     "applications": {
       "submission": {
-        "title": "¿Quieres postularte a {name}?",
+        "title": "¿Confirmar postulación?",
+        "subtitle": "La organización revisará y responderá por la app.",
         "text": "{ministry} recibira una notificación y podrá aceptar o rechazar tu postulación.\nPuedes escribir un mensaje para {ministry} presentandote y explicando por qué te gustaría unirte a esta oportunidad.",
+        "messageLabel": "Mensaje (opcional)",
+        "messagePlaceholder": "Preséntate en 1–2 líneas (opcional)",
+        "messageHelper": "Opcional: Agrega un mensaje personal para presentarte",
         "errors": {
           "message": "El mensaje es requerido y debe tener al menos 40 caracteres",
           "alreadySent": "Ya has enviado una postulación a esta oportunidad",
@@ -619,6 +624,8 @@
           }
         },
         "actions": {
+          "send": "Postularse",
+          "cancel": "Ahora no",
           "delete": "Eliminar",
           "viewDetails": "Ver detalles"
         }
@@ -710,6 +717,7 @@
       "later": "Más tarde",
       "done": "Listo",
       "send": "Enviar",
+      "sending": "Enviando...",
       "delete": "Eliminar",
       "back": "Volver",
       "skip": "Saltar por ahora",

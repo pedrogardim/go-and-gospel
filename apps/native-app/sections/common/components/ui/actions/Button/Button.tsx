@@ -6,7 +6,15 @@ import Icon, { MaterialIconType } from "../../foundation/Icon/Icon";
 import clsx from "clsx";
 
 export interface ButtonProps {
-  variant?: "primary" | "secondary" | "success" | "warning" | "danger" | "text" | "gradient";
+  variant?:
+    | "primary"
+    | "secondary"
+    | "success"
+    | "warning"
+    | "danger"
+    | "text"
+    | "gradient"
+    | "link";
   size?: "medium" | "small" | "large";
   disabled?: boolean;
   icon?: MaterialIconType | null;
@@ -36,7 +44,10 @@ const Button: React.FC<ButtonProps> = ({
 }) => {
   const buttonClasses = clsx(
     // Base styles
-    "rounded-full flex justify-center flex-row items-center",
+    "flex justify-center flex-row items-center",
+    {
+      "rounded-full": variant !== "link",
+    },
 
     // Block vs inline
     {
@@ -46,13 +57,16 @@ const Button: React.FC<ButtonProps> = ({
 
     // Padding based on size and icon presence
     {
+      // Link variant - minimal padding
+      "px-0 py-2": variant === "link",
       // Small size
-      "px-6 py-2": size === "small" && (!icon || !label),
-      "pl-6 pr-5 py-2": size === "small" && icon && label,
-
+      "px-6 py-2": size === "small" && (!icon || !label) && variant !== "link",
+      "pl-6 pr-5 py-2": size === "small" && icon && label && variant !== "link",
       // Medium size
-      "px-9 py-3": (size === "medium" || size === "large") && (!icon || !label),
-      "pl-9 pr-7 py-3": (size === "medium" || size === "large") && icon && label,
+      "px-9 py-3":
+        (size === "medium" || size === "large") && (!icon || !label) && variant !== "link",
+      "pl-9 pr-7 py-3":
+        (size === "medium" || size === "large") && icon && label && variant !== "link",
     },
 
     // Background colors - enabled state
@@ -62,7 +76,7 @@ const Button: React.FC<ButtonProps> = ({
       "bg-lime-500": variant === "success" && !disabled,
       "bg-yellow-500": variant === "warning" && !disabled,
       "bg-red-500": variant === "danger" && !disabled,
-      "bg-transparent": variant === "text" || variant === "gradient",
+      "bg-transparent": variant === "text" || variant === "gradient" || variant === "link",
     },
 
     // Background colors - disabled state
@@ -76,12 +90,16 @@ const Button: React.FC<ButtonProps> = ({
 
     // Shadow
     {
-      "shadow-sm": variant !== "text" && variant !== "secondary" && variant !== "gradient",
+      "shadow-sm":
+        variant !== "text" &&
+        variant !== "secondary" &&
+        variant !== "gradient" &&
+        variant !== "link",
     },
 
     // Opacity for disabled
     {
-      "opacity-60": disabled && variant !== "text",
+      "opacity-60": disabled && variant !== "text" && variant !== "link",
     },
 
     // Custom className
@@ -95,7 +113,7 @@ const Button: React.FC<ButtonProps> = ({
       variant === "warning" ||
       variant === "danger" ||
       variant === "gradient",
-    "text-primary": variant === "secondary",
+    "text-primary": variant === "secondary" || variant === "link",
     "text-neutral-500": variant === "text",
   });
 
@@ -112,7 +130,7 @@ const Button: React.FC<ButtonProps> = ({
         variant === "warning" ||
         variant === "danger" ||
         variant === "gradient",
-      "text-primary": variant === "secondary",
+      "text-primary": variant === "secondary" || variant === "link",
       "text-neutral-500": variant === "text",
     },
     {
