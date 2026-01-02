@@ -14,6 +14,7 @@ import { useExploreFilters } from "@/explore/application/useExploreFilters";
 import { useHomeMetrics } from "@/home/application/useHomeMetrics";
 import { useOpportunityApplicationsCount } from "@/application/application/useOpportunityApplicationsCount";
 import { useToggleOpportunityActive } from "@/opportunity/application/useToggleOpportunityActive";
+import { useModal } from "@/auth/context/modalContext";
 
 import HomeHeader from "@/home/components/HomeHeader";
 import HomeBanner from "@/home/components/HomeBanner";
@@ -37,6 +38,7 @@ export default function Index() {
   const router = useRouter();
   const { session } = useAuthStore();
   const { user } = useUserStore();
+  const { openApplicationModal, openAuthGate } = useModal();
 
   // Determine user variant
   const variant = useUserVariant();
@@ -59,7 +61,7 @@ export default function Index() {
 
   // Hooks
   const { location, loading: locationLoading } = useGeolocation();
-  
+
   // Determine userType: use variant as fallback if user.user_type is not yet loaded
   const userType = useMemo(() => {
     if (variant === "visitor") return null;
@@ -120,10 +122,16 @@ export default function Index() {
   }, []);
 
   const handleApply = useCallback(
-    (opportunityId: string) => {
-      router.push(`/opportunity/${opportunityId}`);
+    async (opportunity: Opportunity) => {
+      // For visitors, show AuthGate modal
+      if (variant === "visitor" || !session || !user?.id) {
+        openAuthGate("protected-route");
+        return;
+      }
+      // For authenticated volunteers, open application modal
+      openApplicationModal(opportunity);
     },
-    [router]
+    [variant, session, user?.id, openAuthGate, openApplicationModal]
   );
 
   const handleOpenFilters = useCallback(() => {
@@ -200,7 +208,8 @@ export default function Index() {
 
   // List footer
   const renderFooter = useCallback(() => {
-    if (loadingMore) {
+    // Only show loading skeletons in footer if there are already items in the list
+    if (loadingMore && opportunities.length > 0) {
       return (
         <>
           <SkeletonCard />
@@ -222,6 +231,7 @@ export default function Index() {
 
   // List empty
   const renderEmpty = useCallback(() => {
+    // Show skeletons only when loading initial data
     if (loading || locationLoading) {
       return (
         <>
@@ -232,11 +242,16 @@ export default function Index() {
       );
     }
 
-    // Usar tipo "opportunities" para volunteers quando não há resultados
-    const emptyStateType =
-      variant === "volunteer" && opportunities.length === 0 ? "opportunities" : variant;
+    // Only show empty state if not loading and list is actually empty
+    if (opportunities.length === 0) {
+      // Usar tipo "opportunities" para volunteers quando não há resultados
+      const emptyStateType =
+        variant === "volunteer" && opportunities.length === 0 ? "opportunities" : variant;
 
-    return <EmptyState type={emptyStateType} variant={variant} onAction={handleEmptyAction} />;
+      return <EmptyState type={emptyStateType} variant={variant} onAction={handleEmptyAction} />;
+    }
+
+    return null;
   }, [loading, locationLoading, variant, opportunities.length, handleEmptyAction]);
 
   return (

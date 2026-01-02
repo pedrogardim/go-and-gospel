@@ -452,7 +452,8 @@
         "messages": {
           "applicationPending": "Your application is being reviewed by the organization. You'll be notified when there's an update.",
           "noApplicants": "No applicants yet. Share this opportunity to reach more volunteers!",
-          "comingSoon": "This feature is coming soon!"
+          "comingSoon": "This feature is coming soon!",
+          "loginToApply": "Log in to apply"
         },
         "guest": {
           "title": "Create your account to continue",
@@ -595,6 +596,46 @@
         "sports": "Sports"
       }
     },
+    "applications": {
+      "submission": {
+        "title": "Confirm application?",
+        "subtitle": "The organization will review and respond via the app.",
+        "text": "{ministry} will receive a notification and will be able to accept or reject your application. You can write a message to {ministry} introducing yourself and explaining why you would like to join this opportunity.",
+        "messageLabel": "Message (optional)",
+        "messagePlaceholder": "Introduce yourself in 1–2 lines (optional)",
+        "messageHelper": "Optional: Add a personal message to introduce yourself",
+        "errors": {
+          "message": "The message must be at least 40 characters long",
+          "alreadySent": "You have already sent an application to this opportunity",
+          "unknown": "Error sending the application",
+          "notAccepted": "The application has not been accepted yet. You can open the chat once the application is accepted."
+        },
+        "manage": {
+          "popup": {
+            "title": {
+              "approved": "Approve application?",
+              "denied": "Reject application?",
+              "pending": "Reopen application?"
+            },
+            "text": {
+              "approved": "The volunteer will be able to contact you",
+              "denied": "The volunteer will not be able to contact you or resend the application. You can undo this action at any time.",
+              "pending": "You will be able to approve or reject this volunteer again."
+            }
+          }
+        },
+        "actions": {
+          "send": "Apply",
+          "cancel": "Not now",
+          "delete": "Delete",
+          "viewDetails": "View details"
+        }
+      },
+      "chat": {
+        "typeMessage": "Type a message...",
+        "send": "Send"
+      }
+    },
     "connections": {
       "submission": {
         "title": "Do you want to join {name}?",
@@ -731,6 +772,7 @@
       "later": "Later",
       "done": "Done",
       "send": "Send",
+      "sending": "Sending...",
       "delete": "Delete",
       "back": "Back",
       "skip": "Skip for now",

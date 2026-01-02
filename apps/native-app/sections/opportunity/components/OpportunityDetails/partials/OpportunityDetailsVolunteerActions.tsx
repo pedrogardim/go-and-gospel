@@ -2,13 +2,15 @@ import { View, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "@/components";
+import { Button, Text } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { Application, ApplicationStatus } from "@/application/domain/Application";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useAuthStore } from "@/auth/store/useAuthStore";
 import { useSaveOpportunity } from "@/opportunity/application/useSaveOpportunity";
 import { shareOpportunity } from "@/opportunity/utils/sharing";
+import { useModal } from "@/auth/context/modalContext";
+import { useUserVariant } from "@/user/application/useUserVariant";
 
 interface OpportunityDetailsVolunteerActionsProps {
   opportunity: Opportunity;
@@ -24,15 +26,19 @@ export const OpportunityDetailsVolunteerActions = ({
   const { user } = useUserStore();
   const { session } = useAuthStore();
   const { isSaved, toggleSave } = useSaveOpportunity(opportunity.id);
+  const { openApplicationModal, openAuthGate } = useModal();
+  const variant = useUserVariant();
 
-  const handleApply = () => {
-    if (!session || !user?.id) {
-      Alert.alert("Faça login para continuar");
-      router.push("/onboarding/auth/login" as any);
+  const handleApply = async () => {
+    // For visitors, show AuthGate modal
+    if (variant === "visitor" || !session || !user?.id) {
+      openAuthGate("protected-route");
       return;
     }
-    // TODO: Navigate to application form or show modal
-    router.push(`/applications/request/${opportunity.id}` as any);
+    // For authenticated volunteers, open application modal
+    if (opportunity) {
+      openApplicationModal(opportunity);
+    }
   };
 
   const handleShare = async () => {
@@ -51,16 +57,20 @@ export const OpportunityDetailsVolunteerActions = ({
   // Determine application button state
   const getApplicationButton = () => {
     if (!userApplication) {
+      // For visitors, always allow clicking to show auth modal, even if opportunity is disabled
+      const isOpportunityDisabled =
+        !opportunity.active ||
+        (opportunity.vacancies !== undefined &&
+          opportunity.vacancies !== null &&
+          opportunity.vacancies <= 0);
+
       return {
         label: t("opportunity.details.actions.apply"),
         icon: "handshake" as const,
-        variant: "gradient" as const,
+        variant: "primary" as const,
         onPress: handleApply,
-        disabled:
-          !opportunity.active ||
-          (opportunity.vacancies !== undefined &&
-            opportunity.vacancies !== null &&
-            opportunity.vacancies <= 0),
+        // Only disable if not visitor and opportunity is disabled
+        disabled: variant !== "visitor" && isOpportunityDisabled,
       };
     }
 
@@ -87,7 +97,7 @@ export const OpportunityDetailsVolunteerActions = ({
     return {
       label: t("opportunity.details.actions.apply"),
       icon: "handshake" as const,
-      variant: "gradient" as const,
+      variant: "primary" as const,
       onPress: handleApply,
       disabled: false,
     };
@@ -105,6 +115,13 @@ export const OpportunityDetailsVolunteerActions = ({
         onPress={applicationButton.onPress}
         disabled={applicationButton.disabled}
       />
+
+      {/* Small text for non-logged users */}
+      {variant === "visitor" && (
+        <Text className="text-center text-neutral-500 my-2">
+          {t("opportunity.details.messages.loginToApply", "Faça login para se candidatar")}
+        </Text>
+      )}
 
       {/* Secondary CTAs - Side by Side */}
       <View className="flex-row space-x-2">

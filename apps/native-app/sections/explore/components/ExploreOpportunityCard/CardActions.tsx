@@ -31,11 +31,12 @@ export const CardActions = React.memo<CardActionsProps>(
     if (variant === "visitor") {
       return (
         <TouchableOpacity
-          disabled
-          className="bg-neutral-300 py-2 rounded-full items-center"
+          onPress={onApply}
+          className="bg-secondary py-2 rounded-full items-center"
           accessibilityLabel={t("home.card.signupToApply", "Sign up to apply")}
+          accessibilityRole="button"
         >
-          <Text className="text-neutral-500 font-semibold">{t("home.card.apply", "Apply")}</Text>
+          <Text className="text-white font-semibold">{t("home.card.apply", "Apply")}</Text>
         </TouchableOpacity>
       );
     }

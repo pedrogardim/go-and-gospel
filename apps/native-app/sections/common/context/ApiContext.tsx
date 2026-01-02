@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 
 import { useAuthInit } from "@/auth/hooks/useAuthInit";
 import { ApiConnection, initializeApiConnection } from "@/interface/api";
@@ -22,13 +22,16 @@ export const ApiClientProvider = ({ children }: { children: React.ReactElement }
     };
     setUser(user);
     setApiConnection(connection);
-  }, []);
+  }, [setUser]);
 
   useEffect(() => {
     init();
-  }, []);
+  }, [init]);
 
   useAuthInit(apiConnection);
 
-  return <ApiContext.Provider value={{ ...apiConnection }}>{children}</ApiContext.Provider>;
+  // Memoize the context value to prevent unnecessary re-renders
+  const contextValue = useMemo(() => apiConnection, [apiConnection]);
+
+  return <ApiContext.Provider value={contextValue}>{children}</ApiContext.Provider>;
 };

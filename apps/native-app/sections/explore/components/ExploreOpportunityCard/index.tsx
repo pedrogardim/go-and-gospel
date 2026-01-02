@@ -53,11 +53,10 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
   const handleApply = useCallback(
     (e: any) => {
       e.stopPropagation();
-      if (variant === "volunteer") {
-        onApply?.(opportunity.id);
-      }
+      // Call onApply for both visitor and volunteer variants
+      onApply?.(opportunity);
     },
-    [variant, onApply, opportunity.id]
+    [onApply, opportunity]
   );
 
   const handleViewCandidates = useCallback((e: any) => {

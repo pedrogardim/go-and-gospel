@@ -105,7 +105,6 @@ export const AuthGateModal = ({
           <Button
             label={t("auth.authGate.buttons.login")}
             variant="secondary"
-            className="mt-2"
             onPress={handleLogin}
             block
           />
