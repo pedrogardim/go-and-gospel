@@ -68,6 +68,7 @@ export class OpportunityRepository extends Repository<Opportunity> {
       p_requirements: requirements ?? null,
       p_start_date: input.startDate ?? null,
       p_end_date: input.endDate ?? null,
+      p_sort_mode: input.sortMode ?? "proximity", // Pass sort mode to database
     };
 
     console.log("[OpportunityRepository] Calling RPC with params:", {

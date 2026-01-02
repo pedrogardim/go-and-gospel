@@ -40,6 +40,7 @@ const createQueryKey = (
     filters?.period,
     filters?.duration,
     filters?.showFavoritesOnly,
+    filters?.sortMode, // Include sortMode in query key for proper cache invalidation
     userSkills.sort().join(","), // Ensure consistent order for caching
     organizationId,
   ];
@@ -133,6 +134,7 @@ const fetchExploreOpportunities = async (
     duration: filters?.duration,
     startDate: dateRange?.start ?? null,
     endDate: dateRange?.end ?? null,
+    sortMode: filters?.sortMode ?? "proximity", // Pass sort mode to database
   });
 
   console.log("[useExploreOpportunities] Fetched opportunities", {
@@ -179,36 +181,31 @@ export const useExploreOpportunities = ({
         // Date range, periods etc could be double-checked here if needed
       }
 
+      // Calculate match scores for volunteers
       if (userType === UserType.Volunteer) {
         processedData = data.map((opp) => ({
           ...opp,
           matchScore: calculateMatchScore(opp),
         }));
+      }
 
-        // Sort based on sortMode
+      // For volunteers with "proximity" sort, re-sort by match score first (since match scores
+      // are calculated client-side and database can't know user skills)
+      // For all other cases (recent, urgent, or non-volunteers), database handles sorting
+      const sortMode = filters?.sortMode || "proximity";
+      
+      if (userType === UserType.Volunteer && sortMode === "proximity") {
+        // Re-sort by match score (descending), then by distance (ascending)
+        // Database already sorted by distance, but we need to prioritize match score
         processedData.sort((a, b) => {
-          // 1. Sort by sortMode
-          if (filters?.sortMode === "recent") {
-            const dateA = new Date(a.created_at || 0).getTime();
-            const dateB = new Date(b.created_at || 0).getTime();
-            return dateB - dateA; // Newest first
-          }
-
-          if (filters?.sortMode === "urgent") {
-            // Assuming urgent logic (e.g. start_date soon or explicit urgent flag)
-            // For now, let's say "start_date" soonest
-            const dateA = new Date(a.start_date || a.created_at || 0).getTime();
-            const dateB = new Date(b.start_date || b.created_at || 0).getTime();
-            return dateA - dateB;
-          }
-
-          // Default: "proximity" or "relevant"
-          // Mix of matchScore and distance
           const scoreA = a.matchScore || 0;
           const scoreB = b.matchScore || 0;
 
-          if (scoreA !== scoreB) return scoreB - scoreA;
-          return (a.distance || 999) - (b.distance || 999);
+          if (scoreA !== scoreB) {
+            return scoreB - scoreA; // Higher match score first
+          }
+          // If match scores are equal, keep database order (distance, then created_at)
+          return 0;
         });
       }
 
