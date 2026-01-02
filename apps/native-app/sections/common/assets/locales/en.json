@@ -509,13 +509,58 @@
         "notFound": "Opportunity not found"
       },
       "explore": {
+        "viewMode": {
+          "list": "List",
+          "map": "Map"
+        },
+        "sort": {
+          "title": "Sort by",
+          "proximity": {
+            "label": "Nearest to me",
+            "description": "Based on your location"
+          },
+          "recent": {
+            "label": "Recent",
+            "description": "New opportunities first"
+          },
+          "urgent": {
+            "label": "Most Urgent",
+            "description": "Start date soon"
+          }
+        },
         "filters": {
           "title": "Filters",
           "interests": "Interests",
           "ministryType": "Ministry type",
           "selected": "{interests} selected",
           "distance": "Distance",
-          "unlimited": "Unlimited"
+          "unlimited": "Unlimited",
+          "apply": "Apply Filters",
+          "clear": "Clear",
+          "date": "Date",
+          "period": "Time of day",
+          "requirements": "Requirements",
+          "favoritesOnly": "Favorites only",
+          "favoritesOnlyDescription": "Show only saved opportunities",
+          "datePresets": {
+            "today": "Today",
+            "thisWeek": "This week",
+            "next7Days": "Next 7 days",
+            "next30Days": "Next 30 days",
+            "any": "Any date"
+          },
+          "periods": {
+            "morning": "Morning",
+            "afternoon": "Afternoon",
+            "evening": "Evening"
+          },
+          "distanceOptions": {
+            "5km": "5 km",
+            "10km": "10 km",
+            "25km": "25 km",
+            "50km": "50 km",
+            "100km": "100 km"
+          }
         }
       },
       "list": {

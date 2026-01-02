@@ -508,13 +508,58 @@
         "notFound": "Oportunidade não encontrada"
       },
       "explore": {
+        "viewMode": {
+          "list": "Lista",
+          "map": "Mapa"
+        },
+        "sort": {
+          "title": "Ordenar por",
+          "proximity": {
+            "label": "Próximas de mim",
+            "description": "Baseado na sua localização"
+          },
+          "recent": {
+            "label": "Recentes",
+            "description": "Novas oportunidades primeiro"
+          },
+          "urgent": {
+            "label": "Mais Urgentes",
+            "description": "Data de início próxima"
+          }
+        },
         "filters": {
           "title": "Filtros",
           "interests": "Interesses",
           "ministryType": "Tipo de ministério",
           "selected": "{interests} selecionados",
           "distance": "Distância",
-          "unlimited": "Ilimitado"
+          "unlimited": "Ilimitado",
+          "apply": "Aplicar Filtros",
+          "clear": "Limpar",
+          "date": "Data",
+          "period": "Período do dia",
+          "requirements": "Requisitos",
+          "favoritesOnly": "Apenas favoritos",
+          "favoritesOnlyDescription": "Mostrar apenas oportunidades salvas",
+          "datePresets": {
+            "today": "Hoje",
+            "thisWeek": "Esta semana",
+            "next7Days": "Próximos 7 dias",
+            "next30Days": "Próximos 30 dias",
+            "any": "Qualquer data"
+          },
+          "periods": {
+            "morning": "Manhã",
+            "afternoon": "Tarde",
+            "evening": "Noite"
+          },
+          "distanceOptions": {
+            "5km": "5 km",
+            "10km": "10 km",
+            "25km": "25 km",
+            "50km": "50 km",
+            "100km": "100 km"
+          }
         }
       },
       "list": {
