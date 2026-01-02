@@ -21,4 +21,5 @@ export interface ExploreFiltersInput {
   duration?: number | null;
   startDate?: Date | null;
   endDate?: Date | null;
+  sortMode?: "proximity" | "recent" | "urgent"; // Sort mode for database sorting
 }
