@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { View, TextInput, InputModeOptions, Platform, TextInputProps } from "react-native";
 import { Control, useController } from "react-hook-form";
 import clsx from "clsx";
@@ -44,6 +44,7 @@ const Input: React.FC<InputProps> = ({
   control,
   style,
   className,
+  inputMode,
   ...props
 }) => {
   const [textInputHeight, setTextInputHeight] = useState(0);
@@ -84,76 +85,84 @@ const Input: React.FC<InputProps> = ({
     onBlur && onBlur();
   };
 
-  const labelClasses = clsx("text-xs mb-1 font-medium", {
-    "text-gray-500": !error && !valid,
-    "text-green-600": valid,
-    "text-red-500": error,
-  });
-
-  const containerClasses = clsx(
-    // Base styles
-    "flex-row items-center border",
-
-    // Border styles
-    // {
-    //   border: !isFocused,
-    //   "border-2": isFocused,
-    // },
-
-    // Border colors
-    {
-      "border-gray-200": disabled && !error,
-      "border-gray-400": !disabled && !error && !valid && !isFocused,
-      "border-primary": isFocused && !valid && !error,
-      "border-green-600": valid && !error,
-      "border-red-500": error,
-    },
-
-    // Background colors
-    {
-      "bg-gray-200": disabled,
-      "bg-white": !disabled,
-    },
-
-    // Textarea specific styles
-    {
-      "h-28 items-start max-h-32 rounded-xl": type === "textarea",
-      "rounded-xl": type !== "textarea",
-    },
-
-    // Shadow
-    {
-      "shadow-sm": isFocused && !error,
-    }
+  const labelClasses = useMemo(
+    () =>
+      clsx("text-xs mb-1 font-medium", {
+        "text-gray-500": !error && !valid,
+        "text-green-600": valid,
+        "text-red-500": error,
+      }),
+    [error, valid]
   );
 
-  const inputClasses = clsx(
-    // Base styles
-    "font-medium py-3 px-4 w-full",
+  const containerClasses = useMemo(
+    () =>
+      clsx(
+        // Base styles
+        "flex-row items-center border",
 
-    // Icon padding
-    {
-      "pl-10": icon,
-    },
+        // Border colors
+        {
+          "border-gray-200": disabled && !error,
+          "border-gray-400": !disabled && !error && !valid && !isFocused,
+          "border-primary": isFocused && !valid && !error,
+          "border-green-600": valid && !error,
+          "border-red-500": error,
+        },
 
-    // Text colors
-    {
-      "text-gray-900": !disabled && !error && !valid,
-      "text-gray-500": disabled,
-      "text-green-600": valid,
-      "text-red-600": error,
-    },
+        // Background colors
+        {
+          "bg-gray-200": disabled,
+          "bg-white": !disabled,
+        },
 
-    // Textarea specific
-    {
-      "h-full": type === "textarea",
-    }
+        // Textarea specific styles
+        {
+          "h-28 items-start max-h-32 rounded-xl": type === "textarea",
+          "rounded-xl": type !== "textarea",
+        }
+      ),
+    [disabled, error, valid, isFocused, type]
   );
 
-  const helperTextClasses = clsx("mt-1 text-xs", {
-    "text-gray-500": !error,
-    "text-red-500": error,
-  });
+  const inputClasses = useMemo(
+    () =>
+      clsx(
+        // Base styles
+        "font-medium py-3 px-4 w-full",
+
+        // Icon padding
+        {
+          "pl-10": icon,
+        },
+
+        // Text colors
+        {
+          "text-gray-900": !disabled && !error && !valid,
+          "text-gray-500": disabled,
+          "text-green-600": valid,
+          "text-red-600": error,
+        },
+
+        // Textarea specific
+        {
+          "h-full": type === "textarea",
+        }
+      ),
+    [icon, disabled, error, valid, type]
+  );
+
+  const helperTextClasses = useMemo(
+    () =>
+      clsx("mt-1 text-xs", {
+        "text-gray-500": !error,
+        "text-red-500": error,
+      }),
+    [error]
+  );
+
+  // Determine inputMode for iOS
+  const finalInputMode = inputMode || (type === "textarea" ? "text" : undefined);
 
   return (
     <View style={style} className={className}>
@@ -164,7 +173,7 @@ const Input: React.FC<InputProps> = ({
         <TextInput
           className={inputClasses}
           onChangeText={onChangeText}
-          value={`${field.value}`}
+          value={field.value != null ? String(field.value) : ""}
           multiline={type === "textarea"}
           numberOfLines={type === "textarea" ? 4 : undefined}
           placeholderTextColor="#9CA3AF"
@@ -172,6 +181,15 @@ const Input: React.FC<InputProps> = ({
           autoCorrect={false}
           spellCheck={false}
           editable={!disabled}
+          // iOS keyboard configuration
+          {...(finalInputMode ? { inputMode: finalInputMode } : {})}
+          {...(type === "textarea" ? { textContentType: undefined } : {})}
+          blurOnSubmit={type !== "textarea"}
+          returnKeyType={type === "textarea" ? "default" : "done"}
+          // Prevent iOS keyboard session errors
+          keyboardAppearance="default"
+          enablesReturnKeyAutomatically={false}
+          clearButtonMode="never"
           onLayout={(event) => {
             if (textInputHeight === 0) {
               setTextInputHeight(event.nativeEvent.layout.height);
@@ -179,12 +197,14 @@ const Input: React.FC<InputProps> = ({
             onLayout && onLayout();
           }}
           onContentSizeChange={(event) => {
-            setTextInputHeight(event.nativeEvent.contentSize.height);
+            if (type === "textarea") {
+              setTextInputHeight(event.nativeEvent.contentSize.height);
+            }
           }}
           style={
             // Android textarea height workaround
             Platform.OS === "android" && type === "textarea"
-              ? { height: textInputHeight }
+              ? { height: textInputHeight || 112 }
               : undefined
           }
           onFocus={handleFocus}

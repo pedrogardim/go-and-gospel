@@ -7,7 +7,7 @@ export interface ExploreOpportunityCardProps {
   variant: OpportunityVariant;
   matchScore?: number;
   onFavorite?: (opportunityId: string) => void;
-  onApply?: (opportunityId: string) => void;
+  onApply?: (opportunity: Opportunity) => void;
   onToggleActive?: (opportunityId: string, currentActive: boolean) => void;
   isFavorited?: boolean;
   applicantsCount?: number;
