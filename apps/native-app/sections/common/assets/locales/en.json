@@ -636,6 +636,17 @@
         "send": "Send"
       }
     },
+    "candidates": {
+      "pipeline": {
+        "novos": "Novos",
+        "conversando": "Conversando",
+        "aprovados": "Aprovados",
+        "concluidos": "Concluídos"
+      },
+      "candidate": "candidato",
+      "candidates": "candidatos",
+      "empty": "No candidates in this stage"
+    },
     "connections": {
       "submission": {
         "title": "Do you want to join {name}?",
@@ -790,7 +801,9 @@
     "screen": {
       "home": "Home",
       "explore": "Explore",
-      "applications": "Conversations",
+      "applications": "Applications",
+      "conversations": "Conversations",
+      "candidates": "Candidates",
       "profile": "Profile",
       "opportunities": "Opportunities"
     },

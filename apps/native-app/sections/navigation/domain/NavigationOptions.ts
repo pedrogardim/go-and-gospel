@@ -1,34 +1,102 @@
-import { UserType } from "@/user/domain/User";
+import { UserVariant } from "@/user/application/useUserVariant";
 
-export const navigationOptions = [
-  {
-    title: "screen.home",
-    url: "/index" as const,
-    icon: "home-outline",
-    activeIcon: "home",
-    key: "index",
-  },
-  {
-    title: "screen.applications", // "Conversas"
-    url: "/applications" as const,
-    icon: "chatbubbles-outline",
-    activeIcon: "chatbubbles",
-    key: "applications",
-  },
-  {
-    title: "screen.opportunities",
-    url: "/opportunities" as const,
-    icon: "briefcase-outline",
-    activeIcon: "briefcase",
-    key: "opportunities",
-  },
-  {
-    title: "screen.profile",
-    url: "/my-profile" as const,
-    icon: "person-outline",
-    activeIcon: "person",
-    key: "profile",
-  },
-] as const;
+export type NavigationOption = {
+  title: string;
+  url: string;
+  icon: string;
+  activeIcon: string;
+  key: string;
+};
 
-export type NavigationOption = (typeof navigationOptions)[number];
+export const getNavigationOptions = (userType: UserVariant): NavigationOption[] => {
+  if (userType === "volunteer") {
+    return [
+      {
+        title: "screen.explore",
+        url: "/index",
+        icon: "compass-outline",
+        activeIcon: "compass",
+        key: "explore",
+      },
+      {
+        title: "screen.applications",
+        url: "/applications",
+        icon: "document-text-outline",
+        activeIcon: "document-text",
+        key: "applications",
+      },
+      {
+        title: "screen.conversations",
+        url: "/conversations",
+        icon: "chatbubbles-outline",
+        activeIcon: "chatbubbles",
+        key: "conversations",
+      },
+      {
+        title: "screen.profile",
+        url: "/my-profile",
+        icon: "person-outline",
+        activeIcon: "person",
+        key: "profile",
+      },
+    ];
+  }
+
+  if (userType === "organization") {
+    return [
+      {
+        title: "screen.opportunities",
+        url: "/index",
+        icon: "briefcase-outline",
+        activeIcon: "briefcase",
+        key: "opportunities",
+      },
+      {
+        title: "screen.candidates",
+        url: "/candidates",
+        icon: "people-outline",
+        activeIcon: "people",
+        key: "candidates",
+      },
+      {
+        title: "screen.profile",
+        url: "/my-profile",
+        icon: "person-outline",
+        activeIcon: "person",
+        key: "profile",
+      },
+    ];
+  }
+
+  // Visitor - same as volunteer but with auth guard (handled in _layout.tsx)
+  return [
+    {
+      title: "screen.explore",
+      url: "/index",
+      icon: "compass-outline",
+      activeIcon: "compass",
+      key: "explore",
+    },
+    {
+      title: "screen.applications",
+      url: "/applications",
+      icon: "document-text-outline",
+      activeIcon: "document-text",
+      key: "applications",
+    },
+    {
+      title: "screen.conversations",
+      url: "/conversations",
+      icon: "chatbubbles-outline",
+      activeIcon: "chatbubbles",
+      key: "conversations",
+    },
+    {
+      title: "screen.profile",
+      url: "/my-profile",
+      icon: "person-outline",
+      activeIcon: "person",
+      key: "profile",
+    },
+  ];
+};
