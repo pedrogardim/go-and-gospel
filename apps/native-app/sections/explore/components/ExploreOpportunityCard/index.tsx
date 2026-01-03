@@ -16,6 +16,7 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
   applicantsCount = 0,
   newApplicantsCount = 0,
   onToggleActive,
+  userApplication,
   className = "",
 }) => {
   const router = useRouter();
@@ -93,6 +94,7 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
         isFavorited={favorite}
         onFavorite={handleFavorite}
         onApply={handleApply}
+        userApplication={userApplication}
         className={className}
       />
     );
