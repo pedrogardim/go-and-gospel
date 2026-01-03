@@ -4,6 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Text } from "@/components";
 import { useTranslation } from "react-i18next";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
+import { Application } from "@/application/domain/Application";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { CardImage } from "./CardImage";
 import { OrganizationHeader } from "./OrganizationHeader";
@@ -22,6 +23,7 @@ interface VolunteerCardProps {
   isFavorited?: boolean;
   onFavorite?: (e: any) => void;
   onApply?: (e: any) => void;
+  userApplication?: Application | null;
   className?: string;
 }
 
@@ -36,6 +38,7 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
     isFavorited = false,
     onFavorite,
     onApply,
+    userApplication,
     className = "",
   }) => {
     const { t } = useTranslation();
@@ -136,6 +139,7 @@ export const VolunteerCard = React.memo<VolunteerCardProps>(
               onApply={onApply}
               onFavorite={isVolunteer ? onFavorite : undefined}
               isFavorited={isVolunteer ? isFavorited : undefined}
+              userApplication={isVolunteer ? userApplication : undefined}
             />
           </View>
         </View>

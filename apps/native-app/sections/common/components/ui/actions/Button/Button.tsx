@@ -106,7 +106,7 @@ const Button: React.FC<ButtonProps> = ({
     className
   );
 
-  const iconClasses = clsx("text-xl", {
+  const iconClasses = clsx(size === "small" ? "text-base" : "text-xl", {
     "text-white":
       variant === "primary" ||
       variant === "success" ||

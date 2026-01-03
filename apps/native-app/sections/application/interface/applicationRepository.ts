@@ -103,6 +103,36 @@ export class ApplicationRepository extends Repository<Application> {
     return data as unknown as Application | null;
   };
 
+  getUserApplicationsForOpportunities = async (
+    userId: string,
+    opportunityIds: string[]
+  ): Promise<Record<string, Application | null>> => {
+    if (opportunityIds.length === 0) return {};
+
+    const { data, error } = await this.client
+      .from<string, Application>(this.tableName)
+      .select("*")
+      .eq("user_id", userId)
+      .in("opportunity_id", opportunityIds)
+      .neq("status", ApplicationStatus.Denied);
+
+    if (error) throw error;
+
+    // Create map of opportunity_id -> Application
+    const applicationsMap: Record<string, Application | null> = {};
+    opportunityIds.forEach((id) => {
+      applicationsMap[id] = null;
+    });
+
+    data?.forEach((application: Application) => {
+      if (application.opportunity_id) {
+        applicationsMap[application.opportunity_id] = application;
+      }
+    });
+
+    return applicationsMap;
+  };
+
   getCountsByOpportunityIds = async (opportunityIds: string[]): Promise<Record<string, number>> => {
     if (opportunityIds.length === 0) return {};
 
