@@ -24,9 +24,17 @@ export function CustomTabBar({
       }}
     >
       <View className="flex-row justify-around items-center pt-3">
-        {state.routes.map((route, index) => {
-          const { options } = descriptors[route.key];
-          const isFocused = state.index === index;
+        {state.routes
+          .filter((route) => {
+            // Only show routes that have a title (visible routes have titles, hidden ones don't)
+            const { options } = descriptors[route.key];
+            return options.title && options.title.length > 0;
+          })
+          .map((route) => {
+            const { options } = descriptors[route.key];
+            // Find the actual index in the original routes array for focus state
+            const originalIndex = state.routes.findIndex((r) => r.key === route.key);
+            const isFocused = state.index === originalIndex;
 
           const onPress = () => {
             const event = navigation.emit({
