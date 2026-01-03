@@ -635,6 +635,17 @@
         "send": "Enviar"
       }
     },
+    "candidates": {
+      "pipeline": {
+        "novos": "Nuevos",
+        "conversando": "Conversando",
+        "aprovados": "Aprobados",
+        "concluidos": "Concluidos"
+      },
+      "candidate": "candidato",
+      "candidates": "candidatos",
+      "empty": "No hay candidatos en esta etapa"
+    },
     "maps": {
       "picker": {
         "helper": "Busca la ubicación de tu misión",
@@ -735,7 +746,9 @@
     "screen": {
       "home": "Inicio",
       "explore": "Explorar",
-      "applications": "Conversaciones",
+      "applications": "Candidaturas",
+      "conversations": "Conversaciones",
+      "candidates": "Candidatos",
       "profile": "Perfil",
       "opportunities": "Oportunidades"
     },

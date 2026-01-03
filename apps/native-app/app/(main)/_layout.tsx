@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { TabBarIcon } from "@/components/navigation/TabBarIcon";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useModal } from "@/auth/context/modalContext";
-import { navigationOptions } from "@/navigation/domain/NavigationOptions";
+import { getNavigationOptions } from "@/navigation/domain/NavigationOptions";
 import { CustomTabBar } from "@/navigation/components/CustomTabBar";
 import { UserType } from "@/user/domain/User";
 import { Href } from "expo-router";
@@ -17,6 +17,7 @@ export default function TabLayout() {
   const router = useRouter();
   const { openModal } = useModal();
   const variant = useUserVariant();
+  const navigationOptions = getNavigationOptions(variant);
 
   const handleNavigation = async (route: string) => {
     // Si es visitor y intenta navegar a una ruta que no sea index, mostrar modal y no navegar
@@ -27,6 +28,24 @@ export default function TabLayout() {
     router.push(`/(main)${route}` as Href);
   };
 
+  // Map URL paths to route names (Expo Router file-based routing)
+  const urlToRouteName = (url: string): string => {
+    return url.replace("/", "");
+  };
+
+  // Get all route names that should be visible in tab bar
+  const visibleRoutes = new Set(navigationOptions.map((opt) => urlToRouteName(opt.url)));
+
+  // All possible routes in (main) directory - must match file names exactly
+  const allRoutes = [
+    "index",
+    "applications",
+    "conversations",
+    "opportunities",
+    "candidates",
+    "my-profile",
+  ];
+
   return (
     <Tabs
       tabBar={(props) => <CustomTabBar {...props} />}
@@ -34,27 +53,37 @@ export default function TabLayout() {
         headerShown: false,
       }}
     >
-      {navigationOptions.map((option) => (
-        <Tabs.Screen
-          key={option.key}
-          name={option.url.replace("/", "")}
-          options={{
-            title: t(option.title),
-            tabBarButton: (props) => (
-              <TouchableOpacity
-                {...props}
-                onPress={() => handleNavigation(option.url)}
-              />
-            ),
-            tabBarIcon: ({ color, focused }) => (
-              <TabBarIcon
-                name={(focused ? option.activeIcon : option.icon) as any}
-                color={color}
-              />
-            ),
-          }}
-        />
-      ))}
+      {allRoutes.map((routeName) => {
+        const option = navigationOptions.find((opt) => urlToRouteName(opt.url) === routeName);
+        const isVisible = visibleRoutes.has(routeName);
+
+        return (
+          <Tabs.Screen
+            key={routeName}
+            name={routeName}
+            options={{
+              title: option ? t(option.title) : "",
+              tabBarButton: isVisible
+                ? (props) => (
+                    <TouchableOpacity
+                      {...props}
+                      onPress={() => handleNavigation(`/${routeName}`)}
+                    />
+                  )
+                : () => null, // Hide tab if not in navigation options
+              tabBarIcon:
+                isVisible && option
+                  ? ({ color, focused }) => (
+                      <TabBarIcon
+                        name={(focused ? option.activeIcon : option.icon) as any}
+                        color={color}
+                      />
+                    )
+                  : () => null,
+            }}
+          />
+        );
+      })}
     </Tabs>
   );
 }
