@@ -1,4 +1,5 @@
 import { Opportunity } from "@/opportunity/domain/Opportunity";
+import { Application } from "@/application/domain/Application";
 
 export type OpportunityVariant = "visitor" | "volunteer" | "organization";
 
@@ -12,5 +13,6 @@ export interface ExploreOpportunityCardProps {
   isFavorited?: boolean;
   applicantsCount?: number;
   newApplicantsCount?: number;
+  userApplication?: Application | null;
   className?: string;
 }

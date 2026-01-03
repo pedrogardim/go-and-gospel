@@ -54,7 +54,7 @@ export class Repository<T> {
       .select("*")
       .single();
 
-    if (error) throw error.code as RepositoryError;
+    if (error) throw error;
 
     return data as T;
   };

@@ -59,14 +59,49 @@ const Button: React.FC<ButtonProps> = ({
     {
       // Link variant - minimal padding
       "px-0 py-2": variant === "link",
-      // Small size
-      "px-6 py-2": size === "small" && (!icon || !label) && variant !== "link",
-      "pl-6 pr-5 py-2": size === "small" && icon && label && variant !== "link",
-      // Medium size
+      // Small size - reduce padding for secondary to compensate for border
+      "px-6 py-1.5":
+        size === "small" &&
+        (!icon || !label) &&
+        variant !== "link" &&
+        variant === "secondary" &&
+        !disabled,
+      "pl-6 pr-5 py-1.5":
+        size === "small" &&
+        icon &&
+        label &&
+        variant !== "link" &&
+        variant === "secondary" &&
+        !disabled,
+      "px-6 py-2":
+        size === "small" && (!icon || !label) && variant !== "link" && variant !== "secondary",
+      "pl-6 pr-5 py-2":
+        size === "small" && icon && label && variant !== "link" && variant !== "secondary",
+      // Medium size - reduce padding for secondary to compensate for border
+      "px-9 py-2":
+        (size === "medium" || size === "large") &&
+        (!icon || !label) &&
+        variant !== "link" &&
+        variant === "secondary" &&
+        !disabled,
+      "pl-9 pr-7 py-2":
+        (size === "medium" || size === "large") &&
+        icon &&
+        label &&
+        variant !== "link" &&
+        variant === "secondary" &&
+        !disabled,
       "px-9 py-3":
-        (size === "medium" || size === "large") && (!icon || !label) && variant !== "link",
+        (size === "medium" || size === "large") &&
+        (!icon || !label) &&
+        variant !== "link" &&
+        variant !== "secondary",
       "pl-9 pr-7 py-3":
-        (size === "medium" || size === "large") && icon && label && variant !== "link",
+        (size === "medium" || size === "large") &&
+        icon &&
+        label &&
+        variant !== "link" &&
+        variant !== "secondary",
     },
 
     // Background colors - enabled state
@@ -106,7 +141,7 @@ const Button: React.FC<ButtonProps> = ({
     className
   );
 
-  const iconClasses = clsx("text-xl", {
+  const iconClasses = clsx(size === "small" ? "text-base" : "text-xl", {
     "text-white":
       variant === "primary" ||
       variant === "success" ||
