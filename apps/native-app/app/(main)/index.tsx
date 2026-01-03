@@ -13,6 +13,7 @@ import { useExploreOpportunities } from "@/explore/application/useExploreOpportu
 import { useExploreFilters } from "@/explore/application/useExploreFilters";
 import { useHomeMetrics } from "@/home/application/useHomeMetrics";
 import { useOpportunityApplicationsCount } from "@/application/application/useOpportunityApplicationsCount";
+import { useUserApplicationsMap } from "@/application/application/useUserApplicationsMap";
 import { useToggleOpportunityActive } from "@/opportunity/application/useToggleOpportunityActive";
 import { useModal } from "@/auth/context/modalContext";
 
@@ -89,6 +90,12 @@ export default function Index() {
   const { data: applicantsCounts } = useOpportunityApplicationsCount(
     variant === "organization" ? opportunityIds : []
   );
+  
+  // Volunteer-specific hooks: batch fetch user applications for cards
+  const { data: userApplicationsMap } = useUserApplicationsMap(
+    variant === "volunteer" ? opportunityIds : []
+  );
+  
   const toggleActiveMutation = useToggleOpportunityActive();
 
   // Handlers
@@ -182,9 +189,10 @@ export default function Index() {
         onToggleActive={handleToggleActive}
         applicantsCount={applicantsCounts?.[item.id] || 0}
         newApplicantsCount={0}
+        userApplication={userApplicationsMap?.[item.id] || null}
       />
     ),
-    [variant, handleFavorite, handleApply, handleToggleActive, applicantsCounts]
+    [variant, handleFavorite, handleApply, handleToggleActive, applicantsCounts, userApplicationsMap]
   );
 
   // Fixed Header (DNS Layout)

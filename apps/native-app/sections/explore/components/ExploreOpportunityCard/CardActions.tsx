@@ -1,8 +1,10 @@
 import React from "react";
 import { TouchableOpacity, View } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { Text } from "@/components";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "expo-router";
+import { Button, Text } from "@/components";
+import { Application, ApplicationStatus } from "@/application/domain/Application";
 
 interface CardActionsProps {
   variant: "visitor" | "volunteer" | "organization";
@@ -13,6 +15,7 @@ interface CardActionsProps {
   onToggleActive?: (e: any) => void;
   isFavorited?: boolean;
   isActive?: boolean;
+  userApplication?: Application | null;
 }
 
 export const CardActions = React.memo<CardActionsProps>(
@@ -25,33 +28,94 @@ export const CardActions = React.memo<CardActionsProps>(
     onToggleActive,
     isFavorited = false,
     isActive = true,
+    userApplication,
   }) => {
     const { t } = useTranslation();
+    const router = useRouter();
+
+    // Determine application button state for volunteer variant
+    const getApplicationButton = () => {
+      if (!userApplication) {
+        return {
+          label: t("home.card.apply", "Apply"),
+          icon: "handshake" as const,
+          variant: "primary" as const,
+          onPress: () => {
+            // onApply receives event but Button's onPress doesn't
+            onApply?.({ stopPropagation: () => {} } as any);
+          },
+          disabled: false,
+        };
+      }
+
+      if (userApplication.status === ApplicationStatus.Pending) {
+        return {
+          label: t("opportunity.details.actions.applicationPending", "Candidatura Pendente"),
+          icon: "clock-outline" as const,
+          variant: "secondary" as const,
+          onPress: () => {
+            // Navigate to opportunity details when clicked
+            router.push(`/opportunity/${userApplication.opportunity_id}`);
+          },
+          disabled: false,
+        };
+      }
+
+      if (userApplication.status === ApplicationStatus.Approved) {
+        return {
+          label: t("opportunity.details.actions.applicationApproved", "Você Foi Aprovado!"),
+          icon: "check-circle" as const,
+          variant: "success" as const,
+          onPress: () => {
+            // Navigate to application detail
+            router.push(`/applications/${userApplication.id}`);
+          },
+          disabled: false,
+        };
+      }
+
+      return {
+        label: t("home.card.apply", "Apply"),
+        icon: "handshake" as const,
+        variant: "primary" as const,
+        onPress: () => {
+          // onApply receives event but Button's onPress doesn't
+          onApply?.({ stopPropagation: () => {} } as any);
+        },
+        disabled: false,
+      };
+    };
 
     if (variant === "visitor") {
       return (
-        <TouchableOpacity
-          onPress={onApply}
-          className="bg-secondary py-2 rounded-full items-center"
-          accessibilityLabel={t("home.card.signupToApply", "Sign up to apply")}
-          accessibilityRole="button"
-        >
-          <Text className="text-white font-semibold">{t("home.card.apply", "Apply")}</Text>
-        </TouchableOpacity>
+        <Button
+          label={t("home.card.apply", "Apply")}
+          variant="primary"
+          size="small"
+          onPress={() => {
+            // onApply receives event but Button's onPress doesn't
+            onApply?.({ stopPropagation: () => {} } as any);
+          }}
+          block
+        />
       );
     }
 
     if (variant === "volunteer") {
+      const applicationButton = getApplicationButton();
+
       return (
         <View className="flex-row gap-2">
-          <TouchableOpacity
-            onPress={onApply}
-            className="flex-1 bg-secondary py-2 rounded-full items-center"
-            accessibilityLabel={t("home.card.apply", "Apply")}
-            accessibilityRole="button"
-          >
-            <Text className="text-white font-semibold">{t("home.card.apply", "Apply")}</Text>
-          </TouchableOpacity>
+          <Button
+            label={applicationButton.label}
+            icon={applicationButton.icon}
+            variant={applicationButton.variant}
+            size="small"
+            onPress={applicationButton.onPress}
+            disabled={applicationButton.disabled}
+            className="flex-1"
+            block
+          />
 
           <TouchableOpacity
             onPress={onFavorite}
