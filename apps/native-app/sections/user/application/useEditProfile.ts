@@ -23,12 +23,16 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
   // - Picture is optional (user might already have one)
   // - Bio is optional (user might not want to change it)
   // - Interests can be any number (user might want to remove some)
+  // TagCloud returns strings, so we accept strings and convert to numbers
   const editProfilingSchema = profilingSchema
     .omit({ picture: true, bio: true, interests: true })
     .extend({
       picture: z.string().optional().or(z.literal("")),
       bio: z.string().optional(), // Make bio optional for edit mode
-      interests: z.array(z.number()).optional(), // Make interests optional for edit mode
+      interests: z
+        .array(z.union([z.string(), z.number()])) // Accept both strings and numbers from TagCloud
+        .optional()
+        .transform((val) => (val ? val.map((v) => (typeof v === "string" ? parseInt(v, 10) : v)) : [])), // Convert strings to numbers
     });
 
   type EditProfilingFields = z.infer<typeof editProfilingSchema>;
