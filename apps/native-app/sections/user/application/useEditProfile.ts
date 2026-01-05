@@ -20,12 +20,19 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
   const { name, description, images, interests, type } = profile as UserProfile;
 
   // Create a schema where picture is optional for edit mode (user might already have one)
-  // If picture exists, it must be at least 64 chars (base64/URL), but empty is also allowed
+  // Accepts: empty string, valid URLs (http/https), or base64 strings (>= 64 chars)
   const editProfilingSchema = profilingSchema.omit({ picture: true }).extend({
     picture: z
       .string()
       .refine(
-        (val) => !val || val === "" || val.length >= 64,
+        (val) => {
+          if (!val || val === "") return true; // Empty is allowed
+          // Check if it's a valid URL (http/https)
+          if (val.startsWith("http://") || val.startsWith("https://")) return true;
+          // Check if it's a base64 string (data:image or long base64)
+          if (val.startsWith("data:image") || val.length >= 64) return true;
+          return false;
+        },
         "Image must be a valid URL or base64 string"
       ),
   });
