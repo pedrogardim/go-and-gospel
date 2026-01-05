@@ -171,7 +171,7 @@ const ParticipationsSection = ({ t }: { t: any }) => {
       <Text className="font-bold text-base mb-3">{t("user.profile.sections.participations")}</Text>
       {participations.length === 0 ? (
         <View className="items-center py-8">
-          <Icon name="clipboard-text-outline" size={48} className="text-neutral-300 mb-2" />
+          <Icon name="clipboard-text-outline" className="text-neutral-300 mb-2 text-5xl" />
           <Text className="text-neutral-500 font-semibold text-center">
             {t("user.profile.empty.noParticipations")}
           </Text>
@@ -276,7 +276,7 @@ const ProfileSkeleton = () => {
       {/* Profile Options Skeleton */}
       <View className="bg-white px-4 py-2">
         <View className="space-y-3">
-          {[1, 2, 3, 4].map((i) => (
+          {[1, 2, 3, 4].map((i: number) => (
             <View key={i} className="flex-row items-center py-2">
               <View className="h-6 w-6 rounded mr-3 overflow-hidden">
                 <Skeleton />
