@@ -78,7 +78,15 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     };
 
     // Only update photo if a new valid picture is provided
-    if (data.picture && data.picture.length >= 64) {
+    // Accept URLs (http/https), data:image URLs, or base64 strings (>= 64 chars)
+    if (
+      data.picture &&
+      data.picture.length > 0 &&
+      (data.picture.startsWith("http://") ||
+        data.picture.startsWith("https://") ||
+        data.picture.startsWith("data:image") ||
+        data.picture.length >= 64)
+    ) {
       updateData.photo_url = data.picture;
     }
 
