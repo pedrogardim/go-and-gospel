@@ -9,18 +9,23 @@ export class ProfileOrganizationRepository extends Repository<ProfileOrganizatio
 
   getByUserId = async (userId: string): Promise<ProfileOrganization | null> => {
     const { data, error } = await this.client
-      .from<string, ProfileOrganization>(this.tableName)
-      .select(
-        `
-        *,
-        lat:ST_Y(location_geography::geometry),
-        long:ST_X(location_geography::geometry)
-        `
-      )
+      .from<string, any>(this.tableName)
+      .select("*")
       .eq("user_id", userId)
       .single();
 
     if (error) return null;
+    
+    // Compute lat/long from location_geography if it exists
+    // location_geography is in WKT format: POINT(longitude latitude)
+    if (data?.location_geography) {
+      const match = data.location_geography.match(/POINT\(([^ ]+) ([^ ]+)\)/);
+      if (match) {
+        data.long = parseFloat(match[1]); // longitude is first in WKT
+        data.lat = parseFloat(match[2]);   // latitude is second in WKT
+      }
+    }
+    
     return data as ProfileOrganization;
   };
 
