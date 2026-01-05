@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import colors from "tailwindcss/colors";
 
-import { Button, Collapsable, Container, ImagePicker, Input, TagCloud } from "@/components";
+import { Button, Collapsable, ImagePicker, Input, TagCloud } from "@/components";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useEditProfile } from "@/user/application/useEditProfile";
 import { Control } from "react-hook-form";
@@ -31,29 +31,27 @@ export const EditVolunteerProfile = ({ onSuccess }: EditVolunteerProfileProps) =
   );
 
   return (
-    <Container showBack scroll>
-      <View className="gap-y-6" style={{ paddingBottom: bottom }}>
-        <ImagePicker icon="camera" name="picture" control={form.control} />
-        <Input label={t(`profiling.fields.name.label`)} name="name" control={form.control} />
-        <Input
-          label={t(`profiling.fields.bio.label`)}
-          name="bio"
-          type="textarea"
-          className="min-h-32"
+    <View className="gap-y-6 px-4" style={{ paddingBottom: bottom }}>
+      <ImagePicker icon="camera" name="picture" control={form.control} />
+      <Input label={t(`profiling.fields.name.label`)} name="name" control={form.control} />
+      <Input
+        label={t(`profiling.fields.bio.label`)}
+        name="bio"
+        type="textarea"
+        className="min-h-32"
+        control={form.control}
+      />
+      <Collapsable className="flex-1 mb-4">
+        <TagCloud
+          label={t(`profiling.fields.interests.label`)}
+          name="interests"
           control={form.control}
+          options={volunteerOptions}
         />
-        <Collapsable className="flex-1 mb-4">
-          <TagCloud
-            label={t(`profiling.fields.interests.label`)}
-            name="interests"
-            control={form.control}
-            options={volunteerOptions}
-          />
-        </Collapsable>
+      </Collapsable>
 
-        <Button label={t("action.save")} onPress={onSubmit} disabled={isLoading} />
-      </View>
-    </Container>
+      <Button label={t("action.save")} onPress={onSubmit} disabled={isLoading} />
+    </View>
   );
 };
 

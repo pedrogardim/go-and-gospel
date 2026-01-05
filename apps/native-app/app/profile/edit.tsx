@@ -29,7 +29,7 @@ export default function EditProfile() {
   }
 
   return (
-    <Container showBack>
+    <Container showBack scroll>
       <View className="px-4 pt-4">
         <Text className="font-bold text-3xl mb-4">{t("profiling.titles.edit")}</Text>
       </View>
