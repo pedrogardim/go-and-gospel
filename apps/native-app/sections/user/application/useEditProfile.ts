@@ -29,17 +29,15 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     .extend({
       picture: z.string().optional().or(z.literal("")),
       bio: z.string().optional(), // Make bio optional for edit mode
-      interests: z
-        .array(z.union([z.string(), z.number()])) // Accept both strings and numbers from TagCloud
-        .optional()
-        .transform((val) =>
-          val ? val.map((v) => (typeof v === "string" ? parseInt(v, 10) : v)) : []
-        ), // Convert strings to numbers
+      interests: z.array(z.union([z.string(), z.number()])).optional(), // Accept strings from TagCloud
     });
 
+  // Type for form input (before transform)
+  type EditProfilingFieldsInput = z.input<typeof editProfilingSchema>;
+  // Type for form output (after transform - but we'll handle conversion manually)
   type EditProfilingFields = z.infer<typeof editProfilingSchema>;
 
-  const form = useForm<EditProfilingFields>({
+  const form = useForm<EditProfilingFieldsInput>({
     resolver: zodResolver(editProfilingSchema),
     mode: "onBlur",
     defaultValues: {
@@ -145,16 +143,17 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       // ministryType is required by schema but not stored for volunteers
       // Use existing type or default to "ministry"
       console.log("Form submitted with data:", data);
-      // Schema transform should have already converted strings to numbers
-      // But add safety check in case transform didn't run
+      // Convert interests from strings (TagCloud) to numbers
       const interestsArray: number[] = data.interests
-        ? data.interests.map((interest) => {
-            if (typeof interest === "string") {
-              const num = parseInt(interest, 10);
-              return isNaN(num) ? 0 : num;
-            }
-            return interest;
-          })
+        ? data.interests
+            .map((interest: string | number) => {
+              if (typeof interest === "string") {
+                const num = parseInt(interest, 10);
+                return isNaN(num) ? 0 : num;
+              }
+              return interest;
+            })
+            .filter((id: number) => id > 0) // Filter out invalid IDs
         : [];
 
       console.log("Interests array to save:", interestsArray);
@@ -177,7 +176,7 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     if (!profile || !profile.user_id) return;
     // Reset form with current profile data
     // Convert interests to strings for TagCloud (it expects strings)
-    const interestsAsStrings = interests?.map((id) => id.toString()) || [];
+    const interestsAsStrings: string[] = interests?.map((id: number) => id.toString()) || [];
     form.reset({
       name: name || "",
       bio: description || "",
