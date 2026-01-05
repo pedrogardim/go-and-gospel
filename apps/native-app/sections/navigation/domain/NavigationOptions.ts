@@ -9,39 +9,6 @@ export type NavigationOption = {
 };
 
 export const getNavigationOptions = (userType: UserVariant): NavigationOption[] => {
-  if (userType === "volunteer") {
-    return [
-      {
-        title: "screen.explore",
-        url: "/index",
-        icon: "compass-outline",
-        activeIcon: "compass",
-        key: "explore",
-      },
-      {
-        title: "screen.applications",
-        url: "/applications",
-        icon: "document-text-outline",
-        activeIcon: "document-text",
-        key: "applications",
-      },
-      {
-        title: "screen.conversations",
-        url: "/conversations",
-        icon: "chatbubbles-outline",
-        activeIcon: "chatbubbles",
-        key: "conversations",
-      },
-      {
-        title: "screen.profile",
-        url: "/my-profile",
-        icon: "person-outline",
-        activeIcon: "person",
-        key: "profile",
-      },
-    ];
-  }
-
   if (userType === "organization") {
     return [
       {
@@ -53,10 +20,10 @@ export const getNavigationOptions = (userType: UserVariant): NavigationOption[] 
       },
       {
         title: "screen.candidates",
-        url: "/candidates",
+        url: "/applications",
         icon: "people-outline",
         activeIcon: "people",
-        key: "candidates",
+        key: "applications",
       },
       {
         title: "screen.profile",
@@ -83,13 +50,6 @@ export const getNavigationOptions = (userType: UserVariant): NavigationOption[] 
       icon: "document-text-outline",
       activeIcon: "document-text",
       key: "applications",
-    },
-    {
-      title: "screen.conversations",
-      url: "/conversations",
-      icon: "chatbubbles-outline",
-      activeIcon: "chatbubbles",
-      key: "conversations",
     },
     {
       title: "screen.profile",

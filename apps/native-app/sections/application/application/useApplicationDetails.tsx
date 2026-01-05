@@ -9,7 +9,7 @@ export const useApplicationDetails = (applicationId: string) => {
     queryFn: () =>
       repo?.application.getById(
         applicationId,
-        `*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name), profiles_organizations:profiles_organizations!user_id(photo_url, org_name), opportunity:opportunities(*, profiles_organizations(photo_url, org_name))`
+        `*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name), opportunity:opportunities(*, profiles_organizations:profiles_organizations!org_user_id(photo_url, org_name))`
       ),
     enabled: !!applicationId && !!repo,
   });
