@@ -15,17 +15,17 @@ export class ProfileOrganizationRepository extends Repository<ProfileOrganizatio
       .single();
 
     if (error) return null;
-    
+
     // Compute lat/long from location_geography if it exists
     // location_geography is in WKT format: POINT(longitude latitude)
     if (data?.location_geography) {
       const match = data.location_geography.match(/POINT\(([^ ]+) ([^ ]+)\)/);
       if (match) {
         data.long = parseFloat(match[1]); // longitude is first in WKT
-        data.lat = parseFloat(match[2]);   // latitude is second in WKT
+        data.lat = parseFloat(match[2]); // latitude is second in WKT
       }
     }
-    
+
     return data as ProfileOrganization;
   };
 
@@ -44,5 +44,3 @@ export class ProfileOrganizationRepository extends Repository<ProfileOrganizatio
     return data as ProfileOrganization;
   };
 }
-
-
