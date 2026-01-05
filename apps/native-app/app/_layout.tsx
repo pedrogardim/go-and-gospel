@@ -12,7 +12,21 @@ import "../global.css";
 // This is a known issue when modals are rendered in Portals outside the NavigationContainer
 // The error occurs when NativeWind (CssInterop) tries to access navigation context
 if (__DEV__) {
-  LogBox.ignoreLogs([/Couldn't find a navigation context/, /NavigationContainer/]);
+  LogBox.ignoreLogs([
+    /Couldn't find a navigation context/,
+    /NavigationContainer/,
+    /navigation context/,
+  ]);
+  
+  // Also suppress errors (not just logs)
+  const originalError = console.error;
+  console.error = (...args: any[]) => {
+    const message = args[0]?.toString() || '';
+    if (message.includes('navigation context') || message.includes('NavigationContainer')) {
+      return; // Suppress navigation context errors
+    }
+    originalError.apply(console, args);
+  };
 }
 
 // Configure Reanimated to suppress warnings from third-party libraries (like @gorhom/bottom-sheet)

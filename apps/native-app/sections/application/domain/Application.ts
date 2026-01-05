@@ -21,6 +21,8 @@ export enum ApplicationStatus {
   Pending = "pending",
   Approved = "approved",
   Denied = "denied",
+  Completed = "completed",
+  Canceled = "canceled",
 }
 
 
