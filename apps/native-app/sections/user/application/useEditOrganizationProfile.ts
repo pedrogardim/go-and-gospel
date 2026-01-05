@@ -56,7 +56,7 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       throw new Error("User not authenticated or repository not available");
     }
 
-    // Map location data if provided
+    // Map location data if provided, otherwise preserve existing location
     const location_address = data.location?.locationName || profile.location_address || null;
     
     // Prepare profile update data
@@ -81,11 +81,13 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
     if (data.location?.latitude !== undefined && data.location?.longitude !== undefined) {
       // Use WKT format: POINT(longitude latitude) for PostGIS
       profileUpdateData.location_geography = `POINT(${data.location.longitude} ${data.location.latitude})`;
+    } else if (profile.lat !== undefined && profile.long !== undefined) {
+      // If location exists in profile but not in form data, preserve existing location_geography
+      profileUpdateData.location_geography = `POINT(${profile.long} ${profile.lat})`;
     } else if (!profile.lat && !profile.long && !data.location) {
       // If no existing location and no new location provided, require location
       throw new Error("Location is required. Please select a location on the map.");
     }
-    // If location exists in profile but not in form data, keep existing location (don't update)
 
     // Update organization profile using direct client update to handle location_geography
     const { error: updateError } = await client
