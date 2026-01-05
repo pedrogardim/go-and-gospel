@@ -67,7 +67,7 @@ export default function EditProfile() {
 
   const isLoading = isOrganization ? areasLoading : skillsLoading;
 
-  if (isLoading) {
+  if (true) {
     return (
       <Container showBack>
         <EditProfileSkeleton />
@@ -118,22 +118,13 @@ export default function EditProfile() {
               )}
             />
             <Collapsable className="flex-1 mb-4">
-              {areasLoading ? (
-                <View className="py-4">
-                  <ActivityIndicator size="small" />
-                  <Text className="text-neutral-500 text-center mt-2">
-                    {t("common.loading", "Loading...")}
-                  </Text>
-                </View>
-              ) : (
-                <TagCloud
-                  label={t("onboarding.organization.info.type.label", "Organization Type")}
-                  name="organizationType"
-                  max={1}
-                  options={organizationTypeOptions}
-                  control={form.control}
-                />
-              )}
+              <TagCloud
+                label={t("onboarding.organization.info.type.label", "Organization Type")}
+                name="organizationType"
+                max={1}
+                options={organizationTypeOptions}
+                control={form.control}
+              />
             </Collapsable>
             <Button label={t("action.save", "Save")} onPress={onSubmit} disabled={orgLoading} />
           </>
