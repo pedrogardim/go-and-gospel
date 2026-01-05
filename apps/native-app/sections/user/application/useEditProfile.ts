@@ -19,10 +19,14 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
 
   const { name, description, images, interests, type } = profile as UserProfile;
 
-  // Create a schema where picture is optional for edit mode (user might already have one)
-  // Accepts: empty string, any non-empty string (existing photos can be any format)
-  const editProfilingSchema = profilingSchema.omit({ picture: true }).extend({
+  // Create a schema for edit mode with relaxed requirements
+  // - Picture is optional (user might already have one)
+  // - Bio is optional (user might not want to change it)
+  // - Interests can be any number (user might want to remove some)
+  const editProfilingSchema = profilingSchema.omit({ picture: true, bio: true, interests: true }).extend({
     picture: z.string().optional().or(z.literal("")),
+    bio: z.string().optional(), // Make bio optional for edit mode
+    interests: z.array(z.number()).optional(), // Make interests optional for edit mode
   });
 
   const form = useForm<ProfilingFields>({
@@ -91,8 +95,8 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       console.error("Error deleting skill mappings:", deleteError);
     }
 
-    // Insert new mappings
-    if (data.interests.length > 0) {
+    // Insert new mappings (only if interests are provided)
+    if (data.interests && data.interests.length > 0) {
       const skillMappings = data.interests.map((skillId) => ({
         user_id: user.id,
         skill_id: skillId,
@@ -115,17 +119,24 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     },
   });
 
-  const onSubmit = form.handleSubmit((data) => {
-    // ministryType is required by schema but not stored for volunteers
-    // Use existing type or default to "ministry"
-    updateProfile({
-      name: data.name,
-      bio: data.bio,
-      picture: data.picture,
-      ministryType: data.ministryType || [type || "ministry"],
-      interests: data.interests,
-    });
-  });
+  const onSubmit = form.handleSubmit(
+    (data) => {
+      // ministryType is required by schema but not stored for volunteers
+      // Use existing type or default to "ministry"
+      console.log("Form submitted with data:", data);
+      updateProfile({
+        name: data.name,
+        bio: data.bio || description || "", // Use existing bio if not provided
+        picture: data.picture || "",
+        ministryType: data.ministryType || [type || "ministry"],
+        interests: data.interests || interests || [], // Use existing interests if not provided
+      });
+    },
+    (errors) => {
+      // Handle validation errors
+      console.error("Form validation errors:", errors);
+    }
+  );
 
   useEffect(() => {
     if (!profile || !profile.user_id) return;
