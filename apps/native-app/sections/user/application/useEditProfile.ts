@@ -23,11 +23,13 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
   // - Picture is optional (user might already have one)
   // - Bio is optional (user might not want to change it)
   // - Interests can be any number (user might want to remove some)
-  const editProfilingSchema = profilingSchema.omit({ picture: true, bio: true, interests: true }).extend({
-    picture: z.string().optional().or(z.literal("")),
-    bio: z.string().optional(), // Make bio optional for edit mode
-    interests: z.array(z.number()).optional(), // Make interests optional for edit mode
-  });
+  const editProfilingSchema = profilingSchema
+    .omit({ picture: true, bio: true, interests: true })
+    .extend({
+      picture: z.string().optional().or(z.literal("")),
+      bio: z.string().optional(), // Make bio optional for edit mode
+      interests: z.array(z.number()).optional(), // Make interests optional for edit mode
+    });
 
   type EditProfilingFields = z.infer<typeof editProfilingSchema>;
 
@@ -126,12 +128,17 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       // ministryType is required by schema but not stored for volunteers
       // Use existing type or default to "ministry"
       console.log("Form submitted with data:", data);
+      // Convert interests to numbers if they're strings (TagCloud returns strings)
+      const interestsArray = data.interests
+        ? data.interests.map((interest) => (typeof interest === "string" ? parseInt(interest, 10) : interest))
+        : interests || [];
+
       updateProfile({
         name: data.name,
         bio: data.bio || description || "", // Use existing bio if not provided
         picture: data.picture || "",
         ministryType: data.ministryType || [type || "ministry"],
-        interests: data.interests || interests || [], // Use existing interests if not provided
+        interests: interestsArray,
       });
     },
     (errors) => {
