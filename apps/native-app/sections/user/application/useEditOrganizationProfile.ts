@@ -36,15 +36,13 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
   };
 
   const updateOrganizationProfile = async (data: OrganizationEditFields) => {
-    if (!user?.id || !repo?.profileOrganization) {
+    if (!user?.id || !repo?.profileOrganization || !client) {
       throw new Error("User not authenticated or repository not available");
     }
 
     // Map location data if provided
     const location_address = data.location?.locationName || profile.location_address || null;
-    const lat = data.location?.latitude || profile.lat || null;
-    const long = data.location?.longitude || profile.long || null;
-
+    
     // Prepare profile update data
     const profileUpdateData: Partial<{
       org_name: string;
@@ -53,8 +51,7 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       cnpj?: string;
       photo_url?: string;
       location_address?: string;
-      lat?: number;
-      long?: number;
+      location_geography?: string; // WKT format: POINT(longitude latitude)
     }> = {
       org_name: data.org_name,
       description: data.description || null,
@@ -62,12 +59,27 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       cnpj: data.cnpj || null,
       photo_url: data.photo_url || null,
       location_address,
-      lat,
-      long,
     };
 
-    // Update organization profile
-    await repo.profileOrganization.updateByUserId(user.id, profileUpdateData);
+    // Update location_geography if location coordinates are provided
+    if (data.location?.latitude !== undefined && data.location?.longitude !== undefined) {
+      // Use WKT format: POINT(longitude latitude) for PostGIS
+      profileUpdateData.location_geography = `POINT(${data.location.longitude} ${data.location.latitude})`;
+    } else if (!profile.lat && !profile.long) {
+      // If no existing location and no new location provided, set to null
+      profileUpdateData.location_geography = null;
+    }
+    // If location exists in profile but not in form data, keep existing location (don't update)
+
+    // Update organization profile using direct client update to handle location_geography
+    const { error: updateError } = await client
+      .from("profiles_organizations")
+      .update(profileUpdateData)
+      .eq("user_id", user.id);
+
+    if (updateError) {
+      throw updateError;
+    }
 
     // Handle organization areas mapping update
     if (data.organizationType !== undefined) {
