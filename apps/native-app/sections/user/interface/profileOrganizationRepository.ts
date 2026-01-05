@@ -17,6 +17,21 @@ export class ProfileOrganizationRepository extends Repository<ProfileOrganizatio
     if (error) return null;
     return data as ProfileOrganization;
   };
+
+  updateByUserId = async (
+    userId: string,
+    updatedData: Partial<Omit<ProfileOrganization, "user_id" | "created_at">>
+  ): Promise<ProfileOrganization> => {
+    const { data, error } = await this.client
+      .from<string, ProfileOrganization>(this.tableName)
+      .update(updatedData as any)
+      .eq("user_id", userId)
+      .select("*")
+      .single();
+
+    if (error) throw error;
+    return data as ProfileOrganization;
+  };
 }
 
 

@@ -1,0 +1,155 @@
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { useMutation, useQueryClient } from "react-query";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { useUserStore } from "@/user/store/useUserStore";
+import { useApi } from "@/common/context/ApiContext";
+import { useOrganizationProfile } from "@/user/application/useOrganizationProfile";
+import { OrganizationEditFields, organizationEditSchema } from "@/profiling/domain/OrganizationEditForm";
+import { LocationValue } from "@/maps/components/LocationAutocomplete";
+
+export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: VoidFunction }) => {
+  const { user } = useUserStore();
+  const queryClient = useQueryClient();
+  const { profile } = useOrganizationProfile();
+  const { repo, client } = useApi();
+
+  const form = useForm<OrganizationEditFields>({
+    resolver: zodResolver(organizationEditSchema),
+    mode: "onBlur",
+    defaultValues: {
+      org_name: profile.org_name || "",
+      description: profile.description || "",
+      website: profile.website || "",
+      cnpj: profile.cnpj || "",
+      photo_url: profile.photo_url || "",
+      location: undefined,
+      organizationType: [],
+    },
+  });
+
+  const onSuccess = () => {
+    queryClient.invalidateQueries(["organization-profile", user.id]);
+    onSuccessCallback();
+    form.reset();
+  };
+
+  const updateOrganizationProfile = async (data: OrganizationEditFields) => {
+    if (!user?.id || !repo?.profileOrganization) {
+      throw new Error("User not authenticated or repository not available");
+    }
+
+    // Map location data if provided
+    const location_address = data.location?.locationName || profile.location_address || null;
+    const lat = data.location?.latitude || profile.lat || null;
+    const long = data.location?.longitude || profile.long || null;
+
+    // Prepare profile update data
+    const profileUpdateData: Partial<{
+      org_name: string;
+      description?: string;
+      website?: string;
+      cnpj?: string;
+      photo_url?: string;
+      location_address?: string;
+      lat?: number;
+      long?: number;
+    }> = {
+      org_name: data.org_name,
+      description: data.description || null,
+      website: data.website || null,
+      cnpj: data.cnpj || null,
+      photo_url: data.photo_url || null,
+      location_address,
+      lat,
+      long,
+    };
+
+    // Update organization profile
+    await repo.profileOrganization.updateByUserId(user.id, profileUpdateData);
+
+    // Handle organization areas mapping update
+    if (data.organizationType !== undefined) {
+      // Delete existing mappings
+      const { error: deleteError } = await client
+        .from("organization_areas_mapping")
+        .delete()
+        .eq("user_id", user.id);
+
+      if (deleteError) {
+        console.error("Error deleting area mappings:", deleteError);
+        // Don't throw - profile was updated successfully
+      }
+
+      // Insert new mappings if any
+      if (data.organizationType.length > 0) {
+        const areaMappings = data.organizationType.map((areaId) => ({
+          user_id: user.id,
+          area_id: parseInt(areaId),
+        }));
+
+        const { error: insertError } = await client
+          .from("organization_areas_mapping")
+          .insert(areaMappings);
+
+        if (insertError) {
+          console.error("Error inserting area mappings:", insertError);
+          // Don't throw - profile was updated successfully
+        }
+      }
+    }
+  };
+
+  const { mutate: updateProfile, isLoading } = useMutation(updateOrganizationProfile, {
+    onSuccess,
+    onError: (error) => {
+      console.error("Error updating organization profile:", error);
+    },
+  });
+
+  const onSubmit = form.handleSubmit((data) => {
+    updateProfile(data);
+  });
+
+  // Initialize form with current profile data
+  useEffect(() => {
+    if (!profile || !profile.user_id || !client) return;
+
+    // Map location data if available
+    const location: LocationValue | undefined =
+      profile.location_address && profile.lat !== undefined && profile.long !== undefined
+        ? {
+            locationName: profile.location_address,
+            latitude: profile.lat,
+            longitude: profile.long,
+          }
+        : undefined;
+
+    // Fetch current organization area mapping
+    const fetchCurrentAreaMapping = async () => {
+      const { data: mappings, error } = await client
+        .from("organization_areas_mapping")
+        .select("area_id")
+        .eq("user_id", profile.user_id);
+
+      const organizationType: string[] =
+        mappings && !error ? mappings.map((m) => m.area_id.toString()) : [];
+
+      form.reset({
+        org_name: profile.org_name || "",
+        description: profile.description || "",
+        website: profile.website || "",
+        cnpj: profile.cnpj || "",
+        photo_url: profile.photo_url || "",
+        location,
+        organizationType,
+      });
+    };
+
+    fetchCurrentAreaMapping();
+  }, [profile, form, client]);
+
+  return { form, onSubmit, isLoading };
+};
+
