@@ -108,7 +108,7 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     if (data.interests && data.interests.length > 0) {
       // Filter out any invalid IDs (0 or NaN)
       const validInterests = data.interests.filter((id) => id > 0 && !isNaN(id));
-      
+
       if (validInterests.length > 0) {
         const skillMappings = validInterests.map((skillId) => ({
           user_id: user.id,

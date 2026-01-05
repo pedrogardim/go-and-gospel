@@ -22,6 +22,18 @@ export const organizationEditSchema = z.object({
       latitude: z.number(),
       longitude: z.number(),
     })
+    .refine(
+      (val) => {
+        // If location is provided, both latitude and longitude must be present
+        if (val) {
+          return val.latitude !== undefined && val.longitude !== undefined;
+        }
+        return true;
+      },
+      {
+        message: "Location coordinates (latitude and longitude) are required when location is provided",
+      }
+    )
     .optional(),
   organizationType: z.array(z.string()).max(1, "Please select only one organization type").optional(),
 });

@@ -25,15 +25,16 @@ import { organizationAreas } from "@/user/domain/OrganizationArea";
 // Profile Stats Component
 const ProfileStats = ({ variant, t }: { variant: string; t: any }) => {
   // TODO: Replace with actual data from hooks when available
-  const stats = variant === "organization" 
-    ? [
-        { label: t("user.profile.stats.activeOpportunities"), value: "0" },
-        { label: t("user.profile.stats.totalApplicants"), value: "0" },
-      ]
-    : [
-        { label: t("user.profile.stats.applicationsSent"), value: "0" },
-        { label: t("user.profile.stats.opportunitiesJoined"), value: "0" },
-      ];
+  const stats =
+    variant === "organization"
+      ? [
+          { label: t("user.profile.stats.activeOpportunities"), value: "0" },
+          { label: t("user.profile.stats.totalApplicants"), value: "0" },
+        ]
+      : [
+          { label: t("user.profile.stats.applicationsSent"), value: "0" },
+          { label: t("user.profile.stats.opportunitiesJoined"), value: "0" },
+        ];
 
   return (
     <View className="bg-white rounded-2xl p-4 mx-4 mb-4">
@@ -51,17 +52,9 @@ const ProfileStats = ({ variant, t }: { variant: string; t: any }) => {
 };
 
 // Profile Header Component
-const ProfileHeader = ({ 
-  displayProfile, 
-  user, 
-  t 
-}: { 
-  displayProfile: any; 
-  user: any; 
-  t: any;
-}) => {
+const ProfileHeader = ({ displayProfile, user, t }: { displayProfile: any; user: any; t: any }) => {
   const hasImage = displayProfile.image && displayProfile.image !== "";
-  
+
   return (
     <View className="px-4 pt-6 pb-4">
       {/* Avatar and Join Date */}
@@ -86,11 +79,7 @@ const ProfileHeader = ({
 
       {/* Name and Verification Badge */}
       <View className="flex-row items-center mb-2">
-        <Text 
-          numberOfLines={2} 
-          ellipsizeMode="middle" 
-          className="font-bold text-2xl flex-1"
-        >
+        <Text numberOfLines={2} ellipsizeMode="middle" className="font-bold text-2xl flex-1">
           {displayProfile.name || user?.email || t("common.noName", "User")}
         </Text>
         {displayProfile.isVerified && (
@@ -100,9 +89,7 @@ const ProfileHeader = ({
 
       {/* Description */}
       {displayProfile.description && (
-        <Text className="text-neutral-600 text-sm leading-5">
-          {displayProfile.description}
-        </Text>
+        <Text className="text-neutral-600 text-sm leading-5">{displayProfile.description}</Text>
       )}
     </View>
   );
@@ -181,9 +168,7 @@ const ParticipationsSection = ({ t }: { t: any }) => {
 
   return (
     <View className="bg-white px-4 py-4 mb-2">
-      <Text className="font-bold text-base mb-3">
-        {t("user.profile.sections.participations")}
-      </Text>
+      <Text className="font-bold text-base mb-3">{t("user.profile.sections.participations")}</Text>
       {participations.length === 0 ? (
         <View className="items-center py-8">
           <Icon name="clipboard-text-outline" size={48} className="text-neutral-300 mb-2" />
@@ -195,9 +180,7 @@ const ParticipationsSection = ({ t }: { t: any }) => {
           </Text>
         </View>
       ) : (
-        <View>
-          {/* TODO: Render participations list */}
-        </View>
+        <View>{/* TODO: Render participations list */}</View>
       )}
     </View>
   );
@@ -234,20 +217,22 @@ export default function MyProfile() {
 
   // Unified Profile Data
   const isOrg = variant === "organization";
-  
-  const displayProfile = isOrg ? {
-    name: orgProfile.org_name || "",
-    image: orgProfile.photo_url || "",
-    createdAt: orgProfile.created_at,
-    isVerified: orgProfile.is_verified || false,
-    description: orgProfile.description || "",
-  } : {
-    name: volunteerProfile.name || "",
-    image: (volunteerProfile.images as string[])?.[0] || "",
-    createdAt: volunteerProfile.created_at,
-    isVerified: volunteerProfile.is_verified || false,
-    description: volunteerProfile.description || "",
-  };
+
+  const displayProfile = isOrg
+    ? {
+        name: orgProfile.org_name || "",
+        image: orgProfile.photo_url || "",
+        createdAt: orgProfile.created_at,
+        isVerified: orgProfile.is_verified || false,
+        description: orgProfile.description || "",
+      }
+    : {
+        name: volunteerProfile.name || "",
+        image: (volunteerProfile.images as string[])?.[0] || "",
+        createdAt: volunteerProfile.created_at,
+        isVerified: volunteerProfile.is_verified || false,
+        description: volunteerProfile.description || "",
+      };
 
   const actions: Record<ProfileActions, VoidFunction> = {
     logout,
@@ -267,24 +252,20 @@ export default function MyProfile() {
           title={t("screen.profile", "Profile")}
         />
       </View>
-      
+
       {/* Content */}
       {isLoading ? (
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator size="large" color="#3B82F6" />
         </View>
       ) : (
-        <ScrollView 
+        <ScrollView
           className="flex-1"
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 24 }}
         >
           {/* Profile Header */}
-          <ProfileHeader 
-            displayProfile={displayProfile} 
-            user={user} 
-            t={t} 
-          />
+          <ProfileHeader displayProfile={displayProfile} user={user} t={t} />
 
           {/* Stats Section */}
           <ProfileStats variant={variant} t={t} />
@@ -303,12 +284,14 @@ export default function MyProfile() {
 
           {/* Profile Options */}
           <View className="bg-white px-4 py-2">
-            <ProfileOptions 
+            <ProfileOptions
               options={getProfileOptions(
                 // @ts-ignore: Temporary cast
-                isOrg ? { ...orgProfile, name: orgProfile.org_name, type: "organization" } : volunteerProfile
-              )} 
-              actions={actions} 
+                isOrg
+                  ? { ...orgProfile, name: orgProfile.org_name, type: "organization" }
+                  : volunteerProfile
+              )}
+              actions={actions}
             />
           </View>
         </ScrollView>
