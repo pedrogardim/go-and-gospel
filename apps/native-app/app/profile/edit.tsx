@@ -12,6 +12,7 @@ import { useEditOrganizationProfile } from "@/user/application/useEditOrganizati
 import { useOrganizationAreas } from "@/user/application/useOrganizationAreas";
 import { useUserVariant } from "@/user/application/useUserVariant";
 import { LocationAutocomplete } from "@/maps/components/LocationAutocomplete";
+import { EditProfileSkeleton } from "@/user/components/EditProfileSkeleton";
 
 export default function EditProfile() {
   const { t } = useTranslation();
@@ -64,13 +65,12 @@ export default function EditProfile() {
     [areas]
   );
 
-  if (isOrganization && areasLoading) {
+  const isLoading = isOrganization ? areasLoading : skillsLoading;
+
+  if (isLoading) {
     return (
-      <Container showBack scroll>
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#3B82F6" />
-          <Text className="text-neutral-500 mt-4">{t("common.loading", "Loading...")}</Text>
-        </View>
+      <Container showBack>
+        <EditProfileSkeleton />
       </Container>
     );
   }
