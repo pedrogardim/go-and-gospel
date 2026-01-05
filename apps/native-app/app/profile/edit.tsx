@@ -67,7 +67,7 @@ export default function EditProfile() {
 
   const isLoading = isOrganization ? areasLoading : skillsLoading;
 
-  if (true) {
+  if (isLoading) {
     return (
       <Container showBack>
         <EditProfileSkeleton />
