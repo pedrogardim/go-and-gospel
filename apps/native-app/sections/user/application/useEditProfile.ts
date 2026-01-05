@@ -29,7 +29,9 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     interests: z.array(z.number()).optional(), // Make interests optional for edit mode
   });
 
-  const form = useForm<ProfilingFields>({
+  type EditProfilingFields = z.infer<typeof editProfilingSchema>;
+
+  const form = useForm<EditProfilingFields>({
     resolver: zodResolver(editProfilingSchema),
     mode: "onBlur",
     defaultValues: {
