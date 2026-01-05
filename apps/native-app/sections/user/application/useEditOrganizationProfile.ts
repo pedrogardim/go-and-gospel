@@ -57,7 +57,15 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
     }
 
     // Map location data if provided, otherwise preserve existing location
+    // Always include location_address to ensure it's persisted (either new value or existing)
     const location_address = data.location?.locationName || profile.location_address || null;
+    
+    console.log("Location update:", {
+      hasNewLocation: !!data.location,
+      newLocationName: data.location?.locationName,
+      existingLocationAddress: profile.location_address,
+      finalLocationAddress: location_address,
+    });
     
     // Prepare profile update data
     const profileUpdateData: Partial<{
@@ -74,7 +82,7 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       website: data.website || null,
       cnpj: data.cnpj || null,
       photo_url: data.photo_url || null,
-      location_address,
+      location_address, // Always include to preserve or update location name
     };
 
     // Update location_geography if location coordinates are provided
