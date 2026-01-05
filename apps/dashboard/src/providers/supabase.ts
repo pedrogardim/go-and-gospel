@@ -1,6 +1,6 @@
 import { dataProvider as supabaseDataProvider } from "@refinedev/supabase";
 import { supabaseClient } from "../utils/supabaseClient";
-import { AuthProvider } from "@refinedev/core";
+import { AuthProvider, DataProvider } from "@refinedev/core";
 
 // Helper function to check if user is super admin
 // Note: is_super_admin is stored in public.users, not auth.users
@@ -24,7 +24,86 @@ async function checkSuperAdmin(userId: string): Promise<boolean> {
   }
 }
 
-export const dataProvider = supabaseDataProvider(supabaseClient);
+// Resources that use user_id as primary key instead of id
+const USER_ID_RESOURCES = ["profiles_volunteers", "profiles_organizations"];
+
+const baseDataProvider = supabaseDataProvider(supabaseClient);
+
+// Custom data provider that handles resources with user_id as primary key
+export const dataProvider: DataProvider = {
+  ...baseDataProvider,
+  getOne: async ({ resource, id, meta }) => {
+    if (USER_ID_RESOURCES.includes(resource)) {
+      // Use user_id instead of id for these resources
+      const { data, error } = await supabaseClient
+        .from(resource)
+        .select(meta?.select || "*")
+        .eq("user_id", id)
+        .single();
+
+      if (error) {
+        return {
+          data: null,
+          error,
+        };
+      }
+
+      return {
+        data: data || null,
+      };
+    }
+
+    return baseDataProvider.getOne({ resource, id, meta });
+  },
+  update: async ({ resource, id, variables, meta }) => {
+    if (USER_ID_RESOURCES.includes(resource)) {
+      // Use user_id instead of id for these resources
+      const { data, error } = await supabaseClient
+        .from(resource)
+        .update(variables)
+        .eq("user_id", id)
+        .select(meta?.select || "*")
+        .single();
+
+      if (error) {
+        return {
+          data: null,
+          error,
+        };
+      }
+
+      return {
+        data: data || null,
+      };
+    }
+
+    return baseDataProvider.update({ resource, id, variables, meta });
+  },
+  deleteOne: async ({ resource, id, meta }) => {
+    if (USER_ID_RESOURCES.includes(resource)) {
+      // Use user_id instead of id for these resources
+      const { data, error } = await supabaseClient
+        .from(resource)
+        .delete()
+        .eq("user_id", id)
+        .select(meta?.select || "*")
+        .single();
+
+      if (error) {
+        return {
+          data: null,
+          error,
+        };
+      }
+
+      return {
+        data: data || null,
+      };
+    }
+
+    return baseDataProvider.deleteOne({ resource, id, meta });
+  },
+};
 
 export const liveProvider = {
   subscribe: () => {
