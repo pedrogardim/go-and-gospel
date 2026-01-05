@@ -23,10 +23,10 @@ export const EditProfileSkeleton = () => {
         </View>
 
         {/* Input Fields Skeleton */}
-        <View className="space-y-6">
+        <View className="gap-y-6">
           {/* Name/Organization Name */}
           <View>
-            <View className="h-3 w-32 rounded mb-2 overflow-hidden">
+            <View className="h-3 w-32 rounded mb-1 overflow-hidden">
               <Skeleton />
             </View>
             <View className="h-12 w-full rounded overflow-hidden">
@@ -36,7 +36,7 @@ export const EditProfileSkeleton = () => {
 
           {/* Description/Bio */}
           <View>
-            <View className="h-3 w-24 rounded mb-2 overflow-hidden">
+            <View className="h-3 w-24 rounded mb-1 overflow-hidden">
               <Skeleton />
             </View>
             <View className="h-32 w-full rounded overflow-hidden">
@@ -46,7 +46,7 @@ export const EditProfileSkeleton = () => {
 
           {/* Optional Fields (Website, CNPJ, Location) */}
           <View>
-            <View className="h-3 w-28 rounded mb-2 overflow-hidden">
+            <View className="h-3 w-28 rounded mb-1 overflow-hidden">
               <Skeleton />
             </View>
             <View className="h-12 w-full rounded overflow-hidden">
@@ -55,7 +55,7 @@ export const EditProfileSkeleton = () => {
           </View>
 
           <View>
-            <View className="h-3 w-20 rounded mb-2 overflow-hidden">
+            <View className="h-3 w-20 rounded mb-1 overflow-hidden">
               <Skeleton />
             </View>
             <View className="h-12 w-full rounded overflow-hidden">
@@ -65,7 +65,7 @@ export const EditProfileSkeleton = () => {
 
           {/* Location Skeleton */}
           <View>
-            <View className="h-3 w-24 rounded mb-2 overflow-hidden">
+            <View className="h-3 w-24 rounded mb-1 overflow-hidden">
               <Skeleton />
             </View>
             <View className="h-12 w-full rounded overflow-hidden">
@@ -75,7 +75,7 @@ export const EditProfileSkeleton = () => {
 
           {/* TagCloud Section Skeleton */}
           <View>
-            <View className="h-3 w-36 rounded mb-3 overflow-hidden">
+            <View className="h-3 w-36 rounded mb-1 overflow-hidden">
               <Skeleton />
             </View>
             <View className="flex-row flex-wrap gap-2">
@@ -92,7 +92,7 @@ export const EditProfileSkeleton = () => {
           </View>
 
           {/* Save Button Skeleton */}
-          <View className="h-12 w-full rounded-full overflow-hidden mt-4">
+          <View className="h-12 w-full rounded-full overflow-hidden">
             <Skeleton />
           </View>
         </View>
