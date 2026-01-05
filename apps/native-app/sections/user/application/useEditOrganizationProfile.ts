@@ -108,9 +108,16 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
     },
   });
 
-  const onSubmit = form.handleSubmit((data) => {
-    updateProfile(data);
-  });
+  const onSubmit = form.handleSubmit(
+    (data) => {
+      console.log("Form submitted with data:", data);
+      updateProfile(data);
+    },
+    (errors) => {
+      // Handle validation errors
+      console.error("Form validation errors:", errors);
+    }
+  );
 
   // Initialize form with current profile data
   useEffect(() => {
