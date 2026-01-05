@@ -1,5 +1,6 @@
 import * as z from "zod";
 import { LocationValue } from "@/maps/components/LocationAutocomplete";
+import { t } from "i18next";
 
 export const organizationEditSchema = z.object({
   org_name: z.string().min(3, "Organization name must be at least 3 characters"),
@@ -31,10 +32,9 @@ export const organizationEditSchema = z.object({
         return true;
       },
       {
-        message: "Location coordinates (latitude and longitude) are required when location is provided",
+        message: t("onboarding.organization.info.location.error", "Location coordinates are required"),
       }
-    )
-    .optional(),
+    ),
   organizationType: z.array(z.string()).max(1, "Please select only one organization type").optional(),
 });
 
