@@ -1,4 +1,5 @@
 export * from "./Button";
 export * from "./IconButton";
 export * from "./TextLink";
-export * from "./ButtonBar";
+export { ButtonBar } from "./ButtonBar";
+export type { ButtonBarOption, ButtonBarProps } from "./ButtonBar";

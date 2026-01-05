@@ -596,6 +596,65 @@
       }
     },
     "applications": {
+      "tabs": {
+        "pending": "Pendentes",
+        "approved": "Aprovadas",
+        "history": "Histórico"
+      },
+      "tabsOrg": {
+        "pending": "Pendentes",
+        "approved": "Aprovados",
+        "history": "Histórico"
+      },
+      "detailTabs": {
+        "details": "Detalhes",
+        "chat": "Chat"
+      },
+      "status": {
+        "pending": "Pendente",
+        "approved": "Aprovada",
+        "denied": "Recusada",
+        "completed": "Concluída",
+        "canceled": "Cancelada"
+      },
+      "statusOrg": {
+        "pending": "Pendente",
+        "approved": "Aprovado",
+        "denied": "Recusado",
+        "completed": "Concluído",
+        "canceled": "Cancelado"
+      },
+      "timeline": {
+        "sent": "Enviada",
+        "inReview": "Em análise",
+        "approved": "Aprovada",
+        "denied": "Recusada",
+        "completed": "Concluída"
+      },
+      "card": {
+        "noMessages": "Sem mensagens ainda",
+        "openChat": "Abrir chat",
+        "waitingResponse": "Aguardando resposta",
+        "cancelApplication": "Cancelar candidatura",
+        "nextStep": "Próximo passo",
+        "evaluate": "Avaliar",
+        "updatedAgo": "Atualizado {time}",
+        "appliedOn": "candidatou em {date}"
+      },
+      "detail": {
+        "quickSummary": "Resumo rápido",
+        "requirements": "Requisitos",
+        "requirementsPlaceholder": "Ver requisitos na oportunidade",
+        "nextSteps": "Próximos passos",
+        "actions": "Ações",
+        "nextStepsPending": "A organização vai analisar e pode te chamar no chat.",
+        "nextStepsApproved": "Combine detalhes no chat e siga as instruções abaixo.",
+        "nextStepsCompleted": "Avalie a experiência.",
+        "markCompleted": "Marcar como concluída?",
+        "cancelApplication": "Cancelar candidatura",
+        "evaluate": "Avaliar",
+        "chatPlaceholder": "Mande uma mensagem pra se apresentar e confirmar disponibilidade."
+      },
       "submission": {
         "title": "Confirmar candidatura?",
         "subtitle": "A organização vai analisar e responder pelo app.",
@@ -614,12 +673,16 @@
             "title": {
               "approved": "Aprovar candidatura?",
               "denied": "Rejeitar candidatura?",
-              "pending": "Reabrir candidatura?"
+              "pending": "Reabrir candidatura?",
+              "completed": "Marcar como concluída?",
+              "canceled": "Cancelar candidatura?"
             },
             "text": {
               "approved": "O voluntário poderá entrar em contato com você",
               "denied": "O voluntário não poderá entrar em contato com você ou reenviar a candidatura. Você pode desfazer essa ação a qualquer momento.",
-              "pending": "Você poderá aprovar ou rejeitar este voluntário novamente."
+              "pending": "Você poderá aprovar ou rejeitar este voluntário novamente.",
+              "completed": "Esta candidatura será marcada como concluída.",
+              "canceled": "Esta candidatura será cancelada e não poderá ser reaberta."
             }
           }
         },
@@ -766,7 +829,6 @@
       "home": "Início",
       "explore": "Explorar",
       "applications": "Candidaturas",
-      "conversations": "Conversas",
       "candidates": "Candidatos",
       "profile": "Perfil",
       "opportunities": "Oportunidades"

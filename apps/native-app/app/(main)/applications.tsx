@@ -1,14 +1,16 @@
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Container, Text, Input } from "@/components";
+import { Container, Text, Input, ButtonBar } from "@/components";
 import { ApplicationList } from "@/application/components/ApplicationList";
 import { useTranslation } from "react-i18next";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { useRouter, useFocusEffect } from "expo-router";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
 import { useModal } from "@/auth/context/modalContext";
+
+type ApplicationTab = "pending" | "approved" | "history";
 
 export default function Applications() {
   const { top } = useSafeAreaInsets();
@@ -16,8 +18,45 @@ export default function Applications() {
   const router = useRouter();
   const { user } = useUserStore();
   const [search, setSearch] = useState("");
+  const [selectedTab, setSelectedTab] = useState<ApplicationTab>("pending");
   const variant = useUserVariant();
   const { openModal } = useModal();
+
+  const isVolunteer = variant === "volunteer";
+
+  // Dynamic title and tabs based on user type
+  const title = useMemo(
+    () => (isVolunteer ? t("screen.applications") : t("screen.candidates")),
+    [isVolunteer, t]
+  );
+
+  const tabOptions = useMemo(() => {
+    if (isVolunteer) {
+      return [
+        { label: t("applications.tabs.pending"), value: "pending", icon: "clock-outline" as const },
+        {
+          label: t("applications.tabs.approved"),
+          value: "approved",
+          icon: "check-circle-outline" as const,
+        },
+        { label: t("applications.tabs.history"), value: "history", icon: "history" as const },
+      ];
+    } else {
+      return [
+        {
+          label: t("applications.tabsOrg.pending"),
+          value: "pending",
+          icon: "clock-outline" as const,
+        },
+        {
+          label: t("applications.tabsOrg.approved"),
+          value: "approved",
+          icon: "check-circle-outline" as const,
+        },
+        { label: t("applications.tabsOrg.history"), value: "history", icon: "history" as const },
+      ];
+    }
+  }, [isVolunteer, t]);
 
   useFocusEffect(
     useCallback(() => {
@@ -36,29 +75,38 @@ export default function Applications() {
     <View className="flex-1 bg-neutral-200">
       {/* Brand Header */}
       <View className="bg-white" style={{ paddingTop: top }}>
-        <HomeHeader
-          userName={user?.email?.split("@")[0]}
-          notificationCount={0}
-          title={t("screen.applications")}
-        />
+        <HomeHeader userName={user?.email?.split("@")[0]} notificationCount={0} title={title} />
       </View>
 
-      {/* Page Header with Search */}
-      <View className="bg-white px-5 py-2 z-10">
-        <Input
-          placeholder={t("action.search")}
-          value={search}
-          onChange={(val) => setSearch(val as string)}
-          icon="magnify"
+      {/* Page Header with Search (only for volunteers) */}
+      {isVolunteer && (
+        <View className="bg-white px-5 py-2 z-10">
+          <Input
+            placeholder={t("action.search")}
+            value={search}
+            onChange={(val) => setSearch(val as string)}
+            icon="magnify"
+          />
+        </View>
+      )}
+
+      {/* Tabs */}
+      <View className="bg-white px-5 py-3 border-b border-neutral-200">
+        <ButtonBar
+          selected={selectedTab}
+          options={tabOptions}
+          onPress={(value) => setSelectedTab(value as ApplicationTab)}
         />
       </View>
 
       {/* Body */}
       <View className="flex-1">
-        <ApplicationList search={search} />
+        <ApplicationList
+          search={search}
+          tab={selectedTab}
+          userFilter={isVolunteer ? "mine" : "others"}
+        />
       </View>
     </View>
   );
 }
-
-

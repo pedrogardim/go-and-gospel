@@ -20,7 +20,7 @@ export default function TabLayout() {
   const navigationOptions = getNavigationOptions(variant);
 
   const handleNavigation = async (route: string) => {
-    // Si es visitor y intenta navegar a una ruta que no sea index, mostrar modal y no navegar
+    // If visitor tries to navigate to a route other than index, show modal and don't navigate
     if (variant === "visitor" && route !== "/index") {
       openModal("auth-gate");
       return;
@@ -37,14 +37,7 @@ export default function TabLayout() {
   const visibleRoutes = new Set(navigationOptions.map((opt) => urlToRouteName(opt.url)));
 
   // All possible routes in (main) directory - must match file names exactly
-  const allRoutes = [
-    "index",
-    "applications",
-    "conversations",
-    "opportunities",
-    "candidates",
-    "my-profile",
-  ];
+  const allRoutes = ["index", "applications", "opportunities", "my-profile"];
 
   return (
     <Tabs

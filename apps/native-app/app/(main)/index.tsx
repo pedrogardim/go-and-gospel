@@ -252,7 +252,7 @@ export default function Index() {
 
     // Only show empty state if not loading and list is actually empty
     if (opportunities.length === 0) {
-      // Usar tipo "opportunities" para volunteers quando não há resultados
+      // Use "opportunities" type for volunteers when there are no results
       const emptyStateType =
         variant === "volunteer" && opportunities.length === 0 ? "opportunities" : variant;
 
