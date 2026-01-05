@@ -34,7 +34,8 @@ export const organizationEditSchema = z.object({
       {
         message: t("onboarding.organization.info.location.error", "Location coordinates are required"),
       }
-    ),
+    )
+    .optional(),
   organizationType: z.array(z.string()).max(1, "Please select only one organization type").optional(),
 });
 
