@@ -21,6 +21,7 @@ import { useOrganizationProfile } from "@/user/application/useOrganizationProfil
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { MaterialIconType } from "@/components/ui/foundation/Icon";
 import { organizationAreas } from "@/user/domain/OrganizationArea";
+import { ProfileSkeleton } from "@/user/components/ProfileSkeleton";
 
 // Profile Stats Component
 const ProfileStats = ({ variant, t }: { variant: string; t: any }) => {
