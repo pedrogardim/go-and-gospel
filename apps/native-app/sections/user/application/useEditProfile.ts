@@ -21,7 +21,7 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
 
   // Create a schema where picture is optional for edit mode (user might already have one)
   // If picture exists, it must be at least 64 chars (base64/URL), but empty is also allowed
-  const editProfilingSchema = profilingSchema.extend({
+  const editProfilingSchema = profilingSchema.omit({ picture: true }).extend({
     picture: z
       .string()
       .refine(
