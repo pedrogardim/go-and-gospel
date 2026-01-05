@@ -27,9 +27,7 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       .refine(
         (val) => !val || val === "" || val.length >= 64,
         "Image must be a valid URL or base64 string"
-      )
-      .optional()
-      .or(z.literal("")),
+      ),
   });
 
   const form = useForm<ProfilingFields>({
