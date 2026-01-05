@@ -32,7 +32,9 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       interests: z
         .array(z.union([z.string(), z.number()])) // Accept both strings and numbers from TagCloud
         .optional()
-        .transform((val) => (val ? val.map((v) => (typeof v === "string" ? parseInt(v, 10) : v)) : [])), // Convert strings to numbers
+        .transform((val) =>
+          val ? val.map((v) => (typeof v === "string" ? parseInt(v, 10) : v)) : []
+        ), // Convert strings to numbers
     });
 
   type EditProfilingFields = z.infer<typeof editProfilingSchema>;
@@ -44,7 +46,7 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       name: name || "",
       bio: description || "",
       picture: images?.[0] || "",
-      interests: interests || [],
+      interests: interests?.map((id) => id.toString()) || [], // Convert to strings for TagCloud
       ministryType: [type || "ministry"] as [MinistryType],
     },
   });
@@ -93,7 +95,7 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     await repo.profileVolunteer.updateByUserId(user.id, updateData);
 
     // Update skills mapping
-    // Delete existing mappings
+    // Always delete existing mappings first (even if empty array, to clear all)
     const { error: deleteError } = await client
       .from("volunteer_skills_mapping")
       .delete()
@@ -101,22 +103,33 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
 
     if (deleteError) {
       console.error("Error deleting skill mappings:", deleteError);
+      throw deleteError; // Throw error so mutation fails
     }
 
-    // Insert new mappings (only if interests are provided)
+    // Insert new mappings (only if interests are provided and not empty)
     if (data.interests && data.interests.length > 0) {
-      const skillMappings = data.interests.map((skillId) => ({
-        user_id: user.id,
-        skill_id: skillId,
-      }));
+      // Filter out any invalid IDs (0 or NaN)
+      const validInterests = data.interests.filter((id) => id > 0 && !isNaN(id));
+      
+      if (validInterests.length > 0) {
+        const skillMappings = validInterests.map((skillId) => ({
+          user_id: user.id,
+          skill_id: skillId,
+        }));
 
-      const { error: insertError } = await client
-        .from("volunteer_skills_mapping")
-        .insert(skillMappings);
+        console.log("Inserting skill mappings:", skillMappings);
 
-      if (insertError) {
-        console.error("Error inserting skill mappings:", insertError);
+        const { error: insertError } = await client
+          .from("volunteer_skills_mapping")
+          .insert(skillMappings);
+
+        if (insertError) {
+          console.error("Error inserting skill mappings:", insertError);
+          throw insertError; // Throw error so mutation fails
+        }
       }
+    } else {
+      console.log("No interests to save, all mappings cleared");
     }
   };
 
@@ -132,10 +145,19 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
       // ministryType is required by schema but not stored for volunteers
       // Use existing type or default to "ministry"
       console.log("Form submitted with data:", data);
-      // Convert interests to numbers if they're strings (TagCloud returns strings)
-      const interestsArray = data.interests
-        ? data.interests.map((interest) => (typeof interest === "string" ? parseInt(interest, 10) : interest))
-        : interests || [];
+      // Schema transform should have already converted strings to numbers
+      // But add safety check in case transform didn't run
+      const interestsArray: number[] = data.interests
+        ? data.interests.map((interest) => {
+            if (typeof interest === "string") {
+              const num = parseInt(interest, 10);
+              return isNaN(num) ? 0 : num;
+            }
+            return interest;
+          })
+        : [];
+
+      console.log("Interests array to save:", interestsArray);
 
       updateProfile({
         name: data.name,
@@ -154,11 +176,13 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
   useEffect(() => {
     if (!profile || !profile.user_id) return;
     // Reset form with current profile data
+    // Convert interests to strings for TagCloud (it expects strings)
+    const interestsAsStrings = interests?.map((id) => id.toString()) || [];
     form.reset({
       name: name || "",
       bio: description || "",
       picture: images?.[0] || "", // Can be empty for edit mode
-      interests: interests || [],
+      interests: interestsAsStrings,
       ministryType: [type || "ministry"] as [MinistryType], // Required by schema but not displayed/stored
     });
   }, [profile, form, name, description, images, interests, type]);
