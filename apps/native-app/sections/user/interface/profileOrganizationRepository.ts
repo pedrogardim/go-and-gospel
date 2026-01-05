@@ -10,7 +10,13 @@ export class ProfileOrganizationRepository extends Repository<ProfileOrganizatio
   getByUserId = async (userId: string): Promise<ProfileOrganization | null> => {
     const { data, error } = await this.client
       .from<string, ProfileOrganization>(this.tableName)
-      .select("*")
+      .select(
+        `
+        *,
+        lat:ST_Y(location_geography::geometry),
+        long:ST_X(location_geography::geometry)
+        `
+      )
       .eq("user_id", userId)
       .single();
 
