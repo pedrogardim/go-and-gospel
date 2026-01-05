@@ -55,6 +55,28 @@ export const dataProvider: DataProvider = {
 
     return baseDataProvider.getOne({ resource, id, meta });
   },
+  getMany: async ({ resource, ids, meta }) => {
+    if (USER_ID_RESOURCES.includes(resource)) {
+      // Use user_id instead of id for these resources
+      const { data, error } = await supabaseClient
+        .from(resource)
+        .select(meta?.select || "*")
+        .in("user_id", ids);
+
+      if (error) {
+        return {
+          data: [],
+          error,
+        };
+      }
+
+      return {
+        data: data || [],
+      };
+    }
+
+    return baseDataProvider.getMany({ resource, ids, meta });
+  },
   update: async ({ resource, id, variables, meta }) => {
     if (USER_ID_RESOURCES.includes(resource)) {
       // Use user_id instead of id for these resources
