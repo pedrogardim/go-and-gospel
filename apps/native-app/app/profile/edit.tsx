@@ -22,7 +22,7 @@ export default function EditProfile() {
   const { bottom } = useSafeAreaInsets();
 
   // Volunteer-specific hooks
-  const { skills } = useVolunteerSkills();
+  const { skills, isLoading: skillsLoading } = useVolunteerSkills();
   const { form: volunteerForm, onSubmit: volunteerOnSubmit } = useEditProfile({
     onSuccess: () => router.back(),
   });
