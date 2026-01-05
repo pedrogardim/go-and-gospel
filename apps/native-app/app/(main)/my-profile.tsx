@@ -133,7 +133,7 @@ const SkillsSection = ({
                   }
                 : null;
             })
-            .filter((item): item is NonNullable<typeof item> => item !== null)}
+            .filter((item: any): item is NonNullable<typeof item> => item !== null)}
         />
       )}
 
