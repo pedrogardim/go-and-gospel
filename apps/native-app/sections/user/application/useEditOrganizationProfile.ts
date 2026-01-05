@@ -15,8 +15,23 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
   const { profile } = useOrganizationProfile();
   const { repo, client } = useApi();
 
+  // Create a schema that makes location required only if profile has no existing location
+  const hasExistingLocation = profile.lat !== undefined && profile.long !== undefined;
+  const editSchema = hasExistingLocation
+    ? organizationEditSchema // Location optional if already exists
+    : organizationEditSchema.extend({
+        location: z.object({
+          locationName: z.string(),
+          city: z.string().optional(),
+          state: z.string().optional(),
+          country: z.string().optional(),
+          latitude: z.number(),
+          longitude: z.number(),
+        }),
+      }); // Location required if doesn't exist
+
   const form = useForm<OrganizationEditFields>({
-    resolver: zodResolver(organizationEditSchema),
+    resolver: zodResolver(editSchema),
     mode: "onBlur",
     defaultValues: {
       org_name: profile.org_name || "",
@@ -65,9 +80,9 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
     if (data.location?.latitude !== undefined && data.location?.longitude !== undefined) {
       // Use WKT format: POINT(longitude latitude) for PostGIS
       profileUpdateData.location_geography = `POINT(${data.location.longitude} ${data.location.latitude})`;
-    } else if (!profile.lat && !profile.long) {
-      // If no existing location and no new location provided, set to null
-      profileUpdateData.location_geography = null;
+    } else if (!profile.lat && !profile.long && !data.location) {
+      // If no existing location and no new location provided, require location
+      throw new Error("Location is required. Please select a location on the map.");
     }
     // If location exists in profile but not in form data, keep existing location (don't update)
 
