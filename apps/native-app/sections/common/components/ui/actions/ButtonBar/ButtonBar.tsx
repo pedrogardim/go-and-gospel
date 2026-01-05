@@ -1,8 +1,10 @@
 import React from "react";
-import { View, ViewProps } from "react-native";
+import { View, ViewProps, Pressable } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import clsx from "clsx";
 
+import { Text } from "../../foundation/Text/Text";
 import { MaterialIconType } from "../../foundation/Icon/Icon";
-import Button from "../Button/Button";
 
 export type ButtonBarOption<T extends string> = {
   label: string;
@@ -14,23 +16,64 @@ export interface ButtonBarProps<T extends string> extends ViewProps {
   options: ButtonBarOption<T>[];
   selected: string;
   onPress: (value: T) => void;
+  /** Segmented control style (white active, gray container) */
+  segmented?: boolean;
 }
 
-const ButtonBar = <T extends string>({ selected, options, onPress, style }: ButtonBarProps<T>) => {
+const ButtonBar = <T extends string>({
+  selected,
+  options,
+  onPress,
+  style,
+  segmented = false,
+}: ButtonBarProps<T>) => {
   return (
-    <View className="flex-row justify-around w-full gap-2" style={style}>
-      {options.map(({ label, icon, value }: ButtonBarOption<T>) => (
-        <Button
-          key={value}
-          className="text-xs flex-1 py-1 px-1"
-          label={label}
-          size="small"
-          icon={icon}
-          variant={selected === value ? "primary" : "text"}
-          onPress={() => onPress(value)}
-          block={false}
-        />
-      ))}
+    <View className="h-10 bg-neutral-100 rounded-lg flex-row p-1 gap-1" style={style}>
+      {options.map(({ label, icon, value }: ButtonBarOption<T>) => {
+        const isSelected = selected === value;
+        return (
+          <Pressable
+            key={value}
+            onPress={() => onPress(value)}
+            className="flex-1"
+          >
+            {({ pressed }) => (
+              <View
+                className={clsx(
+                  "flex-1 flex-row items-center justify-center gap-2 rounded-md",
+                  isSelected && "bg-white",
+                  pressed && "opacity-70"
+                )}
+                style={
+                  isSelected
+                    ? {
+                        shadowColor: "#000",
+                        shadowOffset: { width: 0, height: 1 },
+                        shadowOpacity: 0.05,
+                        shadowRadius: 2,
+                        elevation: 1,
+                      }
+                    : undefined
+                }
+              >
+                <MaterialCommunityIcons
+                  name={icon as any}
+                  size={20}
+                  color={isSelected ? "#171717" : "#737373"}
+                />
+                <Text
+                  className={clsx(
+                    "text-sm font-medium",
+                    isSelected ? "text-neutral-900" : "text-neutral-500"
+                  )}
+                >
+                  {label}
+                </Text>
+              </View>
+            )}
+          </Pressable>
+        );
+      })}
     </View>
   );
 };

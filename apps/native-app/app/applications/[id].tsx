@@ -1,31 +1,27 @@
-import React from "react";
-import { useLocalSearchParams } from "expo-router";
-import { ActivityIndicator } from "react-native";
+import React, { useEffect } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
 
 import { useApplicationDetails } from "@/application/application/useApplicationDetails";
 import { ApplicationDetail } from "@/application/components/ApplicationDetail";
-import { Container, Text } from "@/components";
+import { ApplicationDetailSkeleton } from "@/application/components/ApplicationDetailSkeleton";
 
 export default function ApplicationDetailPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data: application, isLoading, error } = useApplicationDetails(id!);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoading && (!application || error)) {
+      router.back();
+    }
+  }, [isLoading, application, error, router]);
 
   if (isLoading) {
-    return (
-      <Container className="justify-center items-center">
-        <ActivityIndicator size="large" color="#6366f1" />
-      </Container>
-    );
+    return <ApplicationDetailSkeleton />;
   }
 
-  if (error || !application) {
-    return (
-      <Container className="justify-center items-center p-4">
-        <Text className="text-red-500 font-bold text-center">
-          Error loading application. Please try again.
-        </Text>
-      </Container>
-    );
+  if (!application || error) {
+    return null; // Será redirecionado pelo useEffect
   }
 
   return <ApplicationDetail application={application} />;

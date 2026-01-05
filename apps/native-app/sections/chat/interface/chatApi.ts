@@ -44,7 +44,7 @@ export const getMessages =
       .from<string, Message>("messages")
       .select("*")
       .eq("application_id", channelId)
-      .order("created_at", { ascending: false });
+      .order("sent_at", { ascending: false });
     if (error) throw error;
     return data as Message[];
   };

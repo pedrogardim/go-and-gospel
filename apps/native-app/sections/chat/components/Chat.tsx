@@ -1,8 +1,9 @@
-import { Bubble, GiftedChat, IMessage, Send } from "react-native-gifted-chat";
+import { Bubble, GiftedChat, IMessage, Send, InputToolbar } from "react-native-gifted-chat";
 import { useChatConnection } from "@/chat/application/useChatConnection";
 import { useUserStore } from "@/user/store/useUserStore";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { indigo, neutral } from "tailwindcss/colors";
+import { View } from "react-native";
 
 type ChatProps = {
   channelId: string | number;
@@ -18,7 +19,7 @@ export const Chat = ({ channelId }: ChatProps) => {
         _id: msg.id,
         user: { _id: msg.user_id },
         text: msg.text,
-        createdAt: new Date(msg.created_at),
+        createdAt: new Date(msg.sent_at),
         pending: msg.pending,
       })),
     [messages]
@@ -29,7 +30,7 @@ export const Chat = ({ channelId }: ChatProps) => {
     handleSend({
       text: text as string,
       user_id: user._id as string,
-      created_at: new Date(),
+      sent_at: new Date(),
       application_id: channelId as string,
     });
   };
@@ -55,7 +56,14 @@ export const Chat = ({ channelId }: ChatProps) => {
         />
       )}
       renderSend={(props) => <Send {...props} textStyle={{ color: indigo[500] }} />}
+      renderInputToolbar={(props) => <InputToolbar {...props} />}
+      renderActions={() => <View />}
+      onPressActionButton={() => {}}
+      minInputToolbarHeight={44}
       bottomOffset={1}
+      renderMessageImage={() => null}
+      renderMessageVideo={() => null}
+      renderCustomView={() => null}
     />
   );
 };

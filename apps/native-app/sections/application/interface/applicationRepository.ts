@@ -15,7 +15,7 @@ export class ApplicationRepository extends Repository<Application> {
     // 1. Applications where user_id = userId (applications user submitted)
     // 2. Applications for opportunities where org_user_id = userId (applications for user's opportunities)
 
-    const select = `*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name), profiles_organizations:profiles_organizations!user_id(photo_url, org_name), opportunity:opportunities(title), messages(content)`;
+    const select = `*, profiles_volunteers:profiles_volunteers!user_id(photo_url, full_name), opportunity:opportunities(title, profiles_organizations:profiles_organizations!org_user_id(photo_url, org_name)), messages(content)`;
 
     // Query 1: Applications submitted by the user
     const userApplicationsQuery = this.client
@@ -152,6 +152,36 @@ export class ApplicationRepository extends Repository<Application> {
 
     data?.forEach((application: any) => {
       counts[application.opportunity_id] = (counts[application.opportunity_id] || 0) + 1;
+    });
+
+    return counts;
+  };
+
+  getUnreadMessageCounts = async (
+    applicationIds: string[],
+    currentUserId: string
+  ): Promise<Record<string, number>> => {
+    if (applicationIds.length === 0) return {};
+
+    const { data, error } = await this.client
+      .from("messages")
+      .select("application_id")
+      .in("application_id", applicationIds)
+      .is("read_at", null)
+      .neq("sender_id", currentUserId);
+
+    if (error) throw error;
+
+    // Count unread messages per application
+    const counts: Record<string, number> = {};
+    applicationIds.forEach((id) => {
+      counts[id] = 0;
+    });
+
+    data?.forEach((message: any) => {
+      if (message.application_id) {
+        counts[message.application_id] = (counts[message.application_id] || 0) + 1;
+      }
     });
 
     return counts;

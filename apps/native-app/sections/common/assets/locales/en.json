@@ -597,6 +597,65 @@
       }
     },
     "applications": {
+      "tabs": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "history": "History"
+      },
+      "tabsOrg": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "history": "History"
+      },
+      "detailTabs": {
+        "details": "Details",
+        "chat": "Chat"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "denied": "Denied",
+        "completed": "Completed",
+        "canceled": "Canceled"
+      },
+      "statusOrg": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "denied": "Denied",
+        "completed": "Completed",
+        "canceled": "Canceled"
+      },
+      "timeline": {
+        "sent": "Sent",
+        "inReview": "In Review",
+        "approved": "Approved",
+        "denied": "Denied",
+        "completed": "Completed"
+      },
+      "card": {
+        "noMessages": "No messages yet",
+        "openChat": "Open chat",
+        "waitingResponse": "Waiting for response",
+        "cancelApplication": "Cancel application",
+        "nextStep": "Next step",
+        "evaluate": "Evaluate",
+        "updatedAgo": "Updated {time}",
+        "appliedOn": "applied on {date}"
+      },
+      "detail": {
+        "quickSummary": "Quick Summary",
+        "requirements": "Requirements",
+        "requirementsPlaceholder": "View requirements in opportunity",
+        "nextSteps": "Next Steps",
+        "actions": "Actions",
+        "nextStepsPending": "The organization will review and may contact you via chat.",
+        "nextStepsApproved": "Coordinate details in chat and follow the instructions below.",
+        "nextStepsCompleted": "Evaluate the experience.",
+        "markCompleted": "Mark as completed?",
+        "cancelApplication": "Cancel application",
+        "evaluate": "Evaluate",
+        "chatPlaceholder": "Send a message to introduce yourself and confirm availability."
+      },
       "submission": {
         "title": "Confirm application?",
         "subtitle": "The organization will review and respond via the app.",
@@ -615,12 +674,16 @@
             "title": {
               "approved": "Approve application?",
               "denied": "Reject application?",
-              "pending": "Reopen application?"
+              "pending": "Reopen application?",
+              "completed": "Mark as completed?",
+              "canceled": "Cancel application?"
             },
             "text": {
               "approved": "The volunteer will be able to contact you",
               "denied": "The volunteer will not be able to contact you or resend the application. You can undo this action at any time.",
-              "pending": "You will be able to approve or reject this volunteer again."
+              "pending": "You will be able to approve or reject this volunteer again.",
+              "completed": "This application will be marked as completed.",
+              "canceled": "This application will be canceled and cannot be reopened."
             }
           }
         },
@@ -802,7 +865,6 @@
       "home": "Home",
       "explore": "Explore",
       "applications": "Applications",
-      "conversations": "Conversations",
       "candidates": "Candidates",
       "profile": "Profile",
       "opportunities": "Opportunities"
