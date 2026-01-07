@@ -16,7 +16,8 @@
     "db:migrate": "cd packages/supabase && supabase db push",
     "db:reset": "cd packages/supabase && supabase db reset",
     "db:reset:remote": "cd packages/supabase && supabase db reset --linked",
-    "db:status": "cd packages/supabase && supabase migration list"
+    "db:status": "cd packages/supabase && supabase migration list",
+    "db:grant-super-admin": "cd packages/supabase && pnpm grant-super-admin"
   },
   "devDependencies": {
     "turbo": "^2.3.0"

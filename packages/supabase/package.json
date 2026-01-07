@@ -5,6 +5,12 @@
   "description": "Supabase migrations and database schema",
   "main": "index.js",
   "scripts": {
-    "lint": "echo 'No linting configured for supabase package'"
+    "lint": "echo 'No linting configured for supabase package'",
+    "grant-super-admin": "tsx scripts/grant-super-admin.ts"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.44.3",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.7.0"
   }
 }
