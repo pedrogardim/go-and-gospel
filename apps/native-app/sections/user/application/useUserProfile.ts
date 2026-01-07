@@ -49,12 +49,29 @@ const mapToUserProfile = async (
   };
 };
 
+const emptyProfile: UserProfile = {
+  id: 0,
+  user_id: "",
+  name: "",
+  description: "",
+  is_verified: false,
+  type: "ministry",
+  images: [],
+  interests: [],
+  created_at: "",
+  updated_at: "",
+};
+
 export const useUserProfile = (userId?: string) => {
   const { repo, client } = useApi();
   const { user } = useUserStore();
   const id = userId || user.id;
 
-  const { data: profile } = useQuery({
+  const {
+    data: profile,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["profile", id],
     queryFn: async () => {
       if (!id || !repo?.profileVolunteer) return null;
@@ -64,16 +81,9 @@ export const useUserProfile = (userId?: string) => {
     enabled: !!id && !!repo?.profileVolunteer,
   });
 
-  return profile || {
-    id: 0,
-    user_id: id || "",
-    name: "",
-    description: "",
-    is_verified: false,
-    type: "ministry",
-    images: [],
-    interests: [],
-    created_at: "",
-    updated_at: "",
+  return {
+    profile: profile || emptyProfile,
+    isLoading,
+    error,
   };
 };

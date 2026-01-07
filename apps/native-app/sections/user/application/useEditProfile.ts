@@ -14,7 +14,7 @@ import { MinistryType } from "@/user/domain/MinistryType";
 export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: VoidFunction }) => {
   const { user } = useUserStore();
   const queryClient = useQueryClient();
-  const profile = useUserProfile();
+  const { profile } = useUserProfile();
   const { repo, client } = useApi();
 
   const { name, description, images, interests, type } = profile as UserProfile;
