@@ -9,7 +9,7 @@ export const EditProfileSkeleton = () => {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ paddingBottom: 24 }}
     >
-      <View className="gap-y-6 px-4">
+      <View className="gap-y-6">
         {/* Title Skeleton */}
         <View className="h-9 w-48 rounded mb-4 overflow-hidden">
           <Skeleton />
@@ -100,4 +100,3 @@ export const EditProfileSkeleton = () => {
     </ScrollView>
   );
 };
-

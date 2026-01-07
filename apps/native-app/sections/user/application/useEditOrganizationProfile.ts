@@ -56,16 +56,9 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       throw new Error("User not authenticated or repository not available");
     }
 
-    // Map location data if provided, otherwise preserve existing location
-    // Always include location_address to ensure it's persisted (either new value or existing)
+    // Map location data - only update location_geography if user selected a new location
+    // Always preserve/update location_address
     const location_address = data.location?.locationName || profile.location_address || null;
-    
-    console.log("Location update:", {
-      hasNewLocation: !!data.location,
-      newLocationName: data.location?.locationName,
-      existingLocationAddress: profile.location_address,
-      finalLocationAddress: location_address,
-    });
     
     // Prepare profile update data
     const profileUpdateData: Partial<{
@@ -78,24 +71,20 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       location_geography?: string; // WKT format: POINT(longitude latitude)
     }> = {
       org_name: data.org_name,
-      description: data.description || null,
-      website: data.website || null,
-      cnpj: data.cnpj || null,
-      photo_url: data.photo_url || null,
-      location_address, // Always include to preserve or update location name
+      description: data.description || undefined,
+      website: data.website || undefined,
+      cnpj: data.cnpj || undefined,
+      photo_url: data.photo_url || undefined,
+      location_address: location_address || undefined, // Always include to preserve or update location name
     };
 
-    // Update location_geography if location coordinates are provided
+    // Only update location_geography if user selected a new location from LocationAutocomplete
+    // If location object exists with coordinates, it means user selected a new location
     if (data.location?.latitude !== undefined && data.location?.longitude !== undefined) {
-      // Use WKT format: POINT(longitude latitude) for PostGIS
+      // User selected a new location - update location_geography
       profileUpdateData.location_geography = `POINT(${data.location.longitude} ${data.location.latitude})`;
-    } else if (profile.lat !== undefined && profile.long !== undefined) {
-      // If location exists in profile but not in form data, preserve existing location_geography
-      profileUpdateData.location_geography = `POINT(${profile.long} ${profile.lat})`;
-    } else if (!profile.lat && !profile.long && !data.location) {
-      // If no existing location and no new location provided, require location
-      throw new Error("Location is required. Please select a location on the map.");
     }
+    // If no new location selected, don't touch location_geography (preserve existing or leave as null)
 
     // Update organization profile using direct client update to handle location_geography
     const { error: updateError } = await client
@@ -161,15 +150,18 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
   useEffect(() => {
     if (!profile || !profile.user_id || !client) return;
 
-    // Map location data if available
-    const location: LocationValue | undefined =
-      profile.location_address && profile.lat !== undefined && profile.long !== undefined
-        ? {
-            locationName: profile.location_address,
-            latitude: profile.lat,
-            longitude: profile.long,
-          }
-        : undefined;
+    // Create location object with location_address for display
+    // Only include coordinates if they exist (for validation), but LocationAutocomplete
+    // will use location_address to display the value
+    const location: LocationValue | undefined = profile.location_address
+      ? {
+          locationName: profile.location_address,
+          // Include coordinates if available, otherwise use dummy values
+          // LocationAutocomplete will show location_address regardless
+          latitude: profile.lat ?? 0,
+          longitude: profile.long ?? 0,
+        }
+      : undefined;
 
     // Fetch current organization area mapping
     const fetchCurrentAreaMapping = async () => {
@@ -195,6 +187,30 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
     fetchCurrentAreaMapping();
   }, [profile, form, client]);
 
-  return { form, onSubmit, isLoading };
+  // Function to save only the photo field (called automatically after image upload)
+  const savePhotoOnly = async (photoUrl: string) => {
+    if (!user?.id || !client) {
+      return;
+    }
+
+    try {
+      const { error: updateError } = await client
+        .from("profiles_organizations")
+        .update({ photo_url: photoUrl })
+        .eq("user_id", user.id);
+
+      if (updateError) {
+        throw updateError;
+      }
+
+      // Invalidate queries to refresh profile data
+      queryClient.invalidateQueries(["organization-profile", user.id]);
+    } catch (error) {
+      console.error("Error saving photo:", error);
+      throw error;
+    }
+  };
+
+  return { form, onSubmit, isLoading, savePhotoOnly };
 };
 

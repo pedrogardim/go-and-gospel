@@ -186,5 +186,23 @@ export const useEditProfile = ({ onSuccess: onSuccessCallback }: { onSuccess: Vo
     });
   }, [profile, form, name, description, images, interests, type]);
 
-  return { form, onSubmit, isLoading };
+  // Function to save only the photo field (called automatically after image upload)
+  const savePhotoOnly = async (photoUrl: string) => {
+    if (!user?.id || !repo?.profileVolunteer) {
+      return;
+    }
+
+    try {
+      await repo.profileVolunteer.updateByUserId(user.id, {
+        photo_url: photoUrl,
+      });
+      // Invalidate queries to refresh profile data
+      queryClient.invalidateQueries(["profile", user.id]);
+    } catch (error) {
+      console.error("Error saving photo:", error);
+      throw error;
+    }
+  };
+
+  return { form, onSubmit, isLoading, savePhotoOnly };
 };

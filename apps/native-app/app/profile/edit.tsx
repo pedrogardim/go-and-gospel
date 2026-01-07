@@ -34,9 +34,9 @@ export default function EditProfile() {
         <Text className="font-bold text-3xl mb-4">{t("profiling.titles.edit")}</Text>
       </View>
       {isOrganization ? (
-        <EditOrganizationProfile onSuccess={() => router.back()} />
+        <EditOrganizationProfile onSuccess={router.back} />
       ) : (
-        <EditVolunteerProfile onSuccess={() => router.back()} />
+        <EditVolunteerProfile onSuccess={router.back} />
       )}
     </Container>
   );
