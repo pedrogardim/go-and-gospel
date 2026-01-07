@@ -8,6 +8,7 @@ import clsx from "clsx";
 import { usePickImageUpload } from "@/common/hooks/media/useImagePickUpload";
 import { Control, useController } from "react-hook-form";
 import { deleteFile } from "@/utils/s3";
+import { useApi } from "@/common/context/ApiContext";
 
 export interface ImagePickerProps {
   image?: string;
@@ -19,6 +20,7 @@ export interface ImagePickerProps {
   control?: Control<any, any>;
   className?: string;
   style?: object[];
+  onImageUploaded?: (url: string) => Promise<void> | void;
 }
 
 const ImagePicker: React.FC<ImagePickerProps> = ({
@@ -30,8 +32,10 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
   disabled,
   control,
   style,
+  onImageUploaded,
 }) => {
   const { pickImage, isLoading } = usePickImageUpload();
+  const { client } = useApi();
   const { field, fieldState, formState } = useController({
     control,
     defaultValue: "",
@@ -43,11 +47,22 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
 
   const handlePress = async () => {
     const url = await pickImage(field.value);
-    field.onChange(url);
+    if (url) {
+      field.onChange(url);
+      // Auto-save profile if callback provided (to avoid orphan files)
+      if (onImageUploaded) {
+        try {
+          await onImageUploaded(url);
+        } catch (err) {
+          console.error("Error auto-saving profile after image upload:", err);
+          // Don't throw - image is already uploaded and set in form
+        }
+      }
+    }
   };
 
   const handleDelete = async () => {
-    await deleteFile(field.value);
+    await deleteFile(field.value, client);
     field.onChange("");
   };
 

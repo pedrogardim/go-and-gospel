@@ -31,10 +31,19 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
   className,
 }) => {
   const { field, fieldState } = useController({ control, name });
+  const location = field.value as LocationValue;
   const [searchValue, setSearchValue] = useState("");
   const [showOptions, setShowOptions] = useState(false);
   const [isSelecting, setIsSelecting] = useState(false);
-  const location = field.value as LocationValue;
+
+  // Initialize and sync searchValue with location value when it changes (e.g., form initialization)
+  useEffect(() => {
+    if (location?.locationName) {
+      setSearchValue(location.locationName);
+    } else {
+      setSearchValue("");
+    }
+  }, [location]);
 
   const { data: autoCompleteOptions, refetch: triggerAutoCompleteFetch } = useQuery({
     queryKey: ["autoComplete", searchValue],
@@ -45,7 +54,6 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
   const onLocationPress = async ({ place_id, description }: AutoCompleteResult) => {
     setIsSelecting(true);
     setShowOptions(false); // Close options immediately
-    console.log("onLocationPress", place_id, description);
 
     try {
       const placeInfo = await getPlaceDetails(place_id);
@@ -100,14 +108,14 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
     }
   }, [searchValue]);
 
-  const displayValue = location?.locationName || "";
+  const displayValue = searchValue || location?.locationName || "";
   const errorMessage = fieldState.error?.message;
 
   return (
     <View className={className}>
       <Input
         label={label}
-        value={displayValue || searchValue}
+        value={displayValue}
         onChangeText={handleChangeText}
         onFocus={handleFocus}
         placeholder={placeholder}

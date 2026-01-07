@@ -1,79 +1,43 @@
-import { useMemo } from "react";
-import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import colors from "tailwindcss/colors";
-
-import { Button, Collapsable, Container, ImagePicker, Input, TagCloud, Text } from "@/components";
+import { View } from "react-native";
+import { Text, Container } from "@/components";
+import { useUserVariant } from "@/user/application/useUserVariant";
+import { EditProfileSkeleton } from "@/user/components/EditProfileSkeleton";
+import { EditVolunteerProfile } from "@/user/components/EditVolunteerProfile";
+import { EditOrganizationProfile } from "@/user/components/EditOrganizationProfile";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
-import { useEditProfile } from "@/user/application/useEditProfile";
-import { ministryTypes } from "@/user/domain/MinistryType";
+import { useOrganizationAreas } from "@/user/application/useOrganizationAreas";
 
 export default function EditProfile() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { skills } = useVolunteerSkills();
+  const variant = useUserVariant();
+  const isOrganization = variant === "organization";
 
-  const { form, onSubmit } = useEditProfile({
-    onSuccess: () => router.back(),
-  });
-  const { bottom } = useSafeAreaInsets();
+  // Check loading states
+  const { isLoading: skillsLoading } = useVolunteerSkills();
+  const { isLoading: areasLoading } = useOrganizationAreas();
+  const isLoading = isOrganization ? areasLoading : skillsLoading;
 
-  const options = useMemo(
-    () =>
-      skills.map((skill) => ({
-        value: skill.id.toString(),
-        label: skill.skill_name,
-        icon: skill.icon,
-        color: skill.color as keyof typeof colors,
-      })),
-    [skills]
-  );
-
-  const ministryTypesOptions = useMemo(
-    () =>
-      Object.entries(ministryTypes).map(([key, value]) => ({
-        ...value,
-        value: key,
-        label: t(`ministry.types.${key}`),
-      })),
-    [t]
-  );
+  if (isLoading) {
+    return (
+      <Container showBack>
+        <EditProfileSkeleton />
+      </Container>
+    );
+  }
 
   return (
     <Container showBack scroll>
-      <View className="gap-y-6" style={{ paddingBottom: bottom }}>
+      <View className="px-4 pt-4">
         <Text className="font-bold text-3xl mb-4">{t("profiling.titles.edit")}</Text>
-        <ImagePicker icon="camera" name="picture" control={form.control} />
-        <Input label={t(`profiling.fields.name.label`)} name="name" control={form.control} />
-        <Collapsable className="flex-1">
-          <TagCloud
-            label={t(`profiling.fields.ministryType.label`)}
-            name="ministryType"
-            max={1}
-            options={ministryTypesOptions}
-            control={form.control}
-          />
-        </Collapsable>
-        <Input
-          label={t(`profiling.fields.bio.label`)}
-          name="bio"
-          type="textarea"
-          className="min-h-32"
-          control={form.control}
-        />
-        <Collapsable className="flex-1 mb-4">
-          <TagCloud
-            label={t(`profiling.fields.interests.label`)}
-            name="interests"
-            control={form.control}
-            options={options}
-          />
-        </Collapsable>
-
-        <Button label={t("action.save")} onPress={onSubmit} />
       </View>
+      {isOrganization ? (
+        <EditOrganizationProfile onSuccess={router.back} />
+      ) : (
+        <EditVolunteerProfile onSuccess={router.back} />
+      )}
     </Container>
   );
 }

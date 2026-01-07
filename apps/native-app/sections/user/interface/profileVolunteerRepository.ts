@@ -17,6 +17,21 @@ export class ProfileVolunteerRepository extends Repository<ProfileVolunteer> {
     if (error) return null;
     return data as ProfileVolunteer;
   };
+
+  updateByUserId = async (
+    userId: string,
+    updatedData: Partial<Omit<ProfileVolunteer, "user_id" | "created_at" | "updated_at">>
+  ): Promise<ProfileVolunteer> => {
+    const { data, error } = await this.client
+      .from<string, ProfileVolunteer>(this.tableName)
+      .update(updatedData as any)
+      .eq("user_id", userId)
+      .select("*")
+      .single();
+
+    if (error) throw error;
+    return data as ProfileVolunteer;
+  };
 }
 
 
