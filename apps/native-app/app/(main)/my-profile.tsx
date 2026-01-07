@@ -174,7 +174,7 @@ export default function MyProfile() {
   const variant = useUserVariant();
 
   // Todos los hooks deben llamarse ANTES de cualquier early return
-  const volunteerProfile = useUserProfile();
+  const { profile: volunteerProfile } = useUserProfile();
   const { profile: orgProfile, isLoading: orgLoading } = useOrganizationProfile();
   const { skills } = useVolunteerSkills();
 
