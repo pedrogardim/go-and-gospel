@@ -21,7 +21,6 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
 }) => {
   const router = useRouter();
   const { t } = useTranslation();
-  const [favorite, setFavorite] = useState(isFavorited);
   const [showCandidates, setShowCandidates] = useState(false);
 
   // Memoized formatted values
@@ -44,7 +43,6 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
     (e: any) => {
       e.stopPropagation();
       if (variant !== "visitor") {
-        setFavorite((prev: boolean) => !prev);
         onFavorite?.(opportunity.id);
       }
     },
@@ -91,7 +89,7 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
         onPress={handlePress}
         matchScore={matchScore}
         formattedDate={formattedDate}
-        isFavorited={favorite}
+        isFavorited={isFavorited}
         onFavorite={handleFavorite}
         onApply={handleApply}
         userApplication={userApplication}
