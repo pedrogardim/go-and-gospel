@@ -174,12 +174,8 @@ export const useExploreOpportunities = ({
       let processedData: OpportunityWithMatch[] = data;
 
       // Manual client-side filtering if repo doesn't strictly support it yet (safe fallback)
-      if (filters) {
-        if (filters.showFavoritesOnly) {
-          // TODO: Filter favorites
-        }
-        // Date range, periods etc could be double-checked here if needed
-      }
+      // Note: Favorites filtering is handled in the feed screen component for better performance
+      // Date range, periods etc could be double-checked here if needed
 
       // Calculate match scores for volunteers
       if (userType === UserType.Volunteer) {
