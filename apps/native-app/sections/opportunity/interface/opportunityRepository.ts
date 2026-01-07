@@ -55,9 +55,8 @@ export class OpportunityRepository extends Repository<Opportunity> {
     // If specific categories are selected, use them as requirements. Otherwise use user interests.
     // We cast interests/categories to any[] to avoid strict type issues with RPC if it expects int[] but we have strings.
     // Assuming backend handles or we rely on the relaxed types.
-    const requirements = (input.categories && input.categories.length > 0) 
-      ? input.categories 
-      : input.interests;
+    const requirements =
+      input.categories && input.categories.length > 0 ? input.categories : input.interests;
 
     // RPC function accepts NULL for lat/long and distance
     // When distance is NULL, no distance filtering is applied (shows all opportunities)
@@ -73,8 +72,8 @@ export class OpportunityRepository extends Repository<Opportunity> {
 
     console.log("[OpportunityRepository] Calling RPC with params:", {
       ...rpcParams,
-      p_requirements: Array.isArray(rpcParams.p_requirements) 
-        ? `${rpcParams.p_requirements.length} items` 
+      p_requirements: Array.isArray(rpcParams.p_requirements)
+        ? `${rpcParams.p_requirements.length} items`
         : rpcParams.p_requirements,
     });
 
@@ -94,28 +93,28 @@ export class OpportunityRepository extends Repository<Opportunity> {
       count: data?.length || 0,
       sample: data?.[0] ? { id: data[0].id, title: data[0].title } : null,
     });
-    
+
     let opportunities = data as Opportunity[];
 
     // Client-side filtering for fields not handled by RPC
     if (input.period || input.duration || input.startDate || input.endDate) {
-      opportunities = opportunities.filter(opp => {
+      opportunities = opportunities.filter((opp) => {
         // Filter by Period
         if (input.period && opp.period !== input.period) return false;
-        
+
         // Filter by Duration (exact match or <= ?) Assuming exact or similar
-        // If duration is logic (e.g. "less than 4 hours"), we'd need more logic. 
+        // If duration is logic (e.g. "less than 4 hours"), we'd need more logic.
         // For now assuming exact match if provided.
         if (input.duration && opp.duration !== input.duration) return false;
 
         // Filter by Date Range
         if (input.startDate || input.endDate) {
           if (!opp.start_date && !opp.end_date) return false; // If no date on opp, excludes it?
-          // TODO: Implement proper overlap logic. 
+          // TODO: Implement proper overlap logic.
           // For now, if opp start_date is after filter start_date
           const oppStart = opp.start_date ? new Date(opp.start_date) : null;
           // const oppEnd = opp.end_date ? new Date(opp.end_date) : null;
-          
+
           if (input.startDate && oppStart && oppStart < input.startDate) return false;
           if (input.endDate && oppStart && oppStart > input.endDate) return false;
         }
@@ -153,5 +152,83 @@ export class OpportunityRepository extends Repository<Opportunity> {
     }`;
 
     return await this.get(listOpportunityFilters, select);
+  };
+
+  // =====================================================
+  // Favorites Methods
+  // =====================================================
+
+  /**
+   * Toggle favorite status for an opportunity
+   * @param opportunityId - The opportunity ID
+   * @param userId - The user ID
+   * @returns Promise<boolean> - The new favorite state (true if favorited, false if unfavorited)
+   */
+  toggleFavorite = async (opportunityId: string, userId: string): Promise<boolean> => {
+    // First check if already favorited
+    const { data: existing } = await this.client
+      .from("favorites")
+      .select("user_id")
+      .eq("user_id", userId)
+      .eq("opportunity_id", opportunityId)
+      .single();
+
+    if (existing) {
+      // Delete if exists (unfavorite)
+      const { error } = await this.client
+        .from("favorites")
+        .delete()
+        .eq("user_id", userId)
+        .eq("opportunity_id", opportunityId);
+
+      if (error) throw error;
+      return false;
+    } else {
+      // Insert if doesn't exist (favorite)
+      const { error } = await this.client.from("favorites").insert({
+        user_id: userId,
+        opportunity_id: opportunityId,
+      });
+
+      if (error) throw error;
+      return true;
+    }
+  };
+
+  /**
+   * Get all favorited opportunity IDs for a user
+   * @param userId - The user ID
+   * @returns Promise<string[]> - Array of favorited opportunity IDs
+   */
+  getUserFavorites = async (userId: string): Promise<string[]> => {
+    const { data, error } = await this.client
+      .from("favorites")
+      .select("opportunity_id")
+      .eq("user_id", userId);
+
+    if (error) throw error;
+    return (data || []).map((fav) => fav.opportunity_id as string);
+  };
+
+  /**
+   * Check if an opportunity is favorited by a user
+   * @param opportunityId - The opportunity ID
+   * @param userId - The user ID
+   * @returns Promise<boolean> - True if favorited, false otherwise
+   */
+  isFavorited = async (opportunityId: string, userId: string): Promise<boolean> => {
+    const { data, error } = await this.client
+      .from("favorites")
+      .select("user_id")
+      .eq("user_id", userId)
+      .eq("opportunity_id", opportunityId)
+      .single();
+
+    if (error && error.code !== "PGRST116") {
+      // PGRST116 is "not found" which is expected when not favorited
+      throw error;
+    }
+
+    return !!data;
   };
 }
