@@ -15,6 +15,8 @@ import { useHomeMetrics } from "@/home/application/useHomeMetrics";
 import { useOpportunityApplicationsCount } from "@/application/application/useOpportunityApplicationsCount";
 import { useUserApplicationsMap } from "@/application/application/useUserApplicationsMap";
 import { useToggleOpportunityActive } from "@/opportunity/application/useToggleOpportunityActive";
+import { useToggleFavorite } from "@/opportunity/application/useToggleFavorite";
+import { useUserFavorites } from "@/opportunity/application/useUserFavorites";
 import { useModal } from "@/auth/context/modalContext";
 
 import HomeHeader from "@/home/components/HomeHeader";
@@ -96,7 +98,20 @@ export default function Index() {
     variant === "volunteer" ? opportunityIds : []
   );
   
+  // Volunteer-specific hooks: fetch favorites
+  const { isFavorited: checkIsFavorited, favoriteIds } = useUserFavorites();
+  
   const toggleActiveMutation = useToggleOpportunityActive();
+  const toggleFavoriteMutation = useToggleFavorite();
+
+  // Filter opportunities by favorites if filter is enabled
+  const filteredOpportunities = useMemo(() => {
+    if (filters?.showFavoritesOnly && variant === "volunteer" && favoriteIds.length > 0) {
+      const favoritesSet = new Set(favoriteIds);
+      return opportunities.filter((opp) => favoritesSet.has(opp.id));
+    }
+    return opportunities;
+  }, [opportunities, filters?.showFavoritesOnly, variant, favoriteIds]);
 
   // Handlers
   const handleRefresh = useCallback(async () => {
@@ -123,10 +138,21 @@ export default function Index() {
     }
   }, [hasMore, loadingMore, loadMore, viewMode]);
 
-  const handleFavorite = useCallback((opportunityId: string) => {
-    console.log("Toggle favorite:", opportunityId);
-    // TODO: Implement favorite logic
-  }, []);
+  const handleFavorite = useCallback(
+    (opportunityId: string) => {
+      // Only allow favorites for authenticated volunteers
+      if (variant !== "volunteer" || !user?.id) {
+        return;
+      }
+
+      const currentlyFavorited = checkIsFavorited(opportunityId);
+      toggleFavoriteMutation.mutate({
+        opportunityId,
+        currentFavorited: currentlyFavorited,
+      });
+    },
+    [variant, user?.id, checkIsFavorited, toggleFavoriteMutation]
+  );
 
   const handleApply = useCallback(
     async (opportunity: Opportunity) => {
@@ -187,12 +213,13 @@ export default function Index() {
         onFavorite={handleFavorite}
         onApply={handleApply}
         onToggleActive={handleToggleActive}
+        isFavorited={variant === "volunteer" ? checkIsFavorited(item.id) : false}
         applicantsCount={applicantsCounts?.[item.id] || 0}
         newApplicantsCount={0}
         userApplication={userApplicationsMap?.[item.id] || null}
       />
     ),
-    [variant, handleFavorite, handleApply, handleToggleActive, applicantsCounts, userApplicationsMap]
+    [variant, handleFavorite, handleApply, handleToggleActive, checkIsFavorited, applicantsCounts, userApplicationsMap]
   );
 
   // Fixed Header (DNS Layout)
@@ -286,7 +313,7 @@ export default function Index() {
       <View className="flex-1">
         {viewMode === "list" ? (
           <FlatList
-            data={opportunities}
+            data={filteredOpportunities}
             className="max-w-screen-md mx-auto w-full"
             renderItem={renderItem}
             keyExtractor={(item) => item.id}
@@ -307,7 +334,7 @@ export default function Index() {
         ) : (
           <View className="flex-1 relative">
             <ExploreMap
-              opportunities={opportunities}
+              opportunities={filteredOpportunities}
               userLocation={location}
               onSelectOpportunity={(opp) => router.push(`/opportunity/${opp.id}`)}
               variant={variant}

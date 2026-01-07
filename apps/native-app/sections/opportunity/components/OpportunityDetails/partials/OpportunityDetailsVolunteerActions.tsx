@@ -1,13 +1,15 @@
-import { View, Alert } from "react-native";
+import { View, Alert, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import { Button, Text } from "@/components";
 import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { Application, ApplicationStatus } from "@/application/domain/Application";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useAuthStore } from "@/auth/store/useAuthStore";
-import { useSaveOpportunity } from "@/opportunity/application/useSaveOpportunity";
+import { useToggleFavorite } from "@/opportunity/application/useToggleFavorite";
+import { useUserFavorites } from "@/opportunity/application/useUserFavorites";
 import { shareOpportunity } from "@/opportunity/utils/sharing";
 import { useModal } from "@/auth/context/modalContext";
 import { useUserVariant } from "@/user/application/useUserVariant";
@@ -25,9 +27,12 @@ export const OpportunityDetailsVolunteerActions = ({
   const router = useRouter();
   const { user } = useUserStore();
   const { session } = useAuthStore();
-  const { isSaved, toggleSave } = useSaveOpportunity(opportunity.id);
+  const { isFavorited: checkIsFavorited } = useUserFavorites();
+  const toggleFavoriteMutation = useToggleFavorite();
   const { openApplicationModal, openAuthGate } = useModal();
   const variant = useUserVariant();
+
+  const isFavorited = checkIsFavorited(opportunity.id);
 
   const handleApply = async () => {
     // For visitors, show AuthGate modal
@@ -45,13 +50,16 @@ export const OpportunityDetailsVolunteerActions = ({
     await shareOpportunity(opportunity);
   };
 
-  const handleSave = () => {
+  const handleFavorite = () => {
     if (!session || !user?.id) {
       Alert.alert("Faça login para continuar");
       router.push("/onboarding/auth/login" as any);
       return;
     }
-    toggleSave();
+    toggleFavoriteMutation.mutate({
+      opportunityId: opportunity.id,
+      currentFavorited: isFavorited,
+    });
   };
 
   // Determine application button state
@@ -125,15 +133,30 @@ export const OpportunityDetailsVolunteerActions = ({
 
       {/* Secondary CTAs - Side by Side */}
       <View className="flex-row space-x-2">
-        <Button
-          className="flex-1 mr-2"
-          label={
-            isSaved ? t("opportunity.details.actions.saved") : t("opportunity.details.actions.save")
-          }
-          icon={isSaved ? "bookmark" : "bookmark-outline"}
-          variant="secondary"
-          onPress={handleSave}
-        />
+        <TouchableOpacity
+          onPress={handleFavorite}
+          className={`flex-1 mr-2 flex-row items-center justify-center rounded-full border-2 py-2 pl-9 pr-7 min-h-[44px] ${
+            isFavorited ? "border-amber-500" : "border-primary"
+          }`}
+          activeOpacity={0.8}
+        >
+          <MaterialCommunityIcons
+            name={isFavorited ? "heart" : "heart-outline"}
+            size={20}
+            color={isFavorited ? "#F59E0B" : "#1E3A8A"}
+          />
+          <Text
+            className={`ml-2 font-bold text-base flex-1 ${
+              isFavorited ? "text-amber-500" : "text-primary"
+            }`}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          >
+            {isFavorited
+              ? t("home.card.unfavorite", "Remover dos favoritos")
+              : t("home.card.favorite", "Favorito")}
+          </Text>
+        </TouchableOpacity>
         <Button
           className="flex-1"
           label={t("opportunity.details.actions.share")}
