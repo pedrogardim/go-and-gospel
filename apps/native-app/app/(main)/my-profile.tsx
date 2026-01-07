@@ -162,31 +162,6 @@ const SkillsSection = ({
   );
 };
 
-// Participations Section Component
-const ParticipationsSection = ({ t }: { t: any }) => {
-  // TODO: Replace with actual participations data when available
-  const participations: any[] = [];
-
-  return (
-    <View className="bg-white px-4 py-4 mb-2">
-      <Text className="font-bold text-base mb-3">{t("user.profile.sections.participations")}</Text>
-      {participations.length === 0 ? (
-        <View className="items-center py-8">
-          <Icon name="clipboard-text-outline" className="text-neutral-300 mb-2 text-5xl" />
-          <Text className="text-neutral-500 font-semibold text-center">
-            {t("user.profile.empty.noParticipations")}
-          </Text>
-          <Text className="text-neutral-400 text-sm text-center mt-1">
-            {t("user.profile.empty.noParticipationsSubtitle")}
-          </Text>
-        </View>
-      ) : (
-        <View>{/* TODO: Render participations list */}</View>
-      )}
-    </View>
-  );
-};
-
 export default function MyProfile() {
   const [verifyCodeOpen, setVerifyCodeOpen] = useState(false);
   const { t } = useTranslation();
@@ -277,9 +252,6 @@ export default function MyProfile() {
             skills={skills}
             t={t}
           />
-
-          {/* Participations Section */}
-          {/* <ParticipationsSection t={t} /> */}
 
           {/* Profile Options */}
           <View className="bg-white px-4 py-2">

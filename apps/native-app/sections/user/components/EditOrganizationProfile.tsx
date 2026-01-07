@@ -17,7 +17,7 @@ export const EditOrganizationProfile = ({ onSuccess }: EditOrganizationProfilePr
   const { t } = useTranslation();
   const { bottom } = useSafeAreaInsets();
   const { areas } = useOrganizationAreas();
-  const { form, onSubmit, isLoading } = useEditOrganizationProfile({ onSuccess });
+  const { form, onSubmit, isLoading, savePhotoOnly } = useEditOrganizationProfile({ onSuccess });
 
   const organizationTypeOptions = useMemo(
     () =>
@@ -31,8 +31,13 @@ export const EditOrganizationProfile = ({ onSuccess }: EditOrganizationProfilePr
   );
 
   return (
-    <View className="gap-y-6 px-4" style={{ paddingBottom: bottom }}>
-      <ImagePicker icon="camera" name="photo_url" control={form.control} />
+    <View className="gap-y-6" style={{ paddingBottom: bottom }}>
+      <ImagePicker
+        icon="camera"
+        name="photo_url"
+        control={form.control}
+        onImageUploaded={savePhotoOnly}
+      />
       <Input
         label={t("onboarding.organization.info.name.label", "Organization Name")}
         name="org_name"
@@ -79,4 +84,3 @@ export const EditOrganizationProfile = ({ onSuccess }: EditOrganizationProfilePr
     </View>
   );
 };
-

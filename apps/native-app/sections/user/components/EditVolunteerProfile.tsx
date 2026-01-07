@@ -17,7 +17,7 @@ export const EditVolunteerProfile = ({ onSuccess }: EditVolunteerProfileProps) =
   const { t } = useTranslation();
   const { bottom } = useSafeAreaInsets();
   const { skills } = useVolunteerSkills();
-  const { form, onSubmit, isLoading } = useEditProfile({ onSuccess });
+  const { form, onSubmit, isLoading, savePhotoOnly } = useEditProfile({ onSuccess });
 
   const volunteerOptions = useMemo(
     () =>
@@ -31,8 +31,13 @@ export const EditVolunteerProfile = ({ onSuccess }: EditVolunteerProfileProps) =
   );
 
   return (
-    <View className="gap-y-6 px-4" style={{ paddingBottom: bottom }}>
-      <ImagePicker icon="camera" name="picture" control={form.control} />
+    <View className="gap-y-6" style={{ paddingBottom: bottom }}>
+      <ImagePicker
+        icon="camera"
+        name="picture"
+        control={form.control}
+        onImageUploaded={savePhotoOnly}
+      />
       <Input label={t(`profiling.fields.name.label`)} name="name" control={form.control} />
       <Input
         label={t(`profiling.fields.bio.label`)}
@@ -54,4 +59,3 @@ export const EditVolunteerProfile = ({ onSuccess }: EditVolunteerProfileProps) =
     </View>
   );
 };
-

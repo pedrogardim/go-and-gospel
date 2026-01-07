@@ -32,16 +32,18 @@ const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
 }) => {
   const { field, fieldState } = useController({ control, name });
   const location = field.value as LocationValue;
-  const [searchValue, setSearchValue] = useState(location?.locationName || "");
+  const [searchValue, setSearchValue] = useState("");
   const [showOptions, setShowOptions] = useState(false);
   const [isSelecting, setIsSelecting] = useState(false);
 
-  // Sync searchValue with location value when it changes (e.g., form initialization)
+  // Initialize and sync searchValue with location value when it changes (e.g., form initialization)
   useEffect(() => {
-    if (location?.locationName && !showOptions) {
+    if (location?.locationName) {
       setSearchValue(location.locationName);
+    } else {
+      setSearchValue("");
     }
-  }, [location?.locationName]);
+  }, [location]);
 
   const { data: autoCompleteOptions, refetch: triggerAutoCompleteFetch } = useQuery({
     queryKey: ["autoComplete", searchValue],
