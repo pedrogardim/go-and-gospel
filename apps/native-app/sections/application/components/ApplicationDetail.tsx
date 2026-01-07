@@ -111,7 +111,13 @@ export const ApplicationDetail = ({ application }: { application: Application })
           <UserPhoto
             source={{ uri: data.image }}
             className="h-10 w-10 mr-3"
-            onPress={() => router.push(`/profile/${isVolunteer ? orgProfile?.user_id : user_id}`)}
+            onPress={() =>
+              router.push(
+                `/profile/${
+                  isVolunteer ? orgProfile?.user_id || opportunity?.org_user_id : user_id
+                }`
+              )
+            }
           />
           <View className="flex-1">
             <Text className="font-semibold text-base text-neutral-900" numberOfLines={1}>
