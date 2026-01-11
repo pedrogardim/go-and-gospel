@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react";
-import { View, ScrollView } from "react-native";
+import { View, ScrollView, Platform } from "react-native";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import { useRouter, useFocusEffect } from "expo-router";
@@ -220,14 +220,16 @@ export default function MyProfile() {
 
   return (
     <View className="flex-1 bg-neutral-100">
-      {/* Header */}
-      <View className="bg-white" style={{ paddingTop: top }}>
-        <HomeHeader
-          userName={displayProfile.name || user?.email?.split("@")[0] || ""}
-          notificationCount={0}
-          title={t("screen.profile", "Profile")}
-        />
-      </View>
+      {/* Header - only on native (web has persistent header in root layout) */}
+      {Platform.OS !== "web" && (
+        <View className="bg-white" style={{ paddingTop: top }}>
+          <HomeHeader
+            userName={displayProfile.name || user?.email?.split("@")[0] || ""}
+            notificationCount={0}
+            title={t("screen.profile", "Profile")}
+          />
+        </View>
+      )}
 
       {/* Content */}
       {isLoading ? (
