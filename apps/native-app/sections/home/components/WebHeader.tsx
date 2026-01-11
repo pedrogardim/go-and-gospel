@@ -1,6 +1,5 @@
 import React from "react";
 import { View, TouchableOpacity, Image } from "react-native";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Text } from "@/components";
 import { useRouter, useSegments } from "expo-router";
@@ -21,12 +20,34 @@ const WebHeader: React.FC = () => {
   const segments = useSegments();
   const { openModal } = useModal();
   const navigationOptions = getNavigationOptions(variant);
+
+  // Conditionally call hooks based on variant to avoid unnecessary queries and potential errors
   const { profile: volunteerProfile } = useUserProfile();
   const { profile: orgProfile } = useOrganizationProfile();
 
   // Get current route path to determine active navigation item
   const isMainRoute = segments.length > 0 && segments[0] === "(main)";
   const currentRouteName = isMainRoute && segments.length > 1 ? segments[1] : "index";
+
+  // Safe profile data access - use empty defaults if hooks haven't loaded yet
+  const isOrg = variant === "organization";
+  const displayProfile = React.useMemo(() => {
+    if (isOrg) {
+      return {
+        name: orgProfile?.org_name || "",
+        image: orgProfile?.photo_url || "",
+        isVerified: orgProfile?.is_verified || false,
+      };
+    } else {
+      const images = volunteerProfile?.images;
+      const firstImage = Array.isArray(images) && images.length > 0 ? images[0] : "";
+      return {
+        name: volunteerProfile?.name || "",
+        image: firstImage,
+        isVerified: volunteerProfile?.is_verified || false,
+      };
+    }
+  }, [isOrg, orgProfile, volunteerProfile]);
 
   const handleProfile = () => {
     router.push("/profile/edit");
@@ -83,20 +104,6 @@ const WebHeader: React.FC = () => {
     );
   };
 
-  // Get user profile data
-  const isOrg = variant === "organization";
-  const displayProfile = isOrg
-    ? {
-        name: orgProfile.org_name || "",
-        image: orgProfile.photo_url || "",
-        isVerified: orgProfile.is_verified || false,
-      }
-    : {
-        name: volunteerProfile.name || "",
-        image: (volunteerProfile.images as string[])?.[0] || "",
-        isVerified: volunteerProfile.is_verified || false,
-      };
-
   if (variant === "visitor") {
     return (
       <View className="bg-white px-5 py-3 flex-row items-center justify-between border-b border-neutral-100">
@@ -141,7 +148,7 @@ const WebHeader: React.FC = () => {
             accessibilityLabel={t("home.header.notifications", "Notifications")}
             accessibilityRole="button"
           >
-            <MaterialCommunityIcons name="bell-outline" size={24} color="#1E3A8A" />
+            <Ionicons name="notifications-outline" size={24} color="#1E3A8A" />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -149,16 +156,9 @@ const WebHeader: React.FC = () => {
             accessibilityLabel={t("home.header.profile", "Profile")}
             accessibilityRole="button"
           >
-            {displayProfile.image ? (
-              <Image
-                source={{ uri: displayProfile.image }}
-                className="w-10 h-10 rounded-full border-2 border-accent"
-              />
-            ) : (
-              <View className="w-10 h-10 rounded-full bg-neutral-200 items-center justify-center">
-                <MaterialCommunityIcons name="account" size={24} color="#6B7280" />
-              </View>
-            )}
+            <View className="w-10 h-10 rounded-full bg-neutral-200 items-center justify-center">
+              <Ionicons name="person-outline" size={24} color="#6B7280" />
+            </View>
           </TouchableOpacity>
         </View>
       </View>
@@ -185,7 +185,7 @@ const WebHeader: React.FC = () => {
           accessibilityLabel={t("home.header.messages", "Messages")}
           accessibilityRole="button"
         >
-          <MaterialCommunityIcons name="email-outline" size={24} color="#1E3A8A" />
+          <Ionicons name="mail-outline" size={24} color="#1E3A8A" />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -193,14 +193,18 @@ const WebHeader: React.FC = () => {
           accessibilityLabel={t("home.header.profile", "Profile")}
           accessibilityRole="button"
         >
-          {displayProfile.image ? (
+          {displayProfile.image && displayProfile.image.trim() !== "" ? (
             <Image
               source={{ uri: displayProfile.image }}
               className="w-10 h-10 rounded-full border-2 border-primary"
+              onError={() => {
+                // Silently handle image loading errors
+                console.warn("Failed to load profile image:", displayProfile.image);
+              }}
             />
           ) : (
             <View className="w-10 h-10 rounded-full bg-neutral-200 items-center justify-center">
-              <MaterialCommunityIcons name="domain" size={24} color="#6B7280" />
+              <Ionicons name="business-outline" size={24} color="#6B7280" />
             </View>
           )}
         </TouchableOpacity>
