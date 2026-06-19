@@ -1,0 +1,6 @@
+@GoAndGospel.Api_HostAddress = http://localhost:5047
+
+GET {{GoAndGospel.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
