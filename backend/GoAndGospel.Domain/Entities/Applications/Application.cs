@@ -1,4 +1,5 @@
 using GoAndGospel.Domain.Base;
+using GoAndGospel.Domain.Entities.Messages;
 using GoAndGospel.Domain.Entities.Opportunities;
 using GoAndGospel.Domain.Entities.Volunteers;
 
@@ -15,6 +16,8 @@ public class Application : Entity
     public ApplicationStatus Status { get; private set; }
     
     public string ApplicationMessage { get; private set; }
+    
+    public virtual List<Message> Messages { get; private set; }
     
     protected Application()
     {
