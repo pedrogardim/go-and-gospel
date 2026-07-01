@@ -1,3 +1,4 @@
+using GoAndGospel.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using GoAndGospel.Domain.Entities.Messages;
 using GoAndGospel.Domain.Entities.Opportunities;
@@ -8,7 +9,7 @@ using GoAndGospel.Domain.Entities.Volunteers;
 namespace GoAndGospel.Infrastructure.Persistence;
 
 public class GoAndGospelDbContext(DbContextOptions<GoAndGospelDbContext> options)
-    : DbContext(options)
+    : DbContext(options), IGoAndGospelDbContext
 {
     public virtual DbSet<Domain.Entities.Applications.Application> Applications { get; set; }
     public virtual DbSet<Message> Messages { get; set; }
