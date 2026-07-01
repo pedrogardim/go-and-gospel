@@ -17,4 +17,8 @@
     
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="Interfaces\IUnitOfWork.cs" />
+  </ItemGroup>
+
 </Project>

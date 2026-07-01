@@ -34,5 +34,4 @@ api.MapGroup("/applications")
 app.UseHttpsRedirection();
 
 app.UseMiddleware<ErrorCatcherMiddleware>();
-app.UseMiddleware<UserTenantMiddleware>();
 app.Run();
