@@ -1,5 +1,6 @@
 using GoAndGospel.Api.Middlewares;
 using GoAndGospel.Api.DependencyInjection;
+using GoAndGospel.Api.Endpoints;
 using GoAndGospel.Infrastructure.DependencyInjection;
 using GoAndGospel.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -23,9 +24,15 @@ using (var scope = app.Services.CreateScope())
     // await DbInitializer.SeedAsync(context);
 }
 
+var api = app.MapGroup("/api");
+
+api.MapGroup("/applications")
+    .WithTags("Applications")
+    .RequireAuthorization()
+    .MapApplicationEndpoints();
+
 app.UseHttpsRedirection();
 
 app.UseMiddleware<ErrorCatcherMiddleware>();
 app.UseMiddleware<UserTenantMiddleware>();
-app.MapControllers();
 app.Run();
