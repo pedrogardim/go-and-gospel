@@ -31,6 +31,30 @@ api.MapGroup("/applications")
     .RequireAuthorization()
     .MapApplicationEndpoints();
 
+api.MapGroup("/profiles")
+    .WithTags("Profiles")
+    .RequireAuthorization()
+    .MapProfileEndpoints();
+
+api.MapGroup("/reference")
+    .WithTags("ReferenceData")
+    .MapReferenceDataEndpoints();
+
+api.MapGroup("/opportunities")
+    .WithTags("Opportunities")
+    .RequireAuthorization()
+    .MapOpportunityEndpoints();
+
+api.MapGroup("/messages")
+    .WithTags("Messages")
+    .RequireAuthorization()
+    .MapMessageEndpoints();
+
+api.MapGroup("/home")
+    .WithTags("Home")
+    .RequireAuthorization()
+    .MapHomeEndpoints();
+
 app.UseHttpsRedirection();
 
 app.UseMiddleware<ErrorCatcherMiddleware>();
