@@ -1,7 +1,6 @@
 using GoAndGospel.Application.Interfaces;
 using GoAndGospel.Infrastructure.Persistence;
 using GoAndGospel.Infrastructure.Persistence.Interceptors;
-using GoAndGospel.Infrastructure.Persistence.UnitOfWork;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
@@ -21,8 +20,7 @@ public static class DependencyInjection
                 .UseSnakeCaseNamingConvention()
                 .AddInterceptors(new UpdateTimestampsInterceptor());
         });
-        
-        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
         services.AddScoped<IGoAndGospelDbContext, GoAndGospelDbContext>();
 
         return services;
