@@ -1,7 +1,13 @@
 using System.Text.Json.Serialization;
 using GoAndGospel.Api.Context;
 using GoAndGospel.Api.Middlewares;
+using GoAndGospel.Application.Application;
 using GoAndGospel.Application.Common;
+using GoAndGospel.Application.Home;
+using GoAndGospel.Application.Messages;
+using GoAndGospel.Application.Opportunities;
+using GoAndGospel.Application.Profiles;
+using GoAndGospel.Application.ReferenceData;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Identity.Web;
 
@@ -29,8 +35,14 @@ public static class DependencyInjection
             });
 
         services.AddScoped<IUserContext, UserContext>();
-        services.AddScoped<UserTenantMiddleware>();
         services.AddScoped<ErrorCatcherMiddleware>();
+
+        services.AddScoped<ApplicationService>();
+        services.AddScoped<OpportunityService>();
+        services.AddScoped<ProfileService>();
+        services.AddScoped<ReferenceDataService>();
+        services.AddScoped<MessageService>();
+        services.AddScoped<HomeService>();
 
         return services;
     }

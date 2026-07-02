@@ -69,11 +69,34 @@ public class ApplicationService(IGoAndGospelDbContext dbContext, IUserContext us
         await dbContext.Applications.AddAsync(opportunity);
         await dbContext.SaveChangesAsync();
     }
-    
-    
-    
-    
-    
-    
-    
+
+    public Task<List<Domain.Entities.Applications.Application>> GetApplicationsForOpportunityAsync(Guid opportunityId)
+    {
+        // TODO: Implement — maps to useOpportunityDetails (owner applications list)
+        throw new NotImplementedException();
+    }
+
+    public Task<Domain.Entities.Applications.Application> SendApplicationAsync(object request)
+    {
+        // TODO: Implement — maps to useSendApplication
+        throw new NotImplementedException();
+    }
+
+    public Task UpdateStatusAsync(Guid id, ApplicationStatus status)
+    {
+        // TODO: Implement — maps to useManageApplication
+        throw new NotImplementedException();
+    }
+
+    public Task<Dictionary<Guid, Domain.Entities.Applications.Application?>> GetByOpportunityIdsAsync(Guid[] opportunityIds)
+    {
+        // TODO: Implement — maps to useUserApplicationsMap
+        throw new NotImplementedException();
+    }
+
+    public Task<Dictionary<Guid, int>> GetCountsByOpportunityIdsAsync(Guid[] opportunityIds)
+    {
+        // TODO: Implement — maps to useOpportunityApplicationsCount
+        throw new NotImplementedException();
+    }
 }
