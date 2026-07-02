@@ -86,6 +86,37 @@ namespace GoAndGospel.Infrastructure.Migrations
                     b.ToTable("applications", (string)null);
                 });
 
+            modelBuilder.Entity("GoAndGospel.Domain.Entities.Auth.AuthCode", b =>
+                {
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("email");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("integer")
+                        .HasColumnName("attempts");
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)")
+                        .HasColumnName("code_hash");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at_utc");
+
+                    b.Property<DateTime>("ExpiryAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expiry_at");
+
+                    b.HasKey("Email")
+                        .HasName("pk_auth_codes");
+
+                    b.ToTable("auth_codes", (string)null);
+                });
+
             modelBuilder.Entity("GoAndGospel.Domain.Entities.Messages.Message", b =>
                 {
                     b.Property<Guid>("Id")
