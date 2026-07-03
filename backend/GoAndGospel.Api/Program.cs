@@ -26,6 +26,11 @@ using (var scope = app.Services.CreateScope())
 
 var api = app.MapGroup("/api");
 
+
+api.MapGroup("/auth")
+    .WithTags("Auth")
+    .MapAuthEndpoints();
+
 api.MapGroup("/applications")
     .WithTags("Applications")
     .RequireAuthorization()

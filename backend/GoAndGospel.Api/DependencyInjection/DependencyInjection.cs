@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using GoAndGospel.Api.Context;
 using GoAndGospel.Api.Middlewares;
 using GoAndGospel.Application.Application;
+using GoAndGospel.Application.Auth;
 using GoAndGospel.Application.Common;
 using GoAndGospel.Application.Home;
 using GoAndGospel.Application.Messages;
@@ -37,6 +38,7 @@ public static class DependencyInjection
         services.AddScoped<IUserContext, UserContext>();
         services.AddScoped<ErrorCatcherMiddleware>();
 
+        services.AddScoped<AuthService>();
         services.AddScoped<ApplicationService>();
         services.AddScoped<OpportunityService>();
         services.AddScoped<ProfileService>();
