@@ -1,7 +1,8 @@
 using GoAndGospel.Domain.Entities.Auth;
-using GoAndGospel.Domain.Shared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+using DomainEmail = GoAndGospel.Domain.Shared.Email;
 
 namespace GoAndGospel.Infrastructure.Persistence.Configurations;
 
@@ -15,7 +16,7 @@ public class AuthCodeConfiguration : IEntityTypeConfiguration<AuthCode>
         builder.Property(x => x.Email)
             .HasConversion(
                 email => email.Value,
-                value => Email.Create(value))
+                value => DomainEmail.Create(value))
             .HasColumnName("email")
             .HasMaxLength(256)
             .IsRequired();
