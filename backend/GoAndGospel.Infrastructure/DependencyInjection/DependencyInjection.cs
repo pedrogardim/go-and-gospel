@@ -1,4 +1,5 @@
 using GoAndGospel.Application.Interfaces;
+using GoAndGospel.Infrastructure.Email;
 using GoAndGospel.Infrastructure.Persistence;
 using GoAndGospel.Infrastructure.Persistence.Interceptors;
 using Microsoft.Extensions.Configuration;
@@ -22,6 +23,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IGoAndGospelDbContext, GoAndGospelDbContext>();
+        services.AddScoped<IEmailService, EmailService>();
 
         return services;
     }
