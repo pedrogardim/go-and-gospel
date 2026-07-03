@@ -1,4 +1,5 @@
 using GoAndGospel.Application.Interfaces;
+using GoAndGospel.Domain.Entities.Auth;
 using Microsoft.EntityFrameworkCore;
 using GoAndGospel.Domain.Entities.Messages;
 using GoAndGospel.Domain.Entities.Opportunities;
@@ -17,6 +18,7 @@ public class GoAndGospelDbContext(DbContextOptions<GoAndGospelDbContext> options
     public virtual DbSet<Organization> Organizations { get; set; }
     public virtual DbSet<User> Users { get; set; }
     public virtual DbSet<Volunteer> Volunteers { get; set; }
+    public virtual DbSet<AuthCode> AuthCodes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

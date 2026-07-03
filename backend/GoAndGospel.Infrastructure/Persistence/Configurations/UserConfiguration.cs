@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using GoAndGospel.Domain.Entities.Users;
-using GoAndGospel.Domain.Shared;
+
+using DomainEmail = GoAndGospel.Domain.Shared.Email;
 
 namespace GoAndGospel.Infrastructure.Persistence.Configurations;
 
@@ -17,7 +18,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(x => x.Email)
             .HasConversion(
                 email => email.Value,
-                value => Email.Create(value))
+                value => DomainEmail.Create(value))
             .HasColumnName("email")
             .HasMaxLength(255)
             .IsRequired();

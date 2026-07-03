@@ -1,4 +1,5 @@
 
+using GoAndGospel.Domain.Entities.Auth;
 using Microsoft.EntityFrameworkCore;
 using GoAndGospel.Domain.Entities.Messages;
 using GoAndGospel.Domain.Entities.Opportunities;
@@ -16,6 +17,7 @@ public interface IGoAndGospelDbContext
     DbSet<Organization> Organizations { get; set; }
     DbSet<User> Users { get; set; }
     DbSet<Volunteer> Volunteers { get; set; }
+    DbSet<AuthCode> AuthCodes { get; set; }
     
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
