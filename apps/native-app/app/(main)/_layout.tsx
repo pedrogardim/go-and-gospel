@@ -1,4 +1,4 @@
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, Platform } from "react-native";
 import { Tabs, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
@@ -41,7 +41,7 @@ export default function TabLayout() {
 
   return (
     <Tabs
-      tabBar={(props) => <CustomTabBar {...props} />}
+      tabBar={Platform.OS === "web" ? () => null : (props) => <CustomTabBar {...props} />}
       screenOptions={{
         headerShown: false,
       }}

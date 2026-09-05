@@ -291,20 +291,22 @@ export default function Index() {
 
   return (
     <View className="flex-1 bg-neutral-200">
-      {/* Safe Area with white background */}
-      <View className="bg-white" style={{ paddingTop: top }}>
-        <HomeHeader
-          userName={variant === "volunteer" ? "Volunteer" : undefined} // TODO: Get from profile
-          userAvatar={undefined} // TODO: Get from profile
-          orgName={variant === "organization" ? "Organization" : undefined} // TODO: Get from profile
-          isVerified={false}
-          hasNewMatches={false}
-          notificationCount={0}
-          showMetrics={true}
-          metrics={metrics}
-          metricsLoading={metricsLoading}
-        />
-      </View>
+      {/* Safe Area with white background - only on native (web has persistent header in root layout) */}
+      {Platform.OS !== "web" && (
+        <View className="bg-white" style={{ paddingTop: top }}>
+          <HomeHeader
+            userName={variant === "volunteer" ? "Volunteer" : undefined} // TODO: Get from profile
+            userAvatar={undefined} // TODO: Get from profile
+            orgName={variant === "organization" ? "Organization" : undefined} // TODO: Get from profile
+            isVerified={false}
+            hasNewMatches={false}
+            notificationCount={0}
+            showMetrics={true}
+            metrics={metrics}
+            metricsLoading={metricsLoading}
+          />
+        </View>
+      )}
 
       {/* Fixed Toggle & Filters (DNS) */}
       {renderFixedHeader()}
