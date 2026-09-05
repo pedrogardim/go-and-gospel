@@ -1,5 +1,5 @@
 {
-  "name": "@ide/native-app",
+  "name": "@gogospel/native-app",
   "main": "expo-router/entry",
   "version": "1.0.1",
   "scripts": {

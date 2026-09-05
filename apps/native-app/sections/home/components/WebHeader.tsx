@@ -110,7 +110,7 @@ const WebHeader: React.FC = () => {
         {/* Logo and app name - aligned left */}
         <View className="flex-row items-center gap-2">
           {/* <Image source={APP_LOGO} className="w-8 h-8" resizeMode="contain" /> */}
-          <Text className="text-xl font-bold text-primary">Ide.</Text>
+          <Text className="text-xl font-bold text-primary">Go&Gospel</Text>
         </View>
 
         {/* Login button */}
@@ -134,7 +134,7 @@ const WebHeader: React.FC = () => {
         {/* Logo and app name - aligned left */}
         <View className="flex-row items-center gap-2">
           {/* <Image source={APP_LOGO} className="w-6 h-6" resizeMode="contain" /> */}
-          <Text className="text-lg font-bold text-primary">Ide.</Text>
+          <Text className="text-lg font-bold text-primary">Go&Gospel</Text>
         </View>
 
         {/* Navigation items - centered */}
@@ -171,7 +171,7 @@ const WebHeader: React.FC = () => {
       {/* Logo and app name - aligned left */}
       <View className="flex-row items-center gap-2">
         {/* <Image source={APP_LOGO} className="w-6 h-6" resizeMode="contain" /> */}
-        <Text className="text-lg font-bold text-primary">Ide.</Text>
+        <Text className="text-lg font-bold text-primary">Go&Gospel</Text>
       </View>
 
       {/* Navigation items - centered */}

@@ -74,7 +74,7 @@ class WebHeaderErrorBoundary extends React.Component<
       // Return a minimal header on error instead of crashing
       return (
         <View className="bg-white px-5 py-3 border-b border-neutral-100">
-          <Text className="text-lg font-bold text-primary">Ide.</Text>
+          <Text className="text-lg font-bold text-primary">Go&Gospel</Text>
         </View>
       );
     }
