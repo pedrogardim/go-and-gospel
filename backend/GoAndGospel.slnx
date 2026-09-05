@@ -1,8 +1,0 @@
-<Solution>
-    <Project Path="GoAndGospel.Api/GoAndGospel.Api.csproj" />
-    <Project Path="GoAndGospel.Application/GoAndGospel.Application.csproj" />
-    <Project Path="GoAndGospel.Domain.Tests/GoAndGospel.Domain.Tests.csproj" />
-    <Project Path="GoAndGospel.Domain/GoAndGospel.Domain.csproj" />
-    <Project Path="GoAndGospel.Infrastructure/GoAndGospel.Infrastructure.csproj" />
-    <Project Path="GoAndGospel.IntegrationTests/GoAndGospel.IntegrationTests.csproj" />
-</Solution>
