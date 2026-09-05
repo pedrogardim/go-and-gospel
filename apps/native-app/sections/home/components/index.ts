@@ -1,4 +1,5 @@
 export { default as HomeHeader } from "./HomeHeader";
+export { default as WebHeader } from "./WebHeader";
 export { default as HomeBanner } from "./HomeBanner";
 export { default as OpportunityFeedCard } from "./OpportunityFeedCard";
 export { default as MetricsGrid } from "./MetricsGrid";
