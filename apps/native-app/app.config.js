@@ -1,11 +1,11 @@
 export default {
   expo: {
-    name: "Ide",
-    slug: "ide-app",
+    name: "Go&Gospel",
+    slug: "go-gospel",
     version: "1.0.1",
     orientation: "portrait",
     icon: "./sections/common/assets/images/icon.png",
-    scheme: "ide",
+    scheme: "gogospel",
     owner: "lightstand-io",
     userInterfaceStyle: "automatic",
     splash: {

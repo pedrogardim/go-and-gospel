@@ -1,5 +1,5 @@
 {
-  "name": "@ide/supabase",
+  "name": "@gogospel/supabase",
   "version": "1.0.0",
   "private": true,
   "description": "Supabase migrations and database schema",

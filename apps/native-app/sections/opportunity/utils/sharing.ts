@@ -6,7 +6,7 @@ export const shareOpportunity = async (opportunity: Opportunity) => {
     const message = `${opportunity.title}\n\n${opportunity.description}\n\nOrganization: ${opportunity.profiles_organizations?.org_name}`;
 
     // TODO: Replace with actual deep link URL when configured
-    const url = `https://ide.app/opportunity/${opportunity.id}`;
+    const url = `https://goandgospel.com/opportunity/${opportunity.id}`;
 
     const result = await Share.share(
       Platform.OS === "ios"

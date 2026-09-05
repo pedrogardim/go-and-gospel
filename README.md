@@ -1,6 +1,6 @@
-# Ide Monorepo
+# Go&Gospel Monorepo
 
-Monorepo para Ide usando Turborepo.
+Monorepo para Go&Gospel usando Turborepo.
 
 ## Estructura
 

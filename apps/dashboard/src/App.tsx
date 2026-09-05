@@ -185,7 +185,7 @@ function App() {
                 syncWithLocation: true,
                 warnWhenUnsavedChanges: true,
                 useNewQueryKeys: true,
-                projectId: "ide-dashboard",
+                projectId: "gogospel-dashboard",
               }}
             >
               <Routes>

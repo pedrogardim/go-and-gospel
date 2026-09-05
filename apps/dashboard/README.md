@@ -1,6 +1,6 @@
-# Ide Dashboard
+# Go&Gospel Dashboard
 
-Dashboard administrativo para Ide construido con Refine y Supabase.
+Dashboard administrativo para Go&Gospel construido con Refine y Supabase.
 
 ## Características
 
