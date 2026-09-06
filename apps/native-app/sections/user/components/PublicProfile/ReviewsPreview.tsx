@@ -3,7 +3,8 @@ import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import dayjs from "dayjs";
 
-import { Icon, Text } from "@/components";
+import { Text } from "@/components";
+import { StarRating } from "@/reviews/components/StarRating";
 
 interface Review {
   id: string;
@@ -30,35 +31,21 @@ export const ReviewsPreview: React.FC<ReviewsPreviewProps> = ({
 
   const displayReviews = reviews.slice(0, 3);
 
-  const renderStars = (rating: number) => {
-    return (
-      <View className="flex-row">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Icon
-            key={star}
-            name={star <= rating ? "star" : "star-outline"}
-            className={star <= rating ? "text-amber-400" : "text-neutral-300"}
-            size={14}
-          />
-        ))}
-      </View>
-    );
-  };
+  const renderStars = (rating: number) => (
+    <StarRating value={rating} sizeClassName="text-sm" disabled />
+  );
 
   return (
     <View className="bg-white mb-2">
       <View className="px-4 pt-4 pb-3">
         <View className="flex-row items-center justify-between">
           <View>
-            <Text className="font-bold text-lg mb-1">
-              {t("user.profile.reviews", "Avaliações")}
-            </Text>
+            <Text className="font-bold text-lg mb-1">{t("user.profile.reviews")}</Text>
             {averageRating !== undefined && totalReviews !== undefined && (
               <View className="flex-row items-center">
                 {renderStars(Math.round(averageRating))}
                 <Text className="text-neutral-600 text-sm ml-2">
-                  {averageRating.toFixed(1)} ({totalReviews}{" "}
-                  {t("user.profile.reviewsCount", "avaliações")})
+                  {averageRating.toFixed(1)} ({totalReviews} {t("user.profile.reviewsCount")})
                 </Text>
               </View>
             )}

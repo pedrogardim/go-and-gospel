@@ -22,7 +22,7 @@ export const ImpactStats: React.FC<ImpactStatsProps> = ({ stats, t }) => {
     <View className="bg-white mb-2">
       <View className="px-4 pt-4 pb-3">
         <Text className="font-bold text-lg">
-          {t("user.profile.impact", "Impacto")}
+          {t("user.profile.impact.title")}
         </Text>
       </View>
       <View className="flex-row flex-wrap px-4 pb-4">
@@ -31,13 +31,7 @@ export const ImpactStats: React.FC<ImpactStatsProps> = ({ stats, t }) => {
             key={index}
             className="flex-1 min-w-[33%] items-center mb-3 px-2"
           >
-            {stat.icon && (
-              <Icon
-                name={stat.icon as any}
-                className="text-primary mb-2"
-                size={24}
-              />
-            )}
+            {stat.icon && <Icon name={stat.icon as any} className="text-2xl text-primary mb-2" />}
             <Text className="text-2xl font-bold text-primary mb-1">
               {stat.value}
             </Text>

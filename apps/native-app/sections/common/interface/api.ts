@@ -9,6 +9,7 @@ import { VerificationCodeRepository } from "@/user/interface/verificationCodeRep
 import { VolunteerSkillRepository } from "@/user/interface/volunteerSkillRepository";
 import { OrganizationAreaRepository } from "@/user/interface/organizationAreaRepository";
 import { NotificationRepository } from "@/notifications/interface/notificationRepository";
+import { ReviewRepository } from "@/reviews/interface/reviewRepository";
 
 export enum SupabaseError {
   Duplicated = "23505",
@@ -25,6 +26,7 @@ export type ApiConnection = {
     volunteerSkill: VolunteerSkillRepository;
     organizationArea: OrganizationAreaRepository;
     notification: NotificationRepository;
+    review: ReviewRepository;
   };
 };
 
@@ -59,6 +61,7 @@ export const initializeApiConnection: () => ApiConnection = () => {
     volunteerSkill: new VolunteerSkillRepository(client),
     organizationArea: new OrganizationAreaRepository(client),
     notification: new NotificationRepository(client),
+    review: new ReviewRepository(client),
   };
 
   return { client, repo };

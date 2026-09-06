@@ -658,7 +658,22 @@
         "markCompleted": "Mark as completed?",
         "cancelApplication": "Cancel application",
         "evaluate": "Evaluate",
+        "viewEvaluation": "View evaluation",
         "chatPlaceholder": "Send a message to introduce yourself and confirm availability."
+      },
+      "evaluate": {
+        "title": "Evaluate the experience",
+        "subtitle": "How was serving with {name}?",
+        "rating": "Rating",
+        "comment": "Comment (optional)",
+        "commentPlaceholder": "Share a short testimony about this experience",
+        "submit": "Send evaluation",
+        "alreadySent": "You already evaluated this experience.",
+        "success": "Evaluation sent",
+        "errors": {
+          "ratingRequired": "Choose a rating from 1 to 5 stars",
+          "unknown": "Could not send the evaluation"
+        }
       },
       "submission": {
         "title": "Confirm application?",
@@ -795,6 +810,15 @@
         "actions": {
           "chat": "Message",
           "apply": "See opportunities"
+        },
+        "reviews": "Reviews",
+        "reviewsCount": "reviews",
+        "impact": {
+          "title": "Impact",
+          "opportunitiesServed": "Opportunities served",
+          "opportunitiesPublished": "Opportunities published",
+          "volunteersServed": "Volunteers served",
+          "hours": "Hours"
         }
       },
       "verificationCode": {

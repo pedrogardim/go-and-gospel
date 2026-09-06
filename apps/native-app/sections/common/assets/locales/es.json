@@ -657,7 +657,22 @@
         "markCompleted": "¿Marcar como completada?",
         "cancelApplication": "Cancelar postulación",
         "evaluate": "Evaluar",
+        "viewEvaluation": "Ver evaluación",
         "chatPlaceholder": "Envía un mensaje para presentarte y confirmar disponibilidad."
+      },
+      "evaluate": {
+        "title": "Evalúa la experiencia",
+        "subtitle": "¿Cómo fue servir con {name}?",
+        "rating": "Calificación",
+        "comment": "Comentario (opcional)",
+        "commentPlaceholder": "Comparte un testimonio breve de esta experiencia",
+        "submit": "Enviar evaluación",
+        "alreadySent": "Ya evaluaste esta experiencia.",
+        "success": "Evaluación enviada",
+        "errors": {
+          "ratingRequired": "Elige una calificación de 1 a 5 estrellas",
+          "unknown": "No se pudo enviar la evaluación"
+        }
       },
       "submission": {
         "title": "¿Confirmar postulación?",
@@ -740,6 +755,15 @@
         "actions": {
           "chat": "Conversar",
           "apply": "Ver oportunidades"
+        },
+        "reviews": "Evaluaciones",
+        "reviewsCount": "evaluaciones",
+        "impact": {
+          "title": "Impacto",
+          "opportunitiesServed": "Oportunidades servidas",
+          "opportunitiesPublished": "Oportunidades publicadas",
+          "volunteersServed": "Voluntarios servidos",
+          "hours": "Horas"
         }
       },
 
