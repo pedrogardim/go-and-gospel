@@ -4,7 +4,7 @@ import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 import { useApi } from "@/common/context/ApiContext";
 import { Button } from "@/common/components";
 
-const GoogleLoginButtonInner = () => {
+const GoogleLoginButtonInner = ({ label }: { label?: string }) => {
   const { t } = useTranslation();
   const { client } = useApi();
 
@@ -39,15 +39,15 @@ const GoogleLoginButtonInner = () => {
   return (
     <Button
       icon="google"
-      label={t("auth.messages.googleSignIn")}
+      label={label ?? t("auth.messages.googleSignIn")}
       variant="secondary"
-      className="w-full mt-4 bg-white border-neutral-300"
+      className="w-full bg-white border-neutral-300"
       onPress={() => handleGoogleSignIn()}
     />
   );
 };
 
-export const GoogleLoginButton = () => {
+export const GoogleLoginButton = ({ label }: { label?: string }) => {
   const clientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 
   if (!clientId) {
@@ -57,7 +57,7 @@ export const GoogleLoginButton = () => {
 
   return (
     <GoogleOAuthProvider clientId={clientId}>
-      <GoogleLoginButtonInner />
+      <GoogleLoginButtonInner label={label} />
     </GoogleOAuthProvider>
   );
 };

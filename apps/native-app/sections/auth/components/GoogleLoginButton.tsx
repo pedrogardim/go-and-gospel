@@ -4,7 +4,7 @@ import { GoogleSignin, statusCodes } from "@react-native-google-signin/google-si
 import { useApi } from "@/common/context/ApiContext";
 import { Button } from "@/common/components";
 
-export const GoogleLoginButton = () => {
+export const GoogleLoginButton = ({ label }: { label?: string }) => {
   const { t } = useTranslation();
   const { client } = useApi();
 
@@ -43,7 +43,7 @@ export const GoogleLoginButton = () => {
   return (
     <Button
       icon="google"
-      label={t("auth.messages.googleSignIn")}
+      label={label ?? t("auth.messages.googleSignIn")}
       variant="primary"
       className="w-full"
       onPress={handleGoogleSignIn}

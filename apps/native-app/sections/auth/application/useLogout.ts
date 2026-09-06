@@ -12,7 +12,7 @@ export const useLogout = () => {
 
   const onSuccess = async () => {
     setUser({});
-    router.push("/(main)/");
+    router.replace("/onboarding/welcome");
   };
 
   const logoutMutation = useMutation(logout(client), { onSuccess });
