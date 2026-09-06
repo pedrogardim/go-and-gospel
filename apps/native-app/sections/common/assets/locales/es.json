@@ -817,7 +817,8 @@
       "applications": "Candidaturas",
       "candidates": "Candidatos",
       "profile": "Perfil",
-      "opportunities": "Oportunidades"
+      "opportunities": "Oportunidades",
+      "notifications": "Notificaciones"
     },
     "home": {
       "header": {
@@ -932,6 +933,32 @@
       "selectChat": {
         "title": "Selecciona un chat",
         "text": "Selecciona uno de los usuarios para comenzar la conversación"
+      },
+      "notifications": {
+        "title": "Aún no hay notificaciones",
+        "text": "Las actualizaciones de candidaturas aparecen aquí"
+      }
+    },
+    "notifications": {
+      "markAllRead": "Marcar todas como leídas",
+      "anOpportunity": "una oportunidad",
+      "types": {
+        "application_received": {
+          "title": "Nueva candidatura",
+          "body": "Alguien se postuló a {opportunity}"
+        },
+        "application_approved": {
+          "title": "Candidatura aprobada",
+          "body": "Fuiste aprobado en {opportunity}"
+        },
+        "application_denied": {
+          "title": "Candidatura rechazada",
+          "body": "Tu candidatura a {opportunity} fue rechazada"
+        },
+        "application_canceled": {
+          "title": "Candidatura cancelada",
+          "body": "Un voluntario canceló su candidatura a {opportunity}"
+        }
       }
     },
     "alerts": {

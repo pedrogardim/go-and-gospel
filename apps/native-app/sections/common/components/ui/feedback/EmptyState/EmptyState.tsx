@@ -21,7 +21,8 @@ export type EmptyStateType =
   | "applied"
   | "applications"
   | "feedbackReceived"
-  | "feedbackGiven";
+  | "feedbackGiven"
+  | "notifications";
 
 type EmptyStateProps = ViewProps & {
   type: EmptyStateType;
@@ -55,6 +56,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({ type, variant, onAction, ...pro
     applications: "message-outline",
     feedbackReceived: "message-text-outline",
     feedbackGiven: "message-reply-text-outline",
+    notifications: "bell-outline",
   };
 
   const isApplications = type === "applications";

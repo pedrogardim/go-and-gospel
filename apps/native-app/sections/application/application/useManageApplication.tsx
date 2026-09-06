@@ -3,6 +3,8 @@ import { queryClient } from "@/interface/queryClient";
 import { SupabaseError } from "@/common/interface/api";
 import { ApplicationStatus } from "../domain/Application";
 import { useApi } from "@/common/context/ApiContext";
+import { dispatchPush } from "@/notifications/interface/dispatchPush";
+import { NotificationType } from "@/notifications/domain/Notification";
 
 interface ManageApplicationParams {
   applicationId: string;
@@ -11,7 +13,7 @@ interface ManageApplicationParams {
 }
 
 export const useManageApplication = ({ applicationId, openAlert, t }: ManageApplicationParams) => {
-  const { repo } = useApi();
+  const { repo, client } = useApi();
 
   const onSuccess = () => {
     queryClient.invalidateQueries(["applications"]);
@@ -36,6 +38,19 @@ export const useManageApplication = ({ applicationId, openAlert, t }: ManageAppl
       id: applicationId,
       status,
     });
+
+    const pushType: NotificationType | null =
+      status === ApplicationStatus.Approved
+        ? "application_approved"
+        : status === ApplicationStatus.Denied
+          ? "application_denied"
+          : status === ApplicationStatus.Canceled
+            ? "application_canceled"
+            : null;
+
+    if (pushType) {
+      dispatchPush(client, { applicationId, type: pushType });
+    }
   };
 
   const onApplicationManage = (status: ApplicationStatus) => () => {

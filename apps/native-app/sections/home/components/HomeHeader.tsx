@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import CompactMetricsHeader from "./CompactMetricsHeader";
 import { HomeMetrics } from "../domain/HomeMetrics";
 import { useUserVariant } from "@/user/application/useUserVariant";
+import { useUnreadNotificationCount } from "@/notifications/application/useNotifications";
 
 const APP_LOGO = require("@/assets/images/icon_32px.png");
 
@@ -39,6 +40,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   const variant = useUserVariant();
   const router = useRouter();
   const { t } = useTranslation();
+  const { data: unreadCount = 0 } = useUnreadNotificationCount();
+  const badgeCount = notificationCount || unreadCount;
 
   const handleLogin = () => {
     router.push("/onboarding/auth/login");
@@ -49,8 +52,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   };
 
   const handleNotifications = () => {
-    // TODO: Navigate to notifications
-    console.log("Navigate to notifications");
+    router.push("/notifications");
   };
 
   if (variant === "visitor") {
@@ -112,10 +114,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
               accessibilityRole="button"
             >
               <MaterialCommunityIcons name="bell-outline" size={24} color="#1E3A8A" />
-              {notificationCount > 0 && (
+              {badgeCount > 0 && (
                 <View className="absolute -top-1 -right-1 bg-red-500 rounded-full px-1.5 py-0.5 min-w-[18px] items-center">
                   <Text className="text-white text-xs font-bold">
-                    {notificationCount > 9 ? "9+" : notificationCount}
+                    {badgeCount > 9 ? "9+" : badgeCount}
                   </Text>
                 </View>
               )}
@@ -174,10 +176,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             accessibilityRole="button"
           >
             <MaterialCommunityIcons name="email-outline" size={24} color="#1E3A8A" />
-            {notificationCount > 0 && (
+            {badgeCount > 0 && (
               <View className="absolute -top-1 -right-1 bg-red-500 rounded-full px-1.5 py-0.5 min-w-[18px] items-center">
                 <Text className="text-white text-xs font-bold">
-                  {notificationCount > 9 ? "9+" : notificationCount}
+                  {badgeCount > 9 ? "9+" : badgeCount}
                 </Text>
               </View>
             )}

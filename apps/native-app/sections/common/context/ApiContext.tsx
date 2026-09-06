@@ -4,6 +4,7 @@ import { useAuthInit } from "@/auth/hooks/useAuthInit";
 import { ApiConnection, initializeApiConnection } from "@/interface/api";
 import { useUserStore } from "@/user/store/useUserStore";
 import { User } from "@/user/domain/User";
+import { useRegisterPushToken } from "@/notifications/application/useRegisterPushToken";
 
 const ApiContext = createContext({} as ApiConnection);
 
@@ -29,6 +30,7 @@ export const ApiClientProvider = ({ children }: { children: React.ReactElement }
   }, [init]);
 
   useAuthInit(apiConnection);
+  useRegisterPushToken();
 
   // Memoize the context value to prevent unnecessary re-renders
   const contextValue = useMemo(() => apiConnection, [apiConnection]);
