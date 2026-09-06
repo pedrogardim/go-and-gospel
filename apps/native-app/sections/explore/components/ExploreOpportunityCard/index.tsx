@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ExploreOpportunityCardProps } from "./types";
@@ -21,7 +21,6 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
 }) => {
   const router = useRouter();
   const { t } = useTranslation();
-  const [showCandidates, setShowCandidates] = useState(false);
 
   // Memoized formatted values
   const formattedDate = useMemo(
@@ -58,10 +57,13 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
     [onApply, opportunity]
   );
 
-  const handleViewCandidates = useCallback((e: any) => {
-    e.stopPropagation();
-    setShowCandidates((prev) => !prev);
-  }, []);
+  const handleViewCandidates = useCallback(
+    (e: any) => {
+      e.stopPropagation();
+      router.push(`/applications?opportunityId=${opportunity.id}`);
+    },
+    [router, opportunity.id]
+  );
 
   const handleEdit = useCallback(
     (e: any) => {
@@ -105,7 +107,7 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
       formattedDate={formattedDate}
       applicantsCount={applicantsCount}
       newApplicantsCount={newApplicantsCount}
-      showCandidates={showCandidates}
+      showCandidates={false}
       onPress={handlePress}
       onViewCandidates={handleViewCandidates}
       onEdit={handleEdit}

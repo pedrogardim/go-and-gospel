@@ -13,10 +13,14 @@ export const ApplicationList = ({
   search = "",
   tab = "pending",
   userFilter = "mine",
+  opportunityId,
+  targetUserId,
 }: {
   search?: string;
   tab?: ApplicationTab;
   userFilter?: "mine" | "others";
+  opportunityId?: string;
+  targetUserId?: string;
 }) => {
   const { data: applications, isLoading, isFetching, refetch } = useListApplications();
   const variant = useUserVariant();
@@ -30,6 +34,9 @@ export const ApplicationList = ({
       } else {
         if (app.user_id === user?.id) return false;
       }
+
+      if (opportunityId && app.opportunity_id !== opportunityId) return false;
+      if (targetUserId && app.user_id !== targetUserId) return false;
 
       // Filter by tab/status
       const status = app.status || ApplicationStatus.Pending;
@@ -67,7 +74,7 @@ export const ApplicationList = ({
 
       return true;
     });
-  }, [applications, tab, search, userFilter, user?.id]);
+  }, [applications, tab, search, userFilter, user?.id, opportunityId, targetUserId]);
 
   // Get unread message counts for filtered applications
   const applicationIds = useMemo(

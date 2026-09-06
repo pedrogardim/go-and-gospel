@@ -251,7 +251,14 @@ export const ApplicationDetail = ({ application }: { application: Application })
           </ScrollView>
         ) : (
           <View className="flex-1">
-            <Chat channelId={id} />
+            <Chat
+              channelId={id}
+              receiverId={
+                isVolunteer
+                  ? opportunity?.org_user_id || orgProfile?.user_id || ""
+                  : user_id
+              }
+            />
           </View>
         )}
       </View>

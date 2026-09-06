@@ -5,13 +5,13 @@ import { Updater } from "react-query/types/core/utils";
 
 import { useUserStore } from "@/user/store/useUserStore";
 import { useApi } from "@/common/context/ApiContext";
-import { Message } from "../domain/Message";
+import { Message, SendMessageInput } from "../domain/Message";
 import { subscribe, unsubscribe, sendMessage, getMessages } from "../interface/chatApi";
 
 export const useChatConnection = (channelId: string | number, onError?: () => void) => {
   const queryClient = useQueryClient();
   const { user } = useUserStore();
-  const { client, repo } = useApi();
+  const { client } = useApi();
 
   const setMessages = (setter: Updater<Message[] | undefined, Message[]>) =>
     queryClient.setQueryData(["messages", channelId], setter);
@@ -19,40 +19,50 @@ export const useChatConnection = (channelId: string | number, onError?: () => vo
   const { data: messages, isLoading } = useQuery({
     queryKey: ["messages", channelId],
     queryFn: () => getMessages(client)(channelId),
-    enabled: !!client,
+    enabled: !!client && !!channelId,
     initialData: [],
   });
 
   const { mutate: sendMessageMutation } = useMutation({
     mutationKey: ["sendMessage"],
     mutationFn: sendMessage(client),
-    onSuccess: (data, variables) => {
-      // TODO: Check optimization and necesity of this
+    onSuccess: (_data, variables) => {
       setMessages((prev: Message[] | undefined) =>
         (prev as Message[]).map((msg) =>
-          msg.text === variables.text ? { ...msg, pending: false } : msg
+          msg.pending && msg.content === variables.content ? { ...msg, pending: false } : msg
         )
       );
+    },
+    onError: () => {
+      onError?.();
     },
   });
 
   const onMessage = (payload: RealtimePostgresInsertPayload<Message>) => {
-    if (payload.new.user_id === user.id) return;
+    if (payload.new.sender_id === user.id) return;
     setMessages((prev: Message[] | undefined) => [payload.new, ...(prev as Message[])]);
   };
 
-  const handleSend = (message: Omit<Message, "id">) => {
+  const handleSend = (message: SendMessageInput) => {
     setMessages((prev: Message[] | undefined) => [
-      { ...message, id: Date.now(), pending: true },
+      {
+        ...message,
+        id: `temp-${Date.now()}`,
+        sent_at: new Date(),
+        pending: true,
+      },
       ...(prev as Message[]),
     ]);
-    sendMessageMutation({ ...message, application_id: channelId as string });
+    sendMessageMutation(message);
   };
 
   useEffect(() => {
+    if (!client || !channelId) return;
     const channel = subscribe(client)(channelId, user.id as string, onMessage);
-    return () => unsubscribe(client)(channel as RealtimeChannel);
-  }, []);
+    return () => {
+      if (channel) unsubscribe(client)(channel as RealtimeChannel);
+    };
+  }, [client, channelId, user.id]);
 
   return { messages, handleSend, isLoading };
 };

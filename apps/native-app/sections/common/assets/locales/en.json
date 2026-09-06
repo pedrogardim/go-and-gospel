@@ -787,6 +787,10 @@
         "empty": {
           "noParticipations": "No participations yet",
           "noParticipationsSubtitle": "Start applying to opportunities to see them here"
+        },
+        "actions": {
+          "chat": "Message",
+          "apply": "See opportunities"
         }
       },
       "verificationCode": {
