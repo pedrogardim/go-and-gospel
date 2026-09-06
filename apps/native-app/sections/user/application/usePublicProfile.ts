@@ -1,4 +1,5 @@
 import { useQuery } from "react-query";
+import { useTranslation } from "react-i18next";
 import { useApi } from "@/common/context/ApiContext";
 import { ProfileVolunteer } from "@/user/domain/ProfileVolunteer";
 import { ProfileOrganization } from "@/user/domain/ProfileOrganization";
@@ -28,6 +29,7 @@ export interface PublicProfileData {
 }
 
 export const usePublicProfile = (userId?: string) => {
+  const { t, i18n } = useTranslation();
   const { repo, client } = useApi();
 
   const {
@@ -109,81 +111,97 @@ export const usePublicProfile = (userId?: string) => {
 
   // Calculate impact stats
   const { data: impactStats = [] } = useQuery({
-    queryKey: ["profile-impact-stats", userId, profileType],
+    queryKey: ["profile-impact-stats", userId, profileType, i18n.language],
     queryFn: async () => {
       if (!client || !userId || !profileType) return [];
 
       if (profileType === "volunteer") {
-        // For volunteers: opportunities served, hours, check-ins
         const { data: applications } = await client
           .from("applications")
-          .select("id, opportunity_id, status")
+          .select("id, status, opportunity:opportunities(duration)")
           .eq("user_id", userId)
           .in("status", ["approved", "completed"]);
 
         const opportunitiesServed = applications?.length || 0;
-        // TODO: Calculate hours from completed opportunities
-        const hours = 0; // Placeholder
-        const checkIns = 0; // Placeholder
+        const hours = (applications || [])
+          .filter((app: { status?: string }) => app.status === "completed")
+          .reduce(
+            (
+              sum: number,
+              app: { opportunity?: { duration?: number } | { duration?: number }[] | null }
+            ) => {
+              const opportunity = Array.isArray(app.opportunity)
+                ? app.opportunity[0]
+                : app.opportunity;
+              return sum + (Number(opportunity?.duration) || 0);
+            },
+            0
+          );
 
         return [
           {
-            label: "Oportunidades servidas",
+            label: t("user.profile.impact.opportunitiesServed"),
             value: opportunitiesServed,
             icon: "hand-heart",
           },
-          // { label: "Horas", value: hours, icon: "clock-outline" },
-          // { label: "Check-ins", value: checkIns, icon: "check-circle" },
+          { label: t("user.profile.impact.hours"), value: hours, icon: "clock-outline" },
         ];
       } else {
-        // For organizations: opportunities published, volunteers served, hours
         const { data: orgOpportunities } = await client
           .from("opportunities")
-          .select("id")
+          .select("id, duration")
           .eq("org_user_id", userId)
           .eq("active", true);
 
         const opportunitiesPublished = orgOpportunities?.length || 0;
+        const opportunityIds = orgOpportunities?.map((opportunity) => opportunity.id) || [];
+        const durationByOpportunity = Object.fromEntries(
+          (orgOpportunities || []).map((opportunity) => [
+            opportunity.id,
+            Number(opportunity.duration) || 0,
+          ])
+        );
 
-        const { data: applications } = await client
-          .from("applications")
-          .select("id, user_id")
-          .in("opportunity_id", orgOpportunities?.map((o) => o.id) || [])
-          .in("status", ["approved", "completed"]);
+        const { data: applications } =
+          opportunityIds.length === 0
+            ? { data: [] }
+            : await client
+                .from("applications")
+                .select("id, user_id, status, opportunity_id")
+                .in("opportunity_id", opportunityIds)
+                .in("status", ["approved", "completed"]);
 
-        const volunteersServed = new Set(applications?.map((a) => a.user_id) || []).size;
-        const hours = 0; // Placeholder
+        const volunteersServed = new Set(
+          (applications || []).map((application: { user_id: string }) => application.user_id)
+        ).size;
+        const hours = (applications || [])
+          .filter((application: { status?: string }) => application.status === "completed")
+          .reduce((sum: number, application: { opportunity_id: string }) => {
+            return sum + (durationByOpportunity[application.opportunity_id] || 0);
+          }, 0);
 
         return [
           {
-            label: "Oportunidades publicadas",
+            label: t("user.profile.impact.opportunitiesPublished"),
             value: opportunitiesPublished,
             icon: "bullhorn",
           },
           {
-            label: "Voluntários servidos",
+            label: t("user.profile.impact.volunteersServed"),
             value: volunteersServed,
             icon: "account-group",
           },
-          // { label: "Horas", value: hours, icon: "clock-outline" },
+          { label: t("user.profile.impact.hours"), value: hours, icon: "clock-outline" },
         ];
       }
     },
     enabled: !!client && !!userId && profileQueriesFinished && !!profileType,
   });
 
-  // Fetch reviews (placeholder - implement when reviews table exists)
   const { data: reviewsData } = useQuery({
     queryKey: ["profile-reviews", userId],
-    queryFn: async () => {
-      // TODO: Implement when reviews/feedback table exists
-      return {
-        reviews: [],
-        averageRating: 0,
-        totalReviews: 0,
-      };
-    },
-    enabled: false, // Disabled until reviews are implemented
+    queryFn: () => repo!.review.getForReviewee(userId!),
+    enabled: !!repo?.review && !!userId && profileQueriesFinished && !!profileType,
   });
 
   const isLoading = volunteerLoading || orgLoading;

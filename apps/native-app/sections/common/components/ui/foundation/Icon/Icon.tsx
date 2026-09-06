@@ -50,6 +50,8 @@ const colorMap: Record<string, string> = {
   "text-red-600": colors.red[600],
   "text-yellow-500": colors.yellow[500],
   "text-yellow-600": colors.yellow[600],
+  "text-amber-400": colors.amber[400],
+  "text-neutral-300": colors.neutral[300],
   "text-lime-500": colors.lime[500],
   "text-lime-600": colors.lime[600],
   "text-indigo-500": colors.indigo[500],

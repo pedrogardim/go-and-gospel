@@ -14,6 +14,7 @@ import { Application, ApplicationStatus } from "@/application/domain/Application
 import { useManageApplication } from "@/application/application/useManageApplication";
 import { formatRelativeTime } from "@/common/utils/date";
 import { ApplicationStepper } from "./ApplicationStepper";
+import { useMyReview } from "@/reviews/application/useMyReview";
 
 type DetailTab = "details" | "chat";
 
@@ -60,6 +61,9 @@ export const ApplicationDetail = ({ application }: { application: Application })
     t,
     openAlert,
   });
+  const { review: myReview } = useMyReview(
+    status === ApplicationStatus.Completed ? id : undefined
+  );
 
   const canManage = !isVolunteer && status === ApplicationStatus.Pending;
 
@@ -239,12 +243,13 @@ export const ApplicationDetail = ({ application }: { application: Application })
               )}
               {status === ApplicationStatus.Completed && (
                 <Button
-                  label={t("applications.detail.evaluate")}
+                  label={
+                    myReview
+                      ? t("applications.detail.viewEvaluation")
+                      : t("applications.detail.evaluate")
+                  }
                   variant="secondary"
-                  onPress={() => {
-                    // Link to evaluation system (separate issue)
-                    router.push(`/applications/${id}/evaluate` as any);
-                  }}
+                  onPress={() => router.push(`/applications/${id}/evaluate` as any)}
                 />
               )}
             </View>

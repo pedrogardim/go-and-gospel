@@ -21,7 +21,7 @@ export default function ApplicationDetailPage() {
   }
 
   if (!application || error) {
-    return null; // Será redirecionado pelo useEffect
+    return null;
   }
 
   return <ApplicationDetail application={application} />;
