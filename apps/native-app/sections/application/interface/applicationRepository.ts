@@ -218,6 +218,71 @@ export class ApplicationRepository extends Repository<Application> {
     return apps[0] as Application;
   };
 
+  getOrgHomeMetrics = async (orgUserId: string) => {
+    const { data: opportunities, error: opportunitiesError } = await this.client
+      .from("opportunities")
+      .select("id, active, duration")
+      .eq("org_user_id", orgUserId);
+
+    if (opportunitiesError) throw opportunitiesError;
+
+    const opportunityIds = (opportunities || []).map((opp) => opp.id);
+    const durationByOpportunity = Object.fromEntries(
+      (opportunities || []).map((opp) => [opp.id, Number(opp.duration) || 0])
+    );
+
+    if (opportunityIds.length === 0) {
+      return {
+        activeOpportunities: 0,
+        pendingApplications: 0,
+        volunteersToday: 0,
+        impactHoursMonth: 0,
+        totalApplicants: 0,
+      };
+    }
+
+    const { data: applications, error: applicationsError } = await this.client
+      .from("applications")
+      .select("id, user_id, status, applied_at, updated_at, opportunity_id")
+      .in("opportunity_id", opportunityIds)
+      .neq("status", ApplicationStatus.Denied);
+
+    if (applicationsError) throw applicationsError;
+
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const pendingApplications = (applications || []).filter(
+      (app) => app.status === ApplicationStatus.Pending
+    ).length;
+
+    const volunteersToday = new Set(
+      (applications || [])
+        .filter((app) => app.applied_at && new Date(app.applied_at) >= startOfToday)
+        .map((app) => app.user_id)
+    ).size;
+
+    const impactHoursMonth = (applications || [])
+      .filter((app) => {
+        const activityDate = app.updated_at || app.applied_at;
+        if (!activityDate) return false;
+        const isThisMonth = new Date(activityDate) >= startOfMonth;
+        const counts =
+          app.status === ApplicationStatus.Approved || app.status === ApplicationStatus.Completed;
+        return isThisMonth && counts;
+      })
+      .reduce((sum, app) => sum + (durationByOpportunity[app.opportunity_id] || 0), 0);
+
+    return {
+      activeOpportunities: (opportunities || []).filter((opp) => opp.active).length,
+      pendingApplications,
+      volunteersToday,
+      impactHoursMonth,
+      totalApplicants: applications?.length || 0,
+    };
+  };
+
   getUnreadMessageCounts = async (
     applicationIds: string[],
     currentUserId: string

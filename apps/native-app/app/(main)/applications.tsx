@@ -9,6 +9,8 @@ import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
 import { useModal } from "@/auth/context/modalContext";
+import { useUserProfile } from "@/user/application/useUserProfile";
+import { useOrganizationProfile } from "@/user/application/useOrganizationProfile";
 
 type ApplicationTab = "pending" | "approved" | "history";
 
@@ -17,6 +19,8 @@ export default function Applications() {
   const { t } = useTranslation();
   const router = useRouter();
   const { user } = useUserStore();
+  const { profile: volunteerProfile } = useUserProfile();
+  const { profile: orgProfile } = useOrganizationProfile();
   const params = useLocalSearchParams<{ opportunityId?: string; target?: string }>();
   const opportunityId = Array.isArray(params.opportunityId)
     ? params.opportunityId[0]
@@ -80,7 +84,17 @@ export default function Applications() {
     <View className="flex-1 bg-neutral-200">
       {/* Brand Header */}
       <View className="bg-white" style={{ paddingTop: top }}>
-        <HomeHeader userName={user?.email?.split("@")[0]} notificationCount={0} title={title} />
+        <HomeHeader
+          userName={
+            isVolunteer
+              ? volunteerProfile.name || user?.email?.split("@")[0]
+              : orgProfile.org_name || user?.email?.split("@")[0]
+          }
+          userAvatar={isVolunteer ? volunteerProfile.images?.[0] : orgProfile.photo_url}
+          orgName={orgProfile.org_name}
+          notificationCount={0}
+          title={title}
+        />
       </View>
 
       {/* Page Header with Search (only for volunteers) */}

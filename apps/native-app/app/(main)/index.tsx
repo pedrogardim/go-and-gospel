@@ -18,6 +18,8 @@ import { useToggleOpportunityActive } from "@/opportunity/application/useToggleO
 import { useToggleFavorite } from "@/opportunity/application/useToggleFavorite";
 import { useUserFavorites } from "@/opportunity/application/useUserFavorites";
 import { useModal } from "@/auth/context/modalContext";
+import { useUserProfile } from "@/user/application/useUserProfile";
+import { useOrganizationProfile } from "@/user/application/useOrganizationProfile";
 
 import HomeHeader from "@/home/components/HomeHeader";
 import HomeBanner from "@/home/components/HomeBanner";
@@ -75,12 +77,15 @@ export default function Index() {
     return null;
   }, [variant, user.user_type]);
 
+  const { profile: volunteerProfile } = useUserProfile();
+  const { profile: orgProfile } = useOrganizationProfile();
+
   const { opportunities, loading, loadingMore, hasMore, loadMore, refetch } =
     useExploreOpportunities({
       userType,
       location,
-      userSkills: [], // TODO: Get from user profile
-      filters, // Pass the active filters
+      userSkills: variant === "volunteer" ? volunteerProfile.interests : [],
+      filters,
       organizationId: variant === "organization" ? user.id : undefined,
     });
   const { metrics, loading: metricsLoading } = useHomeMetrics(
@@ -295,13 +300,21 @@ export default function Index() {
       {Platform.OS !== "web" && (
         <View className="bg-white" style={{ paddingTop: top }}>
           <HomeHeader
-            userName={variant === "volunteer" ? "Volunteer" : undefined} // TODO: Get from profile
-            userAvatar={undefined} // TODO: Get from profile
-            orgName={variant === "organization" ? "Organization" : undefined} // TODO: Get from profile
-            isVerified={false}
+            userName={volunteerProfile.name || user?.email?.split("@")[0]}
+            userAvatar={
+              variant === "organization"
+                ? orgProfile.photo_url
+                : volunteerProfile.images?.[0]
+            }
+            orgName={orgProfile.org_name}
+            isVerified={
+              variant === "organization"
+                ? orgProfile.is_verified
+                : volunteerProfile.is_verified
+            }
             hasNewMatches={false}
             notificationCount={0}
-            showMetrics={true}
+            showMetrics={variant === "organization"}
             metrics={metrics}
             metricsLoading={metricsLoading}
           />
