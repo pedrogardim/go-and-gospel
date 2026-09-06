@@ -15,7 +15,7 @@ const VISITOR_MAX_ITEMS = 10;
 interface UseExploreOpportunitiesParams {
   userType: UserType | null;
   location: { lat: number; long: number } | null;
-  userSkills?: VolunteerSkill[];
+  userSkills?: Array<VolunteerSkill | number | string>;
   filters?: FilterState;
   organizationId?: string;
 }
@@ -24,7 +24,7 @@ interface UseExploreOpportunitiesParams {
 const createQueryKey = (
   location: { lat: number; long: number } | null,
   filters: FilterState | undefined,
-  userSkills: VolunteerSkill[],
+  userSkills: Array<VolunteerSkill | number | string>,
   organizationId?: string
 ) => {
   const dateRange = filters?.datePreset ? getDateRangeFromPreset(filters.datePreset) : null;
@@ -41,7 +41,7 @@ const createQueryKey = (
     filters?.duration,
     filters?.showFavoritesOnly,
     filters?.sortMode, // Include sortMode in query key for proper cache invalidation
-    userSkills.sort().join(","), // Ensure consistent order for caching
+    [...userSkills].map(String).sort().join(","),
     organizationId,
   ];
 };
@@ -50,7 +50,7 @@ const createQueryKey = (
 const fetchExploreOpportunities = async (
   location: { lat: number; long: number } | null,
   filters: FilterState | undefined,
-  userSkills: VolunteerSkill[],
+  userSkills: Array<VolunteerSkill | number | string>,
   repo: any,
   organizationId?: string,
   userType: UserType | null = null
@@ -161,7 +161,9 @@ export const useExploreOpportunities = ({
       if (!userSkills || userSkills.length === 0) return 0;
 
       const matchingSkills =
-        opportunity.requirements?.filter((req) => userSkills.some((skill) => skill === req)) || [];
+        opportunity.requirements?.filter((req) =>
+          userSkills.some((skill) => String(skill) === String(req))
+        ) || [];
 
       return (matchingSkills.length / (opportunity.requirements?.length || 1)) * 100;
     },

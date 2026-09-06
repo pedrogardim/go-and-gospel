@@ -22,19 +22,23 @@ import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { MaterialIconType } from "@/components/ui/foundation/Icon";
 import { organizationAreas } from "@/user/domain/OrganizationArea";
 import { ProfileSkeleton } from "@/user/components/ProfileSkeleton";
+import { useProfileStats } from "@/user/application/useProfileStats";
 
 // Profile Stats Component
 const ProfileStats = ({ variant, t }: { variant: string; t: any }) => {
-  // TODO: Replace with actual data from hooks when available
+  const { data: statsData } = useProfileStats();
+  const primary = statsData?.primary ?? 0;
+  const secondary = statsData?.secondary ?? 0;
+
   const stats =
     variant === "organization"
       ? [
-          { label: t("user.profile.stats.activeOpportunities"), value: "0" },
-          { label: t("user.profile.stats.totalApplicants"), value: "0" },
+          { label: t("user.profile.stats.activeOpportunities"), value: String(primary) },
+          { label: t("user.profile.stats.totalApplicants"), value: String(secondary) },
         ]
       : [
-          { label: t("user.profile.stats.applicationsSent"), value: "0" },
-          { label: t("user.profile.stats.opportunitiesJoined"), value: "0" },
+          { label: t("user.profile.stats.applicationsSent"), value: String(primary) },
+          { label: t("user.profile.stats.opportunitiesJoined"), value: String(secondary) },
         ];
 
   return (

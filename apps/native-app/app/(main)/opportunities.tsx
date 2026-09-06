@@ -1,28 +1,33 @@
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useRouter, useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 
-import { Container, IconButton, Text, ButtonBar } from "@/components";
+import { IconButton, ButtonBar } from "@/components";
 import { useListOpportunities } from "@/opportunity/application/useListOpportunities";
 import { opportunityListTypes } from "@/opportunity/domain/OpportunityListType";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
 import { useModal } from "@/auth/context/modalContext";
+import { useUserProfile } from "@/user/application/useUserProfile";
+import { useOrganizationProfile } from "@/user/application/useOrganizationProfile";
+import OpportunityList from "@/opportunity/components/OpportunityList";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function Opportunities() {
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const { t } = useTranslation();
   const router = useRouter();
   const {
-    query: { data: opportunities, isFetching, refetch },
+    query: { data: opportunities, isFetching, isLoading, refetch },
     setMode,
     mode,
   } = useListOpportunities();
   const { user } = useUserStore();
+  const { profile: volunteerProfile } = useUserProfile();
+  const { profile: orgProfile } = useOrganizationProfile();
 
   const variant = useUserVariant();
   const { openModal } = useModal();
@@ -45,41 +50,58 @@ export default function Opportunities() {
     applied: "handshake",
   } as const;
 
+  const displayName =
+    variant === "organization"
+      ? orgProfile.org_name || user?.email?.split("@")[0]
+      : volunteerProfile.name || user?.email?.split("@")[0];
+
   return (
-    <View className="flex-1">
-      <View className="bg-white" style={{ paddingTop: top }}>
-        <HomeHeader
-          userName={user?.email?.split("@")[0]}
-          notificationCount={0}
-          title={t("screen.opportunities")}
-        />
-      </View>
-      <Container className="p-0" edges={[]}>
+    <View className="flex-1 bg-neutral-200">
+      {Platform.OS !== "web" && (
+        <View className="bg-white" style={{ paddingTop: top }}>
+          <HomeHeader
+            userName={displayName}
+            userAvatar={
+              variant === "organization" ? orgProfile.photo_url : volunteerProfile.images?.[0]
+            }
+            orgName={orgProfile.org_name}
+            notificationCount={0}
+            title={t("screen.opportunities")}
+          />
+        </View>
+      )}
+
+      <View className="bg-white px-5 py-3 border-b border-neutral-200">
         <ButtonBar
-        className="p-4 pt-2"
-        options={opportunityListTypes.map((type) => ({
+          options={opportunityListTypes.map((type) => ({
             label: t(`opportunity.list.types.${type}`),
             value: type,
             icon: listTypesIcons[type],
-        }))}
-        selected={mode}
-        onPress={setMode}
+          }))}
+          selected={mode}
+          onPress={setMode}
         />
-        <Text className="p-4">
-        Lista de oportunidades - Componente OpportunityList pendiente de migrar
-        </Text>
-        {mode === "myOpportunities" && (
+      </View>
+
+      <View className="flex-1">
+        <OpportunityList
+          opportunities={opportunities || []}
+          isLoading={isLoading || isFetching}
+          mode={mode}
+          onRefresh={refetch}
+        />
+      </View>
+
+      {mode === "myOpportunities" && variant === "organization" && (
         <IconButton
-            className="absolute bottom-4 right-4"
-            variant="primary"
-            size="medium"
-            icon="plus"
-            onPress={() => router.push("/opportunity/creation")}
+          className="absolute right-4"
+          style={{ bottom: bottom + 24 }}
+          variant="primary"
+          size="medium"
+          icon="plus"
+          onPress={() => router.push("/opportunity/creation")}
         />
-        )}
-      </Container>
+      )}
     </View>
   );
 }
-
-
