@@ -75,6 +75,10 @@
           "login": "Log In",
           "continueAsVisitor": "Continue as visitor"
         }
+      },
+      "welcomeScreen": {
+        "continueGoogle": "Continue with Google",
+        "continueEmail": "Continue with email"
       }
     },
     "onboarding": {

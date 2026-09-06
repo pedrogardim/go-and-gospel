@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { useSegments } from "expo-router";
 
@@ -96,13 +96,6 @@ export const ModalProvider = ({ children }: { children: React.ReactElement }) =>
   const handleContinueAsVisitor = useCallback(async () => {
     await authGate.markFirstVisitShown();
   }, [authGate]);
-
-  // Show modal automatically when shouldShowModal changes (first visit scenario)
-  useEffect(() => {
-    if (authGate.shouldShowModal && authGate.scenario === "first-visit") {
-      setAuthGateModal({ open: true, scenario: "first-visit" });
-    }
-  }, [authGate.shouldShowModal, authGate.scenario]);
 
   return (
     <ModalContext.Provider value={{ openModal, closeModal, openAuthGate, openApplicationModal }}>

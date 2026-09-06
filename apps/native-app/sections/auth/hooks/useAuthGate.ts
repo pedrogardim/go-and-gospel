@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useRouter, useSegments } from "expo-router";
+import { useSegments } from "expo-router";
 import { useUserVariant } from "@/user/application/useUserVariant";
 import { useAuthStore } from "@/auth/store/useAuthStore";
 
@@ -26,7 +26,6 @@ export const useAuthGate = (): UseAuthGateReturn => {
   const [isFirstVisit, setIsFirstVisit] = useState<boolean | null>(null);
   const variant = useUserVariant();
   const { session } = useAuthStore();
-  const router = useRouter();
   const segments = useSegments();
 
   // Check if it's the first visit
@@ -54,14 +53,6 @@ export const useAuthGate = (): UseAuthGateReturn => {
     checkFirstVisit();
     loadIntendedRoute();
   }, [checkFirstVisit, loadIntendedRoute]);
-
-  // Check first visit scenario on mount (only if not authenticated)
-  useEffect(() => {
-    if (variant === "visitor" && isFirstVisit === true && session === null) {
-      setShouldShowModal(true);
-      setScenario("first-visit");
-    }
-  }, [variant, isFirstVisit, session]);
 
   const saveIntendedRoute = useCallback(async (route: string) => {
     try {
