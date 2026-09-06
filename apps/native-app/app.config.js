@@ -25,7 +25,7 @@ export default {
         foregroundImage: "./sections/common/assets/images/adaptive-icon.png",
         backgroundColor: "#ffffff",
       },
-      permissions: ["INTERNET"],
+      permissions: ["INTERNET", "POST_NOTIFICATIONS"],
       config: {
         googleMaps: {
           apiKey: process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY,
@@ -42,6 +42,12 @@ export default {
     plugins: [
       "expo-router",
       "expo-localization",
+      [
+        "expo-notifications",
+        {
+          color: "#1E3A8A",
+        },
+      ],
       [
         "@react-native-google-signin/google-signin",
         {

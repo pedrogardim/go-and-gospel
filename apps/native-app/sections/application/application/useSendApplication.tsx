@@ -5,6 +5,7 @@ import { Opportunity } from "@/opportunity/domain/Opportunity";
 import { sendMessage } from "@/chat/interface/chatApi";
 import { useApi } from "@/common/context/ApiContext";
 import { SupabaseError } from "@/common/interface/api";
+import { dispatchPush } from "@/notifications/interface/dispatchPush";
 
 export type UseSendApplicationParams = {
   opportunity?: Opportunity;
@@ -60,6 +61,7 @@ export const useSendApplication = ({
     }
 
     queryClient.invalidateQueries(["applications"]);
+    dispatchPush(client, { applicationId: application.id, type: "application_received" });
   };
 
   return { sendApplication };

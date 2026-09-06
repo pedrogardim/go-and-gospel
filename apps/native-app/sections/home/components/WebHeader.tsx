@@ -10,6 +10,7 @@ import { useModal } from "@/auth/context/modalContext";
 import { Href } from "expo-router";
 import { useUserProfile } from "@/user/application/useUserProfile";
 import { useOrganizationProfile } from "@/user/application/useOrganizationProfile";
+import { useUnreadNotificationCount } from "@/notifications/application/useNotifications";
 
 const APP_LOGO = require("@/assets/images/icon_32px.png");
 
@@ -53,9 +54,10 @@ const WebHeader: React.FC = () => {
     router.push("/profile/edit");
   };
 
+  const { data: unreadCount = 0 } = useUnreadNotificationCount();
+
   const handleNotifications = () => {
-    // TODO: Navigate to notifications
-    console.log("Navigate to notifications");
+    router.push("/notifications");
   };
 
   const handleNavigation = async (route: string) => {
@@ -149,6 +151,13 @@ const WebHeader: React.FC = () => {
             accessibilityRole="button"
           >
             <Ionicons name="notifications-outline" size={24} color="#1E3A8A" />
+            {unreadCount > 0 && (
+              <View className="absolute -top-1 -right-1 bg-red-500 rounded-full px-1.5 py-0.5 min-w-[18px] items-center">
+                <Text className="text-white text-xs font-bold">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </Text>
+              </View>
+            )}
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -186,6 +195,13 @@ const WebHeader: React.FC = () => {
           accessibilityRole="button"
         >
           <Ionicons name="mail-outline" size={24} color="#1E3A8A" />
+          {unreadCount > 0 && (
+            <View className="absolute -top-1 -right-1 bg-red-500 rounded-full px-1.5 py-0.5 min-w-[18px] items-center">
+              <Text className="text-white text-xs font-bold">
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </Text>
+            </View>
+          )}
         </TouchableOpacity>
 
         <TouchableOpacity

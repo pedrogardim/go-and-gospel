@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { View, TouchableOpacity, Alert } from "react-native";
+import { View, TouchableOpacity, Alert, Platform } from "react-native";
 import { useTranslation } from "react-i18next";
 import * as Location from "expo-location";
-// import * as Notifications from "expo-notifications";
+import * as Notifications from "expo-notifications";
 import { Button, Icon, Text } from "@/components";
 import { MaterialIconType } from "@/components/ui";
 
@@ -49,22 +49,22 @@ export const PermissionsScreen = ({ profileType, onFinish, isLoading }: Permissi
       console.error("Error requesting location permission:", error);
     }
 
-    // Request notification permission
-    // TODO: Uncomment when expo-notifications is configured
-    // try {
-    //   const { status } = await Notifications.requestPermissionsAsync();
-    //   notificationStatus = status;
-    //   setNotificationsGranted(status === "granted");
-    //
-    //   if (status !== "granted") {
-    //     Alert.alert(
-    //       t(`onboarding.${profileType}.permissions.notifications.denied.title`),
-    //       t(`onboarding.${profileType}.permissions.notifications.denied.message`)
-    //     );
-    //   }
-    // } catch (error) {
-    //   console.error("Error requesting notification permission:", error);
-    // }
+    if (Platform.OS !== "web") {
+      try {
+        const { status } = await Notifications.requestPermissionsAsync();
+        notificationStatus = status;
+        setNotificationsGranted(status === "granted");
+
+        if (status !== "granted") {
+          Alert.alert(
+            t(`onboarding.${profileType}.permissions.notifications.denied.title`),
+            t(`onboarding.${profileType}.permissions.notifications.denied.message`)
+          );
+        }
+      } catch (error) {
+        console.error("Error requesting notification permission:", error);
+      }
+    }
 
     // Proceed to next screen regardless of permission status
     onFinish();

@@ -871,7 +871,8 @@
       "applications": "Applications",
       "candidates": "Candidates",
       "profile": "Profile",
-      "opportunities": "Opportunities"
+      "opportunities": "Opportunities",
+      "notifications": "Notifications"
     },
     "home": {
       "header": {
@@ -1007,6 +1008,32 @@
       "selectChat": {
         "title": "No chat selected",
         "text": "Select a chat to start messaging"
+      },
+      "notifications": {
+        "title": "No notifications yet",
+        "text": "Application updates will show up here"
+      }
+    },
+    "notifications": {
+      "markAllRead": "Mark all as read",
+      "anOpportunity": "an opportunity",
+      "types": {
+        "application_received": {
+          "title": "New application",
+          "body": "Someone applied to {opportunity}"
+        },
+        "application_approved": {
+          "title": "Application approved",
+          "body": "You were approved for {opportunity}"
+        },
+        "application_denied": {
+          "title": "Application declined",
+          "body": "Your application for {opportunity} was declined"
+        },
+        "application_canceled": {
+          "title": "Application canceled",
+          "body": "A volunteer canceled their application for {opportunity}"
+        }
       }
     },
     "alerts": {
