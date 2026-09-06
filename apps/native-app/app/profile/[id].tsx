@@ -136,10 +136,14 @@ export default function Profile() {
             </View>
           </View> */}
 
-          {/* Primary CTA - Fixed at bottom */}
-          {/* <View style={{ paddingBottom: bottom }}>
-            <PrimaryCTA targetUserId={id} t={t} />
-          </View> */}
+          <View style={{ paddingBottom: bottom }}>
+            <PrimaryCTA
+              targetUserId={id}
+              profileType={data.profileType}
+              firstOpportunityId={data.opportunities?.[0]?.id}
+              t={t}
+            />
+          </View>
         </>
       ) : null}
     </Container>

@@ -751,6 +751,10 @@
         "empty": {
           "noParticipations": "Nenhuma participação ainda",
           "noParticipationsSubtitle": "Comece a se candidatar a oportunidades para vê-las aqui"
+        },
+        "actions": {
+          "chat": "Conversar",
+          "apply": "Ver oportunidades"
         }
       },
       "verificationCode": {

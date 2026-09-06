@@ -94,8 +94,8 @@ export const ApplicationListItem = ({
   // Get last message preview
   const lastMessage = useMemo(() => {
     if (messages && messages.length > 0) {
-      const firstMessage = messages[0] as any; // Raw DB object has 'content', typed Message has 'text'
-      const content = firstMessage.content || firstMessage.text;
+      const firstMessage = messages[0];
+      const content = firstMessage.content;
       if (content) {
         return content.length > 50 ? `${content.substring(0, 50)}...` : content;
       }

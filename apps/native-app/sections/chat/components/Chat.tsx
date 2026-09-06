@@ -7,9 +7,10 @@ import { View } from "react-native";
 
 type ChatProps = {
   channelId: string | number;
+  receiverId: string;
 };
 
-export const Chat = ({ channelId }: ChatProps) => {
+export const Chat = ({ channelId, receiverId }: ChatProps) => {
   const { messages, handleSend, isLoading } = useChatConnection(channelId);
   const { user } = useUserStore();
 
@@ -17,21 +18,22 @@ export const Chat = ({ channelId }: ChatProps) => {
     () =>
       messages?.map((msg) => ({
         _id: msg.id,
-        user: { _id: msg.user_id },
-        text: msg.text,
+        user: { _id: msg.sender_id },
+        text: msg.content,
         createdAt: new Date(msg.sent_at),
         pending: msg.pending,
       })),
     [messages]
   );
 
-  const onSend = (messages: IMessage[]) => {
-    const [{ text, user }] = messages;
+  const onSend = (newMessages: IMessage[]) => {
+    const [{ text }] = newMessages;
+    if (!text || !user?.id || !receiverId) return;
     handleSend({
-      text: text as string,
-      user_id: user._id as string,
-      sent_at: new Date(),
-      application_id: channelId as string,
+      content: text,
+      sender_id: user.id,
+      receiver_id: receiverId,
+      application_id: String(channelId),
     });
   };
 

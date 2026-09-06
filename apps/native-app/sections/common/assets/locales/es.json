@@ -732,8 +732,13 @@
           "help": "Ayuda",
           "verificationCode": "Código de verificación",
           "logout": "Cerrar sesión"
+        },
+        "actions": {
+          "chat": "Conversar",
+          "apply": "Ver oportunidades"
         }
       },
+
       "verificationCode": {
         "title": "Añadir código de verificación",
         "text": "Introduce el código que te ha proporcionado Go&Gospel para verificar tu ministerio.",

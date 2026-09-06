@@ -50,13 +50,14 @@ export const useSendApplication = ({
 
     // Send initial message with the application
     // sender_id = volunteer (user.id), receiver_id = organization (opportunity.org_user_id)
-    await sendMessageMutation({
-      sender_id: user.id as string,
-      receiver_id: opportunity.org_user_id,
-      application_id: application.id,
-      content: message || "", // Message is optional, can be empty
-      sent_at: new Date(),
-    } as any); // Type assertion needed because Message type is outdated
+    if (message) {
+      await sendMessageMutation({
+        sender_id: user.id as string,
+        receiver_id: opportunity.org_user_id,
+        application_id: application.id,
+        content: message,
+      });
+    }
 
     queryClient.invalidateQueries(["applications"]);
   };

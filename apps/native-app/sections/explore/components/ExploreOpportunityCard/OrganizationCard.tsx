@@ -85,12 +85,18 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
           {/* Metadata Row */}
           <View className="flex-row items-center gap-3 mt-2">
             {/* Applicants Count */}
-            <View className="flex-row items-center gap-1">
+            <TouchableOpacity
+              onPress={onViewCandidates}
+              activeOpacity={0.6}
+              accessibilityRole="button"
+              accessibilityLabel={t("home.card.viewApplicants", "View Applicants")}
+              className="flex-row items-center gap-1"
+            >
               <MaterialCommunityIcons name="account-multiple" size={16} color="#6B7280" />
               <Text className={getApplicantsStyle()}>
                 {applicantsCount} {t("home.card.applicants", "Applicants")}
               </Text>
-            </View>
+            </TouchableOpacity>
 
             {/* Date */}
             <View className="flex-row items-center gap-1">

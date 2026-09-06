@@ -1,10 +1,10 @@
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Container, Text, Input, ButtonBar } from "@/components";
+import { Input, ButtonBar } from "@/components";
 import { ApplicationList } from "@/application/components/ApplicationList";
 import { useTranslation } from "react-i18next";
 import { useState, useCallback, useMemo } from "react";
-import { useRouter, useFocusEffect } from "expo-router";
+import { useRouter, useFocusEffect, useLocalSearchParams } from "expo-router";
 import HomeHeader from "@/home/components/HomeHeader";
 import { useUserStore } from "@/user/store/useUserStore";
 import { useUserVariant } from "@/user/application/useUserVariant";
@@ -17,6 +17,11 @@ export default function Applications() {
   const { t } = useTranslation();
   const router = useRouter();
   const { user } = useUserStore();
+  const params = useLocalSearchParams<{ opportunityId?: string; target?: string }>();
+  const opportunityId = Array.isArray(params.opportunityId)
+    ? params.opportunityId[0]
+    : params.opportunityId;
+  const targetUserId = Array.isArray(params.target) ? params.target[0] : params.target;
   const [search, setSearch] = useState("");
   const [selectedTab, setSelectedTab] = useState<ApplicationTab>("pending");
   const variant = useUserVariant();
@@ -105,6 +110,8 @@ export default function Applications() {
           search={search}
           tab={selectedTab}
           userFilter={isVolunteer ? "mine" : "others"}
+          opportunityId={opportunityId}
+          targetUserId={targetUserId}
         />
       </View>
     </View>

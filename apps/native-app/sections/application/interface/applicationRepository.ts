@@ -157,6 +157,67 @@ export class ApplicationRepository extends Repository<Application> {
     return counts;
   };
 
+  findSharedWithUser = async (
+    currentUserId: string,
+    targetUserId: string
+  ): Promise<Application | null> => {
+    const [{ data: targetOpps, error: targetOppsError }, { data: myOpps, error: myOppsError }] =
+      await Promise.all([
+        this.client.from("opportunities").select("id").eq("org_user_id", targetUserId),
+        this.client.from("opportunities").select("id").eq("org_user_id", currentUserId),
+      ]);
+
+    if (targetOppsError) throw targetOppsError;
+    if (myOppsError) throw myOppsError;
+
+    const targetOppIds = (targetOpps || []).map((opp) => opp.id);
+    const myOppIds = (myOpps || []).map((opp) => opp.id);
+
+    const queries = [];
+    if (targetOppIds.length > 0) {
+      queries.push(
+        this.client
+          .from(this.tableName)
+          .select("id, updated_at, applied_at, user_id, opportunity_id")
+          .eq("user_id", currentUserId)
+          .in("opportunity_id", targetOppIds)
+          .neq("status", ApplicationStatus.Denied)
+          .order("updated_at", { ascending: false })
+          .limit(1)
+      );
+    }
+    if (myOppIds.length > 0) {
+      queries.push(
+        this.client
+          .from(this.tableName)
+          .select("id, updated_at, applied_at, user_id, opportunity_id")
+          .eq("user_id", targetUserId)
+          .in("opportunity_id", myOppIds)
+          .neq("status", ApplicationStatus.Denied)
+          .order("updated_at", { ascending: false })
+          .limit(1)
+      );
+    }
+
+    if (queries.length === 0) return null;
+
+    const results = await Promise.all(queries);
+    const apps = results.flatMap((result) => {
+      if (result.error) throw result.error;
+      return result.data || [];
+    });
+
+    if (apps.length === 0) return null;
+
+    apps.sort((a, b) => {
+      const aTime = new Date(a.updated_at || a.applied_at || 0).getTime();
+      const bTime = new Date(b.updated_at || b.applied_at || 0).getTime();
+      return bTime - aTime;
+    });
+
+    return apps[0] as Application;
+  };
+
   getUnreadMessageCounts = async (
     applicationIds: string[],
     currentUserId: string
