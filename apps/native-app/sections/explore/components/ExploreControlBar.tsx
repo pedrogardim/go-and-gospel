@@ -34,10 +34,11 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
               value: "list", 
               icon: "format-list-bulleted" 
             },
-            { 
-              label: t("explore.viewMode.map", "Mapa"), 
-              value: "map", 
-              icon: "map-outline" 
+            {
+              label: t("explore.viewMode.map", "Mapa"),
+              value: "map",
+              icon: "map-outline",
+              testID: "explore-map",
             },
           ]}
           onPress={(value) => onToggleView(value as "list" | "map")}
@@ -50,6 +51,7 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
         {/* Sort Button */}
         <TouchableOpacity
           onPress={onSortPress}
+          testID="explore-sort"
           className={`w-10 h-10 rounded-full items-center justify-center bg-neutral-50 border border-neutral-200 ${
             sortMode !== "proximity" ? "bg-primary-50 border-primary-200" : ""
           }`}
@@ -64,6 +66,7 @@ const ExploreControlBar: React.FC<ExploreControlBarProps> = ({
         {/* Filter Button */}
         <TouchableOpacity
           onPress={onFilterPress}
+          testID="explore-filters"
           className={`w-10 h-10 rounded-full items-center justify-center bg-neutral-50 border border-neutral-200 ${
             activeFilterCount > 0 ? "bg-primary-50 border-primary-200" : ""
           }`}

@@ -25,6 +25,17 @@ export const ProfileOptions = ({ options, actions = {}, style }: ProfileOptionsP
             <TouchableOpacity
               key={label}
               disabled={disabled}
+              testID={
+                action === "logout"
+                  ? "profile-logout"
+                  : action === "openHelp"
+                    ? "profile-help"
+                    : action === "openVerificationCode"
+                      ? "profile-verify"
+                      : href === "/profile/edit"
+                        ? "profile-edit"
+                        : undefined
+              }
               onPress={
                 href ? () => router.push(href as Href) : action ? actions[action] : undefined
               }

@@ -109,6 +109,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           <View className="flex-row items-center gap-3">
             <TouchableOpacity
               onPress={handleNotifications}
+              testID="notifications-open"
               className="relative"
               accessibilityLabel={t("home.header.notifications", "Notifications")}
               accessibilityRole="button"
@@ -171,6 +172,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         <View className="flex-row items-center gap-3">
           <TouchableOpacity
             onPress={handleNotifications}
+            testID="notifications-open"
             className="relative"
             accessibilityLabel={t("home.header.messages", "Messages")}
             accessibilityRole="button"

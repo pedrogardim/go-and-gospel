@@ -42,13 +42,24 @@ export default function Applications() {
   const tabOptions = useMemo(() => {
     if (isVolunteer) {
       return [
-        { label: t("applications.tabs.pending"), value: "pending", icon: "clock-outline" as const },
+        {
+          label: t("applications.tabs.pending"),
+          value: "pending",
+          icon: "clock-outline" as const,
+          testID: "applications-tab-pending",
+        },
         {
           label: t("applications.tabs.approved"),
           value: "approved",
           icon: "check-circle-outline" as const,
+          testID: "applications-tab-approved",
         },
-        { label: t("applications.tabs.history"), value: "history", icon: "history" as const },
+        {
+          label: t("applications.tabs.history"),
+          value: "history",
+          icon: "history" as const,
+          testID: "applications-tab-history",
+        },
       ];
     } else {
       return [
@@ -56,13 +67,20 @@ export default function Applications() {
           label: t("applications.tabsOrg.pending"),
           value: "pending",
           icon: "clock-outline" as const,
+          testID: "applications-tab-pending",
         },
         {
           label: t("applications.tabsOrg.approved"),
           value: "approved",
           icon: "check-circle-outline" as const,
+          testID: "applications-tab-approved",
         },
-        { label: t("applications.tabsOrg.history"), value: "history", icon: "history" as const },
+        {
+          label: t("applications.tabsOrg.history"),
+          value: "history",
+          icon: "history" as const,
+          testID: "applications-tab-history",
+        },
       ];
     }
   }, [isVolunteer, t]);

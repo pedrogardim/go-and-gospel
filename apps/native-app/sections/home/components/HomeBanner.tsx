@@ -22,7 +22,7 @@ const HomeBanner: React.FC<HomeBannerProps> = ({ variant = "top" }) => {
         <Text className="text-md text-white text-center mb-1">
           {t("home.banner.discover", "Discover missionary opportunities near you")}
         </Text>
-        <TouchableOpacity onPress={handleSignUp}>
+        <TouchableOpacity testID="home-banner-signup" onPress={handleSignUp}>
           <Text className="text-sm text-secondary text-center font-semibold">
             {t("home.banner.signupFree", "Sign up for free")} →
           </Text>
@@ -40,6 +40,7 @@ const HomeBanner: React.FC<HomeBannerProps> = ({ variant = "top" }) => {
         {t("home.banner.signupDescription", "Sign up to discover all opportunities")}
       </Text>
       <TouchableOpacity
+        testID="home-banner-signup"
         onPress={handleSignUp}
         accessibilityLabel={t("home.banner.createAccount", "Create Account")}
         accessibilityRole="button"

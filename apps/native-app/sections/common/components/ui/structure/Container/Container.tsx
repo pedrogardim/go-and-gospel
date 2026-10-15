@@ -28,7 +28,7 @@ const BackButton = ({ onPress }: { onPress?: () => void }) => {
 
   return (
     <View className="p-0 mb-2 self-start">
-      <IconButton icon="arrow-left" onPress={onPress || router.back} />
+      <IconButton icon="arrow-left" testID="back" onPress={onPress || router.back} />
     </View>
   );
 };

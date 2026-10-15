@@ -122,6 +122,7 @@ export const OpportunityDetailsVolunteerActions = ({
         variant={applicationButton.variant}
         onPress={applicationButton.onPress}
         disabled={applicationButton.disabled}
+        testID="apply-opportunity"
       />
 
       {/* Small text for non-logged users */}
@@ -135,6 +136,7 @@ export const OpportunityDetailsVolunteerActions = ({
       <View className="flex-row space-x-2">
         <TouchableOpacity
           onPress={handleFavorite}
+          testID="explore-favorite"
           className={`flex-1 mr-2 flex-row items-center justify-center rounded-full border-2 py-2 pl-9 pr-7 min-h-[44px] ${
             isFavorited ? "border-amber-500" : "border-primary"
           }`}
@@ -163,6 +165,7 @@ export const OpportunityDetailsVolunteerActions = ({
           icon="share-variant"
           variant="secondary"
           onPress={handleShare}
+          testID="opportunity-share"
         />
       </View>
     </View>

@@ -77,6 +77,7 @@ export default function Opportunities() {
             label: t(`opportunity.list.types.${type}`),
             value: type,
             icon: listTypesIcons[type],
+            testID: `opportunities-tab-${type}`,
           }))}
           selected={mode}
           onPress={setMode}

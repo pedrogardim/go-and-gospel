@@ -125,6 +125,7 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
           <View className="flex-row gap-2">
             <TouchableOpacity
               onPress={onEdit}
+              testID="opportunity-edit"
               activeOpacity={0.6}
               accessibilityLabel={t("home.card.edit", "Edit")}
               accessibilityRole="button"
@@ -134,6 +135,7 @@ export const OrganizationCard = React.memo<OrganizationCardProps>(
 
             <TouchableOpacity
               onPress={onToggleActive}
+              testID="org-toggle-active"
               activeOpacity={0.6}
               accessibilityLabel={t("home.card.pause", "Pause")}
               accessibilityRole="button"

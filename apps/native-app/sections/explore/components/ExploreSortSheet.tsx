@@ -85,6 +85,7 @@ const ExploreSortSheet: React.FC<ExploreSortSheetProps> = ({
                 return (
                     <TouchableOpacity
                         key={opt.id}
+                        testID={`sort-${opt.id}`}
                         onPress={() => onSelectSort(opt.id as any)}
                         className={`flex-row items-center p-3 rounded-xl border ${
                             isSelected ? "bg-primary-50 border-primary-200" : "bg-white border-neutral-100"

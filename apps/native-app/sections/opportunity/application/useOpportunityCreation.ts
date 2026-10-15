@@ -25,6 +25,9 @@ export const useOpportunityCreation = ({
   const form = useForm<OpportunityCreationForm>({
     resolver: zodResolver(createOpportunityCreationSchema(t)),
     mode: "onBlur",
+    defaultValues: {
+      start_date: new Date(),
+    },
   });
 
   const { getValues } = form;

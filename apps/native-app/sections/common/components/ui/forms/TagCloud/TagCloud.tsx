@@ -47,7 +47,7 @@ const TagCloud: React.FC<TagCloudProps> = ({
     ? useController({ control, defaultValue: [], name })
     : { field: null, fieldState: {} };
 
-  const values = selection || (control ? field?.value : []);
+  const values = selection || (control ? field?.value : []) || [];
   const { error: fieldError } = fieldState;
   const error = fieldError?.message;
 
@@ -55,18 +55,19 @@ const TagCloud: React.FC<TagCloudProps> = ({
     if (onSelect) {
       onSelect(value as string);
     } else if (field) {
+      const current = field.value ?? [];
       field.onChange(
-        field.value.includes(value)
-          ? field.value.filter((v: string | number) => v !== value)
-          : [...(max ? field.value.reverse().slice(0, max - 1) : field.value), value]
+        current.includes(value)
+          ? current.filter((v: string | number) => v !== value)
+          : [...(max ? [...current].reverse().slice(0, max - 1) : current), value]
       );
     }
   };
 
   const onLongPressHandler = (value: string | number) => {
     if (!field) return;
-    // Move the value to the beginning
-    let data = [...field.value].filter((item: string | number) => item !== value);
+    const current = field.value ?? [];
+    const data = current.filter((item: string | number) => item !== value);
     data.unshift(value);
     field.onChange(data);
   };

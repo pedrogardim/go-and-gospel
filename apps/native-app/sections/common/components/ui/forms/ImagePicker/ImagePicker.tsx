@@ -79,6 +79,7 @@ const ImagePicker: React.FC<ImagePickerProps> = ({
           />
         ) : (
           <TouchableOpacity
+            testID="profile-photo"
             onPress={handlePress}
             className={clsx(
               "aspect-square w-full",

@@ -41,11 +41,13 @@ export default function Welcome() {
           label={t("auth.welcomeScreen.continueEmail")}
           variant="secondary"
           className="w-full"
+          testID="welcome-email"
           onPress={() => router.push("/onboarding/auth/login")}
         />
         <Button
           label={t("auth.authGate.buttons.continueAsVisitor")}
           variant="text"
+          testID="welcome-visitor"
           onPress={browseAsVisitor}
         />
         <LoginNotice />

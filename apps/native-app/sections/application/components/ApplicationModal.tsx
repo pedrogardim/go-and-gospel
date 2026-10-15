@@ -124,6 +124,7 @@ export const ApplicationModal = ({ open, opportunity, onClose }: ApplicationModa
             variant="primary"
             onPress={handleSubmit(onSubmit)}
             disabled={isSubmitting}
+            testID="apply-submit"
             block
           />
           <View className="items-center">

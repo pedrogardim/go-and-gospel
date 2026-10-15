@@ -61,7 +61,11 @@ const ConversionBottomSheet = forwardRef<BottomSheet, ConversionBottomSheetProps
             </View>
 
             <View className="bg-secondary py-4 rounded-xl mt-4">
-              <Text className="text-white font-bold text-center text-base" onPress={onSignUp}>
+              <Text
+                testID="conversion-signup"
+                className="text-white font-bold text-center text-base"
+                onPress={onSignUp}
+              >
                 Sign Up Now
               </Text>
             </View>

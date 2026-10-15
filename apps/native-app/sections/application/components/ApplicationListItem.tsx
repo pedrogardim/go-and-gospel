@@ -205,6 +205,7 @@ export const ApplicationListItem = ({
               )}
             </View>
             <Pressable
+              testID="application-list-chat"
               onPress={navigateToApplicationChat}
               accessibilityRole="button"
               accessibilityLabel={chatAccessibilityLabel}
@@ -235,6 +236,7 @@ export const ApplicationListItem = ({
     >
       <View className="px-4 py-3 flex-row items-center">
         <Pressable
+          testID="application-list-profile"
           onPress={(e: any) => {
             e?.stopPropagation();
             router.push(`/profile/${user_id}`);
@@ -266,11 +268,13 @@ export const ApplicationListItem = ({
           <>
             <IconButton
               icon="close"
+              testID="application-list-deny"
               className="text-red-400 ml-auto"
               onPress={() => onApplicationManage(ApplicationStatus.Denied)()}
             />
             <IconButton
               icon="check"
+              testID="application-list-approve"
               className="text-green-400 ml-2"
               onPress={() => onApplicationManage(ApplicationStatus.Approved)()}
             />
@@ -279,11 +283,13 @@ export const ApplicationListItem = ({
         {canRestore && (
           <IconButton
             icon="undo"
+            testID="application-list-restore"
             className="text-yellow-400 ml-auto"
             onPress={() => onApplicationManage(ApplicationStatus.Pending)()}
           />
         )}
         <Pressable
+          testID="application-list-chat"
           onPress={(e: any) => {
             e?.stopPropagation();
             router.push(`/applications/${id}?tab=chat` as any);

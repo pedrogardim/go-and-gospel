@@ -169,6 +169,7 @@ const ExploreFilterSheet: React.FC<ExploreFilterSheetProps> = ({
           <Button
             variant="primary"
             label={t("explore.filters.apply", "Aplicar Filtros")}
+            testID="explore-apply-filters"
             onPress={() => onApply(localFilters)}
             block
           />
@@ -281,7 +282,11 @@ const ExploreFilterSheet: React.FC<ExploreFilterSheetProps> = ({
 
           {/* Favorites Section */}
           <View className="mb-6">
-            <View className="flex-row items-center justify-between bg-white border border-neutral-200 rounded-xl p-4">
+            <TouchableOpacity
+              testID="filter-favorites-only"
+              onPress={() => handleFavoritesToggle(!(localFilters.showFavoritesOnly || false))}
+              className="flex-row items-center justify-between bg-white border border-neutral-200 rounded-xl p-4"
+            >
               <View className="flex-row items-center flex-1">
                 <MaterialCommunityIcons name="heart" size={22} color="#64748B" />
                 <View className="ml-3 flex-1">
@@ -303,7 +308,7 @@ const ExploreFilterSheet: React.FC<ExploreFilterSheetProps> = ({
                 thumbColor={localFilters.showFavoritesOnly ? "#FFFFFF" : "#F3F4F6"}
                 ios_backgroundColor="#D1D5DB"
               />
-            </View>
+            </TouchableOpacity>
           </View>
         </BottomSheetScrollView>
       </View>

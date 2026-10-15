@@ -8,6 +8,7 @@
     "lint": "turbo run lint",
     "test": "turbo run test",
     "clean": "turbo run clean",
+    "app:e2e": "cd apps/native-app && pnpm test:e2e",
     "app:run": "cd apps/native-app && pnpm start",
     "dashboard:run": "cd apps/dashboard && pnpm dev",
     "android": "cd apps/native-app && pnpm android",

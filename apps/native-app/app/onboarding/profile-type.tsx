@@ -43,6 +43,7 @@ export default function ProfileType() {
       {profileOptions.map((option, index) => (
         <TouchableOpacity
           key={option.id}
+          testID={`profile-type-${option.id}`}
           activeOpacity={0.8}
           onPress={() => router.push(option.route as any)}
         >

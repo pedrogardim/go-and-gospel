@@ -38,6 +38,7 @@ export const OpportunityDetailsApplicants = ({
         <Text className="text-xl font-bold">{t("opportunity.details.sections.applicants")}</Text>
         {hasMore && (
           <TouchableOpacity
+            testID="opportunity-applicants-see-all"
             onPress={() => router.push(`/applications?opportunityId=${opportunityId}`)}
           >
             <Text className="text-blue-600 font-semibold">

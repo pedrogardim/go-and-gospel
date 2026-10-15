@@ -69,7 +69,12 @@ export const SkillsLocationStep = ({ form, onNext }: SkillsLocationStepProps) =>
           placeholder={t("onboarding.volunteer.location.placeholder")}
         />
 
-        <Button label={t("action.continue")} onPress={handleNext} className="mt-6 mb-4" />
+        <Button
+          label={t("action.continue")}
+          testID="onboarding-continue"
+          onPress={handleNext}
+          className="mt-6 mb-4"
+        />
       </ScrollView>
     </View>
   );

@@ -55,7 +55,7 @@ export const EditVolunteerProfile = ({ onSuccess }: EditVolunteerProfileProps) =
         />
       </Collapsable>
 
-      <Button label={t("action.save")} onPress={onSubmit} disabled={isLoading} />
+      <Button label={t("action.save")} testID="save-profile" onPress={onSubmit} disabled={isLoading} />
     </View>
   );
 };
