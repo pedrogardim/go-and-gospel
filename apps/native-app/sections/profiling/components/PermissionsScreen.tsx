@@ -122,6 +122,7 @@ export const PermissionsScreen = ({ profileType, onFinish, isLoading }: Permissi
 
       <Button
         label={t(`onboarding.${profileType}.permissions.finish`)}
+        testID="onboarding-finish"
         onPress={requestAllPermissions}
         disabled={isLoading}
         variant="primary"
@@ -129,7 +130,7 @@ export const PermissionsScreen = ({ profileType, onFinish, isLoading }: Permissi
       />
 
       {/* Skip button with better visibility */}
-      <TouchableOpacity onPress={onFinish} className="mt-6 py-3">
+      <TouchableOpacity testID="onboarding-skip" onPress={onFinish} className="mt-6 py-3">
         <Text className="text-center text-base text-neutral-600">{t("action.skip")}</Text>
       </TouchableOpacity>
     </View>

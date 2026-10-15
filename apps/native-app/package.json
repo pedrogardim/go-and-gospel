@@ -10,11 +10,17 @@
     "web": "expo start --web",
     "prebuild": "expo prebuild",
     "test": "jest --watchAll",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "lint": "expo lint",
     "postinstall": "node ./scripts/fix-expo-localization.js && node ./scripts/fix-expo-dev-menu.js"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/e2e/"
+    ]
   },
   "dependencies": {
     "@aws-sdk/credential-providers": "^3.906.0",
@@ -84,6 +90,7 @@
   "devDependencies": {
     "@babel/core": "^7.20.0",
     "@babel/plugin-transform-class-static-block": "^7.26.0",
+    "@playwright/test": "^1.64.1",
     "@types/jest": "^29.5.12",
     "@types/lodash": "^4.17.7",
     "@types/react": "~18.2.45",

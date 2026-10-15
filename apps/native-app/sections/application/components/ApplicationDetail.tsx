@@ -136,11 +136,13 @@ export const ApplicationDetail = ({ application }: { application: Application })
               <IconButton
                 icon="close"
                 className="text-red-400"
+                testID="application-deny"
                 onPress={onApplicationManage(ApplicationStatus.Denied)}
               />
               <IconButton
                 icon="check"
                 className="text-green-400 ml-2"
+                testID="application-approve"
                 onPress={onApplicationManage(ApplicationStatus.Approved)}
               />
             </View>
@@ -163,7 +165,12 @@ export const ApplicationDetail = ({ application }: { application: Application })
               value: "details",
               icon: "information-outline",
             },
-            { label: t("applications.detailTabs.chat"), value: "chat", icon: "message-outline" },
+            {
+              label: t("applications.detailTabs.chat"),
+              value: "chat",
+              icon: "message-outline",
+              testID: "application-chat-tab",
+            },
           ]}
           onPress={(value) => setSelectedTab(value as DetailTab)}
           segmented={true}
@@ -231,6 +238,7 @@ export const ApplicationDetail = ({ application }: { application: Application })
                 <Button
                   label={t("applications.detail.cancelApplication")}
                   variant="danger"
+                  testID="application-cancel"
                   onPress={() => onApplicationManage(ApplicationStatus.Canceled)()}
                 />
               )}
@@ -238,6 +246,7 @@ export const ApplicationDetail = ({ application }: { application: Application })
                 <Button
                   label={t("applications.detail.markCompleted")}
                   variant="primary"
+                  testID="application-complete"
                   onPress={() => onApplicationManage(ApplicationStatus.Completed)()}
                 />
               )}
@@ -249,6 +258,7 @@ export const ApplicationDetail = ({ application }: { application: Application })
                       : t("applications.detail.evaluate")
                   }
                   variant="secondary"
+                  testID="application-evaluate"
                   onPress={() => router.push(`/applications/${id}/evaluate` as any)}
                 />
               )}

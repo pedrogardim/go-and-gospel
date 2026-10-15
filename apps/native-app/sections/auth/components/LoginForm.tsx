@@ -99,6 +99,7 @@ export const LoginForm = () => {
           <Button
             className="mt-3"
             label={t("auth.emailOtp.sendCode")}
+            testID="send-otp"
             onPress={handleEmailSubmit(onSendOtp)}
             disabled={isSendingOtp}
           />
@@ -135,6 +136,7 @@ export const LoginForm = () => {
               disabled={isVerifyingOtp}
               placeholder="000000"
               maxLength={6}
+              testID="otp-code"
             />
           </View>
 
@@ -160,6 +162,7 @@ export const LoginForm = () => {
             <Button
               label={t("auth.emailOtp.resendCode")}
               variant="text"
+              testID="otp-resend"
               onPress={() => {
                 setShowSuccessFeedback(false);
                 sendOtp(
@@ -178,6 +181,7 @@ export const LoginForm = () => {
             <Button
               label={t("auth.emailOtp.changeEmail")}
               variant="text"
+              testID="otp-change-email"
               onPress={() => {
                 setStep("email");
                 setShowSuccessFeedback(false);
@@ -189,6 +193,7 @@ export const LoginForm = () => {
           <Button
             className="mt-3"
             label={t("action.next")}
+            testID="verify-otp"
             onPress={handleCodeSubmit(onVerifyOtp)}
             disabled={isVerifyingOtp}
           />

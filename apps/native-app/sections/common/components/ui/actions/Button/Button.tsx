@@ -22,6 +22,7 @@ export interface ButtonProps {
   block?: boolean;
   onPress?: () => void;
   className?: string;
+  testID?: string;
   /** Gradient colors (only used when variant="gradient"). Default: blue gradient */
   gradientColors?: string[];
   /** Gradient direction. Default: horizontal left to right */
@@ -38,6 +39,7 @@ const Button: React.FC<ButtonProps> = ({
   block = true,
   onPress = () => {},
   className,
+  testID,
   gradientColors = ["#0EA5E9", "#1E3A8A"],
   gradientStart = { x: 0, y: -1 },
   gradientEnd = { x: 0, y: 1 },
@@ -176,7 +178,7 @@ const Button: React.FC<ButtonProps> = ({
   // Render gradient button
   if (variant === "gradient" && !disabled) {
     return (
-      <TouchableOpacity activeOpacity={0.8} onPress={onPress} disabled={disabled}>
+      <TouchableOpacity testID={testID} activeOpacity={0.8} onPress={onPress} disabled={disabled}>
         <LinearGradient
           colors={gradientColors}
           start={gradientStart}
@@ -197,6 +199,7 @@ const Button: React.FC<ButtonProps> = ({
   // Render standard button
   return (
     <TouchableOpacity
+      testID={testID}
       activeOpacity={0.8}
       onPress={onPress}
       disabled={disabled}

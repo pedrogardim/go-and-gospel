@@ -43,6 +43,7 @@ if (__DEV__) {
 import "@/utils/axios";
 import "@/utils/i18n";
 import "@/utils/nativewind";
+import "@/common/utils/webAlert";
 
 import useAppSetup from "@/common/hooks/setup/useAppSetup";
 import { queryClient } from "@/interface/queryClient";

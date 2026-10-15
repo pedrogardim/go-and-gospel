@@ -84,6 +84,7 @@ export const DescriptionStep = ({ form, onSubmit, onNext }: DescriptionStepProps
       </View>
 
       <Button
+        testID="opportunity-publish"
         label={t("opportunity.creation.saveAndPublish")}
         onPress={async () => {
           const isValid = await form.trigger(["description"]);

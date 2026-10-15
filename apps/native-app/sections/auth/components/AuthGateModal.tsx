@@ -98,6 +98,7 @@ export const AuthGateModal = ({
             variant="primary"
             className="mt-2"
             onPress={handleSignup}
+            testID="auth-gate-signup"
             block
           />
 
@@ -106,6 +107,7 @@ export const AuthGateModal = ({
             label={t("auth.authGate.buttons.login")}
             variant="secondary"
             onPress={handleLogin}
+            testID="auth-gate-login"
             block
           />
 

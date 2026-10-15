@@ -63,7 +63,7 @@ export default function NotificationsScreen() {
           <Text className="font-bold text-lg">{t("screen.notifications")}</Text>
         </View>
         {notifications.some((item) => !item.read_at) && (
-          <Pressable onPress={() => markAllRead()}>
+          <Pressable testID="notifications-mark-all" onPress={() => markAllRead()}>
             <Text className="text-primary text-sm font-semibold">
               {t("notifications.markAllRead")}
             </Text>
@@ -76,12 +76,14 @@ export default function NotificationsScreen() {
         isLoading={isLoading}
         type="notifications"
         variant={variant}
+        refreshing={false}
         onRefresh={refetch}
         keyExtractor={(item: AppNotification) => item.id}
         renderItem={({ item }: { item: AppNotification }) => {
           const title = item.opportunity?.title;
           return (
             <Pressable
+              testID="notification-row"
               onPress={() => openNotification(item)}
               className={`px-5 py-4 border-b border-neutral-200 flex-row items-start ${
                 item.read_at ? "bg-white" : "bg-blue-50"

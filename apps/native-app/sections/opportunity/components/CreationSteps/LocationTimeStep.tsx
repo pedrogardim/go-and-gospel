@@ -86,6 +86,7 @@ export const LocationTimeStep = ({ form, onNext }: LocationTimeStepProps) => {
 
       <Button
         label={t("action.next")}
+        testID="opportunity-next"
         onPress={async () => {
           const isValid = await form.trigger(["location", "start_date"]);
           if (isValid) {

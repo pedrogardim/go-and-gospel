@@ -80,7 +80,12 @@ export const EditOrganizationProfile = ({ onSuccess }: EditOrganizationProfilePr
           control={form.control}
         />
       </Collapsable>
-      <Button label={t("action.save", "Save")} onPress={onSubmit} disabled={isLoading} />
+      <Button
+        label={t("action.save", "Save")}
+        testID="save-profile"
+        onPress={onSubmit}
+        disabled={isLoading}
+      />
     </View>
   );
 };

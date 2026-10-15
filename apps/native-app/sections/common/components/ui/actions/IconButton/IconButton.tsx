@@ -11,6 +11,7 @@ export interface IconButtonProps {
   onPress?: () => void;
   className?: string;
   style?: any;
+  testID?: string;
 }
 
 const IconButton: React.FC<IconButtonProps> = ({
@@ -21,6 +22,7 @@ const IconButton: React.FC<IconButtonProps> = ({
   onPress = () => {},
   className,
   style,
+  testID,
 }) => {
   const buttonClasses = clsx(
     // Base styles
@@ -75,7 +77,13 @@ const IconButton: React.FC<IconButtonProps> = ({
   );
 
   return (
-    <TouchableOpacity onPress={onPress} disabled={disabled} activeOpacity={0.6} style={style}>
+    <TouchableOpacity
+      onPress={onPress}
+      disabled={disabled}
+      activeOpacity={0.6}
+      style={style}
+      testID={testID}
+    >
       <View className={buttonClasses}>
         <Icon name={icon} className={iconClasses} />
       </View>

@@ -80,7 +80,12 @@ export const OrgInfoStep = ({ form, onNext }: OrgInfoStepProps) => {
           placeholder={t("onboarding.organization.info.location.placeholder")}
         />
 
-        <Button label={t("action.continue")} onPress={handleNext} className="mt-6 mb-4" />
+        <Button
+          label={t("action.continue")}
+          onPress={handleNext}
+          testID="onboarding-continue"
+          className="mt-6 mb-4"
+        />
       </ScrollView>
     </View>
   );

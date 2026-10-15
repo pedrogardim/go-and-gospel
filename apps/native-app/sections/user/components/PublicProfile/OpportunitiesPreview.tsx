@@ -39,7 +39,7 @@ export const OpportunitiesPreview: React.FC<OpportunitiesPreviewProps> = ({
             {t("user.profile.activeOpportunities", "Oportunidades Ativas")}
           </Text>
           {opportunities.length > 3 && (
-            <Pressable onPress={handleViewAll}>
+            <Pressable testID="profile-view-all-opportunities" onPress={handleViewAll}>
               <Text className="text-primary text-sm font-medium">
                 {t("user.profile.viewAll", "Ver todas")}
               </Text>

@@ -25,6 +25,7 @@ export default function Login() {
           label={t("auth.messages.emailSignIn")}
           variant="secondary"
           className="w-full"
+          testID="login-email"
           onPress={() => router.push("./login-email")}
         />
       </View>

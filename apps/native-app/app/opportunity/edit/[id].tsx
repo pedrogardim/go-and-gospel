@@ -153,6 +153,7 @@ export default function OpportunityEdit() {
                 {TIME_PERIODS.map((period) => (
                   <TouchableOpacity
                     key={period.value}
+                    testID={`opportunity-period-${period.value}`}
                     onPress={() => handlePeriodSelect(period.value, period.time)}
                     className={clsx(
                       "flex-1 py-3 px-2 rounded-full border",
@@ -263,6 +264,7 @@ export default function OpportunityEdit() {
           <Button
             onPress={handleSaveAsDraft}
             label={t("opportunity.edit.actions.saveAsDraft")}
+            testID="opportunity-draft"
             variant="secondary"
             icon="bookmark-outline"
             className="flex-1"
@@ -276,6 +278,7 @@ export default function OpportunityEdit() {
             onPress={handleSaveAndPublish}
             label={t("opportunity.edit.actions.update")}
             icon="check"
+            testID="opportunity-save"
             className="flex-1"
           />
         </View>

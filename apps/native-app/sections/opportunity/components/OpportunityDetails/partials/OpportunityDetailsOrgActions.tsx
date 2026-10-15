@@ -83,6 +83,7 @@ export const OpportunityDetailsOrgActions = ({
             icon="pencil"
             variant="secondary"
             onPress={handleEdit}
+            testID="opportunity-edit"
           />
           <Button
             className="flex-1"
@@ -90,6 +91,7 @@ export const OpportunityDetailsOrgActions = ({
             icon="share-variant"
             variant="secondary"
             onPress={handleShare}
+            testID="opportunity-share"
           />
         </View>
       </View>

@@ -37,6 +37,7 @@ export const OpportunityDetailsHeader = ({
       {/* Organization Info with Verification Badge */}
       <View className="flex-row items-center flex-wrap">
         <TouchableOpacity
+          testID="opportunity-org-profile"
           onPress={() => router.push(`/profile/${profiles_organizations?.user_id}`)}
           className="flex-row items-center"
         >

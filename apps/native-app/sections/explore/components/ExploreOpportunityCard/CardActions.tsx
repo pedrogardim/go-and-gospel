@@ -92,6 +92,7 @@ export const CardActions = React.memo<CardActionsProps>(
           label={t("home.card.apply", "Apply")}
           variant="primary"
           size="small"
+          testID="apply-opportunity"
           onPress={() => {
             // onApply receives event but Button's onPress doesn't
             onApply?.({ stopPropagation: () => {} } as any);
@@ -113,12 +114,14 @@ export const CardActions = React.memo<CardActionsProps>(
             size="small"
             onPress={applicationButton.onPress}
             disabled={applicationButton.disabled}
+            testID="apply-opportunity"
             className="flex-1"
             block
           />
 
           <TouchableOpacity
             onPress={onFavorite}
+            testID="explore-favorite"
             className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
             accessibilityLabel={
               isFavorited
@@ -161,6 +164,7 @@ export const CardActions = React.memo<CardActionsProps>(
 
         <TouchableOpacity
           onPress={onEdit}
+          testID="opportunity-edit"
           className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
           accessibilityLabel={t("home.card.edit", "Edit")}
           accessibilityRole="button"
@@ -170,6 +174,7 @@ export const CardActions = React.memo<CardActionsProps>(
 
         <TouchableOpacity
           onPress={onToggleActive}
+          testID="org-toggle-active"
           className="bg-neutral-100 w-10 h-10 rounded-full items-center justify-center"
           accessibilityLabel={t("home.card.pause", "Pause")}
           accessibilityRole="button"

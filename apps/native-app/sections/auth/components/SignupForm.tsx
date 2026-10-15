@@ -47,7 +47,12 @@ export const SignupForm = () => {
         />
       </View>
       {error && <Text className="text-red-500 my-4">{error.message || t("error.unknown")}</Text>}
-      <Button className="mt-3" label={t("action.next")} onPress={handleSubmit(onSubmit)} />
+      <Button
+        className="mt-3"
+        label={t("action.next")}
+        testID="signup-submit"
+        onPress={handleSubmit(onSubmit)}
+      />
     </>
   );
 };

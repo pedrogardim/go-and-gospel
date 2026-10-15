@@ -58,6 +58,7 @@ export const BasicInfoStep = ({ form, onNext }: BasicInfoStepProps) => {
       )}
 
       <Button
+        testID="opportunity-next"
         label={t("action.next")}
         onPress={async () => {
           const isValid = await form.trigger(["title", "requirements"]);
