@@ -6,8 +6,9 @@ import colors from "tailwindcss/colors";
 
 import { Button, Collapsable, ImagePicker, Input, TagCloud } from "@/components";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
+import { InterestSuggestionField } from "@/user/components/InterestSuggestionField";
 import { useEditProfile } from "@/user/application/useEditProfile";
-import { Control } from "react-hook-form";
+
 
 interface EditVolunteerProfileProps {
   onSuccess: () => void;
@@ -53,6 +54,7 @@ export const EditVolunteerProfile = ({ onSuccess }: EditVolunteerProfileProps) =
           control={form.control}
           options={volunteerOptions}
         />
+        <InterestSuggestionField className="mt-3" />
       </Collapsable>
 
       <Button label={t("action.save")} onPress={onSubmit} disabled={isLoading} />
