@@ -415,6 +415,8 @@ export const installApiStub = async (
         payload.p_max_distance === null || payload.p_max_distance === undefined
           ? null
           : Number(payload.p_max_distance);
+      const today = new Date();
+      const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
       const rows = store.opportunities
         .filter((row) => {
           if (!required.length) return true;
@@ -425,6 +427,18 @@ export const installApiStub = async (
           if (maxDistance === null || Number.isNaN(maxDistance)) return true;
           const distance = Number(row.distance ?? 1.2);
           return distance <= maxDistance;
+        })
+        .filter((row) => {
+          // Mirror SQL: hide after the calendar day following end_date
+          if (!row.end_date) return true;
+          const end = new Date(
+            String(row.end_date).includes("T")
+              ? String(row.end_date)
+              : `${row.end_date}T00:00:00`
+          );
+          if (Number.isNaN(end.getTime())) return true;
+          const endDay = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+          return endDay >= todayDay;
         })
         .map((row) => attachOrg(store, row));
 

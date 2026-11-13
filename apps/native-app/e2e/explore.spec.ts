@@ -171,6 +171,29 @@ test.describe("Explore", () => {
     await expect(byTestId(page, "explore-favorite").first()).toBeVisible();
   });
 
+  test("expired events are hidden from the wall the day after end_date", async ({ page }) => {
+    const store = createE2EStore();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const endDate = yesterday.toISOString().slice(0, 10);
+    store.seedOpportunity({ title: "Expired Camp", end_date: endDate });
+    store.seedOpportunity({ title: "Open Kitchen" });
+    await loginAs(page, "volunteer", { store });
+    await expect(page.getByText("Open Kitchen").first()).toBeVisible({ timeout: 20000 });
+    await expect(page.getByText("Expired Camp")).toHaveCount(0);
+  });
+
+  test("volunteer can open ministries as a separate tab", async ({ page }) => {
+    await loginAs(page, "volunteer");
+    await expect(
+      page.getByText(/Events and opportunities to serve|Eventos y oportunidades de servir|Eventos e oportunidades de servir/i).first()
+    ).toBeVisible({ timeout: 20000 });
+    await page.getByRole("button", { name: /Ministries|Ministerios|Ministérios/i }).click();
+    await expect(
+      page.getByPlaceholder(/Search ministries|Buscar ministerios|Buscar ministérios/i)
+    ).toBeVisible({ timeout: 20000 });
+  });
+
   test("visitor home banner opens login", async ({ page }) => {
     const store = createE2EStore();
     store.seedOpportunity({ title: "Community Lunch" });

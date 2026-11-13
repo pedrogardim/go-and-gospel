@@ -20,8 +20,9 @@ export default function TabLayout() {
   const navigationOptions = getNavigationOptions(variant);
 
   const handleNavigation = async (route: string) => {
-    // If visitor tries to navigate to a route other than index, show modal and don't navigate
-    if (variant === "visitor" && route !== "/index") {
+    // Visitors can browse the events wall and ministries directory without auth
+    const publicVisitorRoutes = new Set(["/index", "/ministries"]);
+    if (variant === "visitor" && !publicVisitorRoutes.has(route)) {
       openModal("auth-gate");
       return;
     }
