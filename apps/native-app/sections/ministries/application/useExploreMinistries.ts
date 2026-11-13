@@ -7,6 +7,77 @@ import { MinistryFilterState } from "@/ministries/application/useMinistryFilters
 const ITEMS_PER_PAGE = 15;
 const VISITOR_MAX_ITEMS = 10;
 
+const DEMO_MINISTRIES: ExploreMinistry[] = [
+  {
+    user_id: "bfbb7576-7074-4f1d-a619-7d636daca2a9",
+    org_name: "Igreja Comunidade Vida Nova",
+    description:
+      "Igreja comprometida com a transformação social através do evangelho.",
+    location_address: "Vila Mariana, São Paulo - SP",
+    lat: -23.5505,
+    long: -46.6333,
+    is_verified: true,
+    photo_url: "https://picsum.photos/seed/church1/400/400",
+    distance: 2.4,
+    areas: [
+      {
+        id: 1,
+        area_name: "Igreja",
+        icon: "church" as any,
+        color: "blue",
+        category: "mission-spiritual",
+      },
+    ],
+    created_at: new Date().toISOString(),
+  },
+  {
+    user_id: "879c5e73-c7c1-48cb-8bcd-67d5245517f2",
+    org_name: "ONG Luz e Esperança",
+    description: "Trabalho com crianças em situação de vulnerabilidade social.",
+    location_address: "Centro, Rio de Janeiro - RJ",
+    lat: -22.9068,
+    long: -43.1729,
+    is_verified: true,
+    photo_url: "https://picsum.photos/seed/ngo1/400/400",
+    distance: 12.1,
+    areas: [
+      {
+        id: 2,
+        area_name: "ONG",
+        icon: "charity" as any,
+        color: "purple",
+        category: "organization-community",
+      },
+    ],
+    created_at: new Date().toISOString(),
+  },
+  {
+    user_id: "demo-ministry-3",
+    org_name: "Agência Missão Brasil",
+    description: "Mobilização missionária e envio de voluntários.",
+    location_address: "Curitiba - PR",
+    lat: -25.4284,
+    long: -49.2733,
+    is_verified: false,
+    photo_url: "https://picsum.photos/seed/mission1/400/400",
+    distance: 0.8,
+    areas: [
+      {
+        id: 3,
+        area_name: "Agência Missionária",
+        icon: "earth" as any,
+        color: "cyan",
+        category: "mission-spiritual",
+      },
+    ],
+    created_at: new Date().toISOString(),
+  },
+];
+
+const hasSupabaseEnv = Boolean(
+  process.env.EXPO_PUBLIC_SB_API_REST_URL && process.env.EXPO_PUBLIC_SB_API_KEY
+);
+
 interface UseExploreMinistriesParams {
   location: { lat: number; long: number } | null;
   filters: MinistryFilterState;
@@ -52,6 +123,36 @@ export const useExploreMinistries = ({
   } = useQuery({
     queryKey,
     queryFn: async (): Promise<ExploreMinistry[]> => {
+      // Demo data when Supabase env is not configured in this environment
+      if (!hasSupabaseEnv) {
+        const q = search.trim().toLowerCase();
+        return DEMO_MINISTRIES.filter((m) => {
+          if (filters.verifiedOnly && !m.is_verified) return false;
+          if (
+            filters.areaIds.length > 0 &&
+            !m.areas?.some((a) => filters.areaIds.includes(a.id))
+          ) {
+            return false;
+          }
+          if (
+            q &&
+            !`${m.org_name} ${m.description || ""} ${m.location_address || ""}`
+              .toLowerCase()
+              .includes(q)
+          ) {
+            return false;
+          }
+          if (
+            filters.maxDistance != null &&
+            m.distance != null &&
+            m.distance > filters.maxDistance
+          ) {
+            return false;
+          }
+          return true;
+        });
+      }
+
       if (!repo?.profileOrganization) {
         throw new Error("Repository not initialized");
       }
@@ -74,7 +175,7 @@ export const useExploreMinistries = ({
         sortMode: filters.sortMode,
       });
     },
-    enabled: !!repo?.profileOrganization && (isVisitor || !!location),
+    enabled: !hasSupabaseEnv || (!!repo?.profileOrganization && (isVisitor || !!location)),
     staleTime: 5 * 60 * 1000,
     cacheTime: 10 * 60 * 1000,
     retry: 2,
