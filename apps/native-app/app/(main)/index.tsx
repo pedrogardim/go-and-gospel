@@ -32,10 +32,9 @@ import ExploreFilterChips from "@/explore/components/ExploreFilterChips";
 import SkeletonCard from "@/home/components/SkeletonCard";
 import EmptyState from "@/common/components/ui/feedback/EmptyState/EmptyState";
 import ConversionBottomSheet from "@/home/components/ConversionBottomSheet";
-import MinistriesExplore from "@/ministries/components/MinistriesExplore";
 
 import { Opportunity } from "@/opportunity/domain/Opportunity";
-import { IconButton, ButtonBar } from "@/common/components";
+import { IconButton, Text } from "@/components";
 import { useTranslation } from "react-i18next";
 
 const SCROLL_TRIGGER_CONVERSION = 3;
@@ -56,9 +55,6 @@ export default function Index() {
   const [scrollCount, setScrollCount] = useState(0);
   const [showConversionModal, setShowConversionModal] = useState(false);
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
-  const [exploreMode, setExploreMode] = useState<"opportunities" | "ministries">(
-    "opportunities"
-  );
 
   const bottomSheetRef = useRef<BottomSheet>(null);
   const filterSheetRef = useRef<BottomSheetModal>(null);
@@ -300,7 +296,7 @@ export default function Index() {
     return null;
   }, [loading, locationLoading, variant, opportunities.length, handleEmptyAction]);
 
-  const showExploreSegment = variant === "volunteer" || variant === "visitor";
+  const showEventsWallTitle = variant === "volunteer" || variant === "visitor";
 
   return (
     <View className="flex-1 bg-neutral-200">
@@ -329,125 +325,109 @@ export default function Index() {
         </View>
       )}
 
-      {showExploreSegment && (
-        <View className="bg-white px-4 py-3 border-b border-neutral-100">
-          <ButtonBar
-            selected={exploreMode}
-            options={[
-              {
-                label: t("explore.modes.opportunities", "Oportunidades"),
-                value: "opportunities",
-                icon: "briefcase-outline",
-              },
-              {
-                label: t("explore.modes.ministries", "Ministérios"),
-                value: "ministries",
-                icon: "office-building-outline",
-              },
-            ]}
-            onPress={(value) =>
-              setExploreMode(value as "opportunities" | "ministries")
-            }
-            segmented={true}
-          />
+      {showEventsWallTitle && (
+        <View className="bg-white px-4 pt-3 pb-2 border-b border-neutral-100">
+          <Text className="text-xl font-bold text-neutral-900">
+            {t("explore.wall.title", "Eventos y oportunidades de servir")}
+          </Text>
+          <Text className="text-sm text-neutral-500 mt-1">
+            {t(
+              "explore.wall.subtitle",
+              "Un muro de carteles de iglesias, ministerios y comunicadores"
+            )}
+          </Text>
         </View>
       )}
 
-      {showExploreSegment && exploreMode === "ministries" ? (
-        <MinistriesExplore embedded />
-      ) : (
-        <>
-          {/* Fixed Toggle & Filters (DNS) */}
-          {renderFixedHeader()}
+      {/* Fixed Toggle & Filters (DNS) */}
+      {renderFixedHeader()}
 
-          {/* Feed Content */}
-          <View nativeID="explore-feed" className="flex-1">
-            {viewMode === "list" ? (
-              <FlatList
-                data={filteredOpportunities}
-                className="max-w-screen-md mx-auto w-full"
-                renderItem={renderItem}
-                keyExtractor={(item) => item.id}
-                ListEmptyComponent={renderEmpty}
-                ListFooterComponent={renderFooter}
-                contentContainerStyle={{
-                  paddingBottom: bottom + 8 + 72,
-                  paddingHorizontal: 8,
-                  paddingTop: 16, // Top padding for list content elements
-                }}
-                ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
-                onEndReached={handleEndReached}
-                onEndReachedThreshold={0.8}
-                onScroll={handleScroll}
-                scrollEventThrottle={400}
-                refreshControl={
-                  <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
-                }
-              />
-            ) : (
-              <View className="flex-1 relative">
-                <ExploreMap
-                  opportunities={filteredOpportunities}
-                  userLocation={location}
-                  onSelectOpportunity={(opp) => router.push(`/opportunity/${opp.id}`)}
-                  variant={variant}
-                />
-              </View>
-            )}
+      {/* Feed Content — mural de carteles */}
+      <View nativeID="explore-feed" className="flex-1">
+        {viewMode === "list" ? (
+          <FlatList
+            data={filteredOpportunities}
+            className="max-w-screen-md mx-auto w-full"
+            renderItem={renderItem}
+            keyExtractor={(item) => item.id}
+            ListEmptyComponent={renderEmpty}
+            ListFooterComponent={renderFooter}
+            contentContainerStyle={{
+              paddingBottom: bottom + 8 + 72,
+              paddingHorizontal: 8,
+              paddingTop: 16,
+            }}
+            ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
+            onEndReached={handleEndReached}
+            onEndReachedThreshold={0.8}
+            onScroll={handleScroll}
+            scrollEventThrottle={400}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
+            }
+          />
+        ) : (
+          <View className="flex-1 relative">
+            <ExploreMap
+              opportunities={filteredOpportunities}
+              userLocation={location}
+              onSelectOpportunity={(opp) => router.push(`/opportunity/${opp.id}`)}
+              variant={variant}
+            />
           </View>
+        )}
+      </View>
 
-          {/* Modals & Sheets */}
-          <ExploreFilterSheet
-            bottomSheetRef={filterSheetRef}
-            filters={filters}
-            userLocation={location ? "Curitiba" : null}
-            open={filterSheetOpen}
-            onApply={(newFilters) => {
-              Object.entries(newFilters).forEach(([key, value]) => {
-                updateFilter(key as keyof typeof filters, value);
-              });
-              setFilterSheetOpen(false);
-            }}
-            onClose={() => setFilterSheetOpen(false)}
-          />
+      {/* Modals & Sheets */}
+      <ExploreFilterSheet
+        bottomSheetRef={filterSheetRef}
+        filters={filters}
+        userLocation={location ? "Curitiba" : null}
+        open={filterSheetOpen}
+        onApply={(newFilters) => {
+          Object.entries(newFilters).forEach(([key, value]) => {
+            updateFilter(key as keyof typeof filters, value);
+          });
+          setFilterSheetOpen(false);
+        }}
+        onClose={() => setFilterSheetOpen(false)}
+      />
 
-          <ExploreSortSheet
-            bottomSheetRef={sortSheetRef}
-            currentSort={filters.sortMode}
-            open={sortSheetOpen}
-            onSelectSort={(sort) => {
-              updateFilter("sortMode", sort);
-              setSortSheetOpen(false);
-            }}
-            onClose={() => setSortSheetOpen(false)}
-          />
+      <ExploreSortSheet
+        bottomSheetRef={sortSheetRef}
+        currentSort={filters.sortMode}
+        open={sortSheetOpen}
+        onSelectSort={(sort) => {
+          updateFilter("sortMode", sort);
+          setSortSheetOpen(false);
+        }}
+        onClose={() => setSortSheetOpen(false)}
+      />
 
-          {variant === "visitor" && (
-            <ConversionBottomSheet
-              ref={bottomSheetRef}
-              onSignUp={handleSignUp}
-              onClose={handleCloseConversionModal}
-            />
-          )}
+      {variant === "visitor" && (
+        <ConversionBottomSheet
+          ref={bottomSheetRef}
+          onSignUp={handleSignUp}
+          onClose={handleCloseConversionModal}
+        />
+      )}
 
-          {variant === "organization" && (
-            <IconButton
-              className="absolute right-4"
-              style={{
-                bottom: bottom + 32,
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 2 },
-                shadowOpacity: 0.25,
-                shadowRadius: 3.84,
-                elevation: 5,
-              }}
-              variant="primary"
-              size="medium"
-              icon="plus"
-              onPress={() => router.push("/opportunity/creation")}
-            />
-          )}
-        </>
+      {variant === "organization" && (
+        <IconButton
+          className="absolute right-4"
+          style={{
+            bottom: bottom + 32,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.25,
+            shadowRadius: 3.84,
+            elevation: 5,
+          }}
+          variant="primary"
+          size="medium"
+          icon="plus"
+          onPress={() => router.push("/opportunity/creation")}
+        />
       )}
     </View>
   );
