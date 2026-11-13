@@ -1078,20 +1078,6 @@
         }
       }
     },
-    "interestSuggestion": {
-      "otherLabel": "+ Other",
-      "title": "Suggest an interest",
-      "helper": "Your suggestion will be reviewed by the team before it becomes a category.",
-      "placeholder": "E.g.: Children's Ministry",
-      "submit": "Submit suggestion",
-      "success": "Thanks! We'll review your suggestion.",
-      "errorTitle": "Could not submit",
-      "errorText": "Please try again in a moment.",
-      "errorRequired": "Enter an interest name",
-      "errorMin": "Use at least 3 characters",
-      "loginRequiredTitle": "Sign in",
-      "loginRequiredText": "You need an account to suggest a new interest."
-    },
     "alerts": {
       "comingSoon": {
         "title": "Coming soon!",
