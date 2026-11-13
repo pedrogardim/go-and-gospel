@@ -526,6 +526,10 @@
         "notFound": "Oportunidade não encontrada"
       },
       "explore": {
+        "modes": {
+          "opportunities": "Oportunidades",
+          "ministries": "Ministérios"
+        },
         "viewMode": {
           "list": "Lista",
           "map": "Mapa"
@@ -877,7 +881,34 @@
       "candidates": "Candidatos",
       "profile": "Perfil",
       "opportunities": "Oportunidades",
+      "ministries": "Ministérios",
       "notifications": "Notificações"
+    },
+    "ministries": {
+      "search": {
+        "placeholder": "Buscar ministérios…"
+      },
+      "sort": {
+        "title": "Ordenar por",
+        "proximity": {
+          "label": "Próximos de mim",
+          "description": "Baseado na sua localização"
+        },
+        "recent": {
+          "label": "Recentes",
+          "description": "Ministérios cadastrados recentemente"
+        },
+        "name": {
+          "label": "Nome A–Z",
+          "description": "Ordem alfabética"
+        }
+      },
+      "filters": {
+        "title": "Filtros",
+        "areas": "Áreas de atuação",
+        "verifiedOnly": "Apenas verificados",
+        "verifiedOnlyDescription": "Mostrar somente ministérios com selo de verificação"
+      }
     },
     "home": {
       "header": {
@@ -956,6 +987,11 @@
         "title": "Nenhuma oportunidade encontrada",
         "text": "Toque em 'Ver mais oportunidades' para ampliar sua busca.",
         "button": "Ver mais oportunidades"
+      },
+      "ministries": {
+        "title": "Nenhum ministério encontrado",
+        "text": "Tente ampliar a distância, limpar a busca ou ajustar os filtros.",
+        "button": "Ampliar busca"
       },
       "myOpportunities": {
         "title": "Nenhuma oportunidade / evento ainda",
