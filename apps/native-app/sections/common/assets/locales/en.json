@@ -527,6 +527,10 @@
         "notFound": "Opportunity not found"
       },
       "explore": {
+        "modes": {
+          "opportunities": "Opportunities",
+          "ministries": "Ministries"
+        },
         "viewMode": {
           "list": "List",
           "map": "Map"
@@ -913,7 +917,34 @@
       "candidates": "Candidates",
       "profile": "Profile",
       "opportunities": "Opportunities",
+      "ministries": "Ministries",
       "notifications": "Notifications"
+    },
+    "ministries": {
+      "search": {
+        "placeholder": "Search ministries…"
+      },
+      "sort": {
+        "title": "Sort by",
+        "proximity": {
+          "label": "Nearest to me",
+          "description": "Based on your location"
+        },
+        "recent": {
+          "label": "Recent",
+          "description": "Recently registered ministries"
+        },
+        "name": {
+          "label": "Name A–Z",
+          "description": "Alphabetical order"
+        }
+      },
+      "filters": {
+        "title": "Filters",
+        "areas": "Areas of work",
+        "verifiedOnly": "Verified only",
+        "verifiedOnlyDescription": "Show only ministries with a verification badge"
+      }
     },
     "home": {
       "header": {
@@ -1013,6 +1044,11 @@
         "title": "No opportunities found",
         "text": "Tap 'See more opportunities' to expand your search.",
         "button": "See more opportunities"
+      },
+      "ministries": {
+        "title": "No ministries found",
+        "text": "Try expanding the distance, clearing the search, or adjusting filters.",
+        "button": "Expand search"
       },
       "myOpportunities": {
         "title": "No opportunities / events yet",

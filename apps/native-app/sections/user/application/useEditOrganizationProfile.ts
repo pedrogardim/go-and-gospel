@@ -78,13 +78,22 @@ export const useEditOrganizationProfile = ({ onSuccess: onSuccessCallback }: { o
       location_address: location_address || undefined, // Always include to preserve or update location name
     };
 
-    // Only update location_geography if user selected a new location from LocationAutocomplete
-    // If location object exists with coordinates, it means user selected a new location
-    if (data.location?.latitude !== undefined && data.location?.longitude !== undefined) {
-      // User selected a new location - update location_geography
-      profileUpdateData.location_geography = `POINT(${data.location.longitude} ${data.location.latitude})`;
+    // Only update location_geography when the user picked real coordinates
+    // (form may hydrate with 0,0 placeholders when only an address string exists)
+    const lat = data.location?.latitude;
+    const long = data.location?.longitude;
+    const hasRealCoords =
+      typeof lat === "number" &&
+      typeof long === "number" &&
+      Number.isFinite(lat) &&
+      Number.isFinite(long) &&
+      !(lat === 0 && long === 0);
+    const coordsChanged =
+      hasRealCoords && (lat !== profile.lat || long !== profile.long);
+
+    if (coordsChanged) {
+      profileUpdateData.location_geography = `POINT(${long} ${lat})`;
     }
-    // If no new location selected, don't touch location_geography (preserve existing or leave as null)
 
     // Update organization profile using direct client update to handle location_geography
     const { error: updateError } = await client
