@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": "apps/native-app/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.DS_Store"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

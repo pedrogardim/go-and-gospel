@@ -348,7 +348,7 @@ export default function Index() {
             onPress={(value) =>
               setExploreMode(value as "opportunities" | "ministries")
             }
-            segmented
+            segmented={true}
           />
         </View>
       )}
@@ -361,7 +361,7 @@ export default function Index() {
           {renderFixedHeader()}
 
           {/* Feed Content */}
-          <View className="flex-1">
+          <View nativeID="explore-feed" className="flex-1">
             {viewMode === "list" ? (
               <FlatList
                 data={filteredOpportunities}

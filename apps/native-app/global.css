@@ -6,3 +6,21 @@
 * {
   box-sizing: border-box;
 }
+
+/* RN-web FlatList scrolls on an inner overflow node — target descendants of this id */
+#explore-feed,
+#explore-feed * {
+  scrollbar-color: rgb(148 163 184 / 0.6) transparent;
+}
+
+#explore-feed::-webkit-scrollbar,
+#explore-feed *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+#explore-feed::-webkit-scrollbar-track,
+#explore-feed *::-webkit-scrollbar-track {
+  background: transparent;
+}
