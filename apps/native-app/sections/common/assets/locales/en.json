@@ -5,7 +5,7 @@
         "title": "Welcome to Go&Gospel!",
         "text": "Create your account to get started",
         "items": {
-          "connect": "Connect with Ministries and Volunteers",
+          "connect": "Connect with Churches, Ministries and Gospel Communicators",
           "serve": "Find Opportunities to Serve",
           "mission": "Create and Manage Missions",
           "grow": "Grow Your Ministry's Impact"
@@ -64,9 +64,11 @@
       },
       "authGate": {
         "title": "Welcome to Go&Gospel",
-        "subtitle": "Real opportunities to serve, near you.",
+        "subtitle": "Discover a network of connection and opportunities.",
+        "subtitleWithCta": "Discover a network of connection and opportunities. Sign up now!",
+        "slogan": "Weaving Needs and Resources",
         "bullets": {
-          "findMissions": "Find missions by skills and location.",
+          "findMissions": "Connect with Churches, Ministries and Gospel Communicators",
           "chatMinistries": "Chat with ministries.",
           "trackImpact": "Track your impact."
         },
@@ -77,6 +79,8 @@
         }
       },
       "welcomeScreen": {
+        "title": "Welcome to Go&Gospel",
+        "subtitle": "Real opportunities to serve, near you.",
         "continueGoogle": "Continue with Google",
         "continueEmail": "Continue with email"
       }
@@ -914,7 +918,8 @@
         "profile": "Profile"
       },
       "banner": {
-        "discover": "Discover missionary opportunities near you",
+        "discover": "Discover a network of connection and opportunities. Sign up now!",
+        "slogan": "Weaving Needs and Resources",
         "signupFree": "Sign up for free",
         "seeMore": "Want to see more?",
         "signupDescription": "Sign up to discover all opportunities",
@@ -1063,6 +1068,20 @@
           "body": "A volunteer canceled their application for {opportunity}"
         }
       }
+    },
+    "interestSuggestion": {
+      "otherLabel": "+ Other",
+      "title": "Suggest an interest",
+      "helper": "Your suggestion will be reviewed by the team before it becomes a category.",
+      "placeholder": "E.g.: Children's Ministry",
+      "submit": "Submit suggestion",
+      "success": "Thanks! We'll review your suggestion.",
+      "errorTitle": "Could not submit",
+      "errorText": "Please try again in a moment.",
+      "errorRequired": "Enter an interest name",
+      "errorMin": "Use at least 3 characters",
+      "loginRequiredTitle": "Sign in",
+      "loginRequiredText": "You need an account to suggest a new interest."
     },
     "alerts": {
       "comingSoon": {

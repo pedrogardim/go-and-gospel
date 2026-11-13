@@ -5,7 +5,7 @@
         "title": "Bem-vindo ao Go&Gospel!",
         "text": "Crie sua conta para começar",
         "items": {
-          "connect": "Conecte-se com Ministérios e Voluntários",
+          "connect": "Conecte-se com Igrejas, Ministérios e Comunicadores do Evangelho",
           "serve": "Encontre Oportunidades para Servir",
           "mission": "Crie e Gerencie Missões",
           "grow": "Expanda o Impacto do Seu Ministério"
@@ -64,9 +64,11 @@
       },
       "authGate": {
         "title": "Bem-vindo ao Go&Gospel",
-        "subtitle": "Oportunidades reais de servir, perto de você.",
+        "subtitle": "Descubra uma rede de conexão e oportunidades.",
+        "subtitleWithCta": "Descubra uma rede de conexão e oportunidades. Cadastre-se agora!",
+        "slogan": "Entrelaçando Necessidades e Recursos",
         "bullets": {
-          "findMissions": "Encontre missões por habilidades e localização.",
+          "findMissions": "Conecte-se com Igrejas, Ministérios e Comunicadores do Evangelho",
           "chatMinistries": "Converse com ministérios pelo chat.",
           "trackImpact": "Acompanhe seu impacto."
         },
@@ -77,6 +79,8 @@
         }
       },
       "welcomeScreen": {
+        "title": "Bem-vindo ao Go&Gospel",
+        "subtitle": "Oportunidades reais de servir, perto de você.",
         "continueGoogle": "Continuar com o Google",
         "continueEmail": "Continuar com e-mail"
       }
@@ -878,7 +882,8 @@
         "profile": "Perfil"
       },
       "banner": {
-        "discover": "Descubra oportunidades missionárias perto de você",
+        "discover": "Descubra uma rede de conexão e oportunidades. Cadastre-se agora!",
+        "slogan": "Entrelaçando Necessidades e Recursos",
         "signupFree": "Cadastre-se grátis",
         "seeMore": "Quer ver mais?",
         "signupDescription": "Cadastre-se para descobrir todas as oportunidades",
@@ -1006,6 +1011,20 @@
           "body": "Um voluntário cancelou a candidatura para {opportunity}"
         }
       }
+    },
+    "interestSuggestion": {
+      "otherLabel": "+ Outro",
+      "title": "Sugerir um interesse",
+      "helper": "Sua sugestão será revisada pela equipe antes de virar uma categoria.",
+      "placeholder": "Ex.: Ministério Infantil",
+      "submit": "Enviar sugestão",
+      "success": "Obrigado! Vamos revisar sua sugestão.",
+      "errorTitle": "Não foi possível enviar",
+      "errorText": "Tente novamente em alguns instantes.",
+      "errorRequired": "Digite o nome do interesse",
+      "errorMin": "Use pelo menos 3 caracteres",
+      "loginRequiredTitle": "Faça login",
+      "loginRequiredText": "Você precisa de uma conta para sugerir um novo interesse."
     },
     "alerts": {
       "comingSoon": {
