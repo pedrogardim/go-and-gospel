@@ -37,14 +37,22 @@ const InfoCardItem = ({ icon, label, value, valueColor, subtext }: InfoCardItemP
 
 export const OpportunityDetailsInfoCard = ({ opportunity }: OpportunityDetailsInfoCardProps) => {
   const { t } = useTranslation();
-  const { start_date, period, location_address, vacancies, distance } = opportunity;
+  const { start_date, end_date, period, location_address, vacancies, distance } = opportunity;
 
-  // Date display with special "Hoje" handling
+  // Date display with special "Hoje" handling and event ranges
   const getDateDisplay = () => {
     if (!start_date) return { value: t("opportunity.details.noDate"), color: undefined };
 
     const oppDate = dayjs(start_date as Date);
+    const oppEndDate = end_date ? dayjs(end_date) : null;
     const isToday = oppDate.isSame(dayjs(), "day");
+
+    if (oppEndDate && !oppDate.isSame(oppEndDate, "day")) {
+      return {
+        value: `${oppDate.format("DD/MM/YYYY")} – ${oppEndDate.format("DD/MM/YYYY")}`,
+        color: undefined,
+      };
+    }
 
     if (isToday) {
       return { value: t("opportunity.details.today"), color: "text-orange-500" };

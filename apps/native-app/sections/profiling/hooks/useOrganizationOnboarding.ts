@@ -58,17 +58,38 @@ export const useOrganizationOnboarding = ({ onSuccess }: UseOrganizationOnboardi
       throw userError;
     }
 
-    // Create organization profile
-    const profileData = {
+    // Create organization profile (persist address + geography when available)
+    const profileData: Record<string, unknown> = {
       user_id: session.user.id,
       org_name: data.organizationName,
       location_address: data.location?.locationName,
       is_verified: false,
     };
 
+    if (
+      data.location?.latitude !== undefined &&
+      data.location?.longitude !== undefined &&
+      !Number.isNaN(data.location.latitude) &&
+      !Number.isNaN(data.location.longitude)
+    ) {
+      profileData.location_geography = `POINT(${data.location.longitude} ${data.location.latitude})`;
+    }
+
     console.log("Profile data to insert:", profileData);
 
-    const profile = await repo.profileOrganization.create(profileData);
+    // Use direct client insert so location_geography (WKT) is accepted
+    const { data: insertedProfile, error: profileError } = await client
+      .from("profiles_organizations")
+      .insert(profileData)
+      .select("*")
+      .single();
+
+    if (profileError) {
+      console.error("Error creating organization profile:", profileError);
+      throw profileError;
+    }
+
+    const profile = insertedProfile as ProfileOrganization;
 
     // Save organization type to organization_areas_mapping table
     if (data.organizationType.length > 0) {

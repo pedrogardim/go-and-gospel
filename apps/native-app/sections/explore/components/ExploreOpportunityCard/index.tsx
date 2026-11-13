@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ExploreOpportunityCardProps } from "./types";
 import { VolunteerCard } from "./VolunteerCard";
 import { OrganizationCard } from "./OrganizationCard";
-import { formatDate, formatDistance } from "./utils";
+import { formatDateRange, formatDistance } from "./utils";
 
 const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
   opportunity,
@@ -24,8 +24,13 @@ const ExploreOpportunityCard: React.FC<ExploreOpportunityCardProps> = ({
 
   // Memoized formatted values
   const formattedDate = useMemo(
-    () => formatDate(opportunity.start_date, t("home.card.dateNotSet", "Date TBD")),
-    [opportunity.start_date, t]
+    () =>
+      formatDateRange(
+        opportunity.start_date,
+        opportunity.end_date,
+        t("home.card.dateNotSet", "Date TBD")
+      ),
+    [opportunity.start_date, opportunity.end_date, t]
   );
 
   const distance = useMemo(() => formatDistance(opportunity.distance), [opportunity.distance]);

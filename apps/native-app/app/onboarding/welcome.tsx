@@ -27,10 +27,10 @@ export default function Welcome() {
       <View className="flex-1 justify-center py-6">
         <WelcomeCarousel />
         <Text accessibilityRole="header" className="font-bold text-3xl text-center mt-8">
-          {t("auth.authGate.title")}
+          {t("auth.welcomeScreen.title")}
         </Text>
         <Text className="text-base text-neutral-600 text-center leading-relaxed mt-3 px-4">
-          {t("auth.authGate.subtitle")}
+          {t("auth.welcomeScreen.subtitle")}
         </Text>
       </View>
 

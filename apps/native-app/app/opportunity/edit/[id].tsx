@@ -1,16 +1,14 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Alert, View, TouchableOpacity, ScrollView } from "react-native";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 
 import {
   Button,
-  Collapsable,
   Container,
   DatePicker,
   ImagePicker,
   Input,
-  Picker,
   Spinner,
   TagCloud,
   Text,
@@ -21,6 +19,7 @@ import { useOpportunityDelete } from "@/opportunity/application/useOpportunityDe
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQueryClient } from "react-query";
 import LocationAutocomplete from "@/maps/components/LocationAutocomplete/LocationAutocomplete";
+import { OpportunityTypeSelector } from "@/opportunity/components/CreationSteps";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const TIME_PERIODS = [
@@ -47,6 +46,13 @@ export default function OpportunityEdit() {
     },
   });
   const { onDelete, isLoading: isDeleteLoading } = useOpportunityDelete();
+  const isEvent = form.watch("is_event") ?? false;
+
+  useEffect(() => {
+    if (opportunity?.period) {
+      setSelectedPeriod(opportunity.period);
+    }
+  }, [opportunity?.period]);
 
   const skillOptions = useMemo(
     () =>
@@ -129,7 +135,10 @@ export default function OpportunityEdit() {
               <TagCloud name="requirements" control={form.control} options={skillOptions} max={3} />
             </View>
 
-            {/* 3. Localização */}
+            {/* 3. Tipo: Oportunidade / Evento */}
+            <OpportunityTypeSelector form={form} />
+
+            {/* 4. Localização */}
             <LocationAutocomplete
               name="location"
               control={form.control}
@@ -137,12 +146,20 @@ export default function OpportunityEdit() {
               placeholder={t("opportunity.creation.placeholders.location")}
             />
 
-            {/* 4. Data e Horário */}
+            {/* 5. Data e Horário */}
             <DatePicker
               name="start_date"
               control={form.control}
               label={t("opportunity.creation.fields.startDate")}
             />
+
+            {isEvent && (
+              <DatePicker
+                name="end_date"
+                control={form.control}
+                label={t("opportunity.creation.fields.endDate")}
+              />
+            )}
 
             {/* Time Period Selector */}
             <View>
