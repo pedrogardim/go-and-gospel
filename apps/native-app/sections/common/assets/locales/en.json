@@ -264,7 +264,7 @@
       "creation": {
         "progress": "{current} of {total}",
         "titles": {
-          "start": "Create a Mission",
+          "start": "Create Opportunity / Event",
           "basicInfo": "Basic Information",
           "locationTime": "Location & Time",
           "description": "Description",
@@ -273,36 +273,43 @@
           "duration": "Duration",
           "categories": "Categories",
           "image": "A photo",
-          "summary": "Your mission"
+          "summary": "Your opportunity / event"
         },
         "helper": {
           "basicInfo": "Let's start with the essentials: a clear name and ministry type.",
-          "locationTime": "Where and when will the mission take place?",
-          "description": "Tell us briefly about the purpose of this mission.",
-          "categories": "Select one or more categories that best describe your mission. Long press to select the main category.",
-          "start": "Hello {ministry}, thank you for being part of Go&Gospel! You will now be guided through the steps to create your own mission, to which volunteers and missionaries can collaborate. Let's get started!",
-          "duration": "When does your mission start and how long will it last?",
-          "location": "Select the location where your mission will take place",
-          "image": "Add an image that represents your mission. It is optional, but recommended. You can change it later if you wish.",
-          "summary": "Your mission is about to be created. Please review the information before continuing."
+          "locationTime": "Is this an ongoing opportunity or an event with an end date? Then tell us where and when it happens.",
+          "description": "Tell us briefly about the purpose of this opportunity / event.",
+          "categories": "Select one or more categories that best describe your opportunity / event. Long press to select the main category.",
+          "start": "Hello {ministry}, thank you for being part of Go&Gospel! You will now be guided through the steps to create your own opportunity or event, where volunteers and missionaries can collaborate. Let's get started!",
+          "duration": "When does your opportunity / event start and how long will it last?",
+          "location": "Select the location where your opportunity / event will take place",
+          "image": "Add an image that represents your opportunity / event. It is optional, but recommended. You can change it later if you wish.",
+          "summary": "Your opportunity / event is about to be created. Please review the information before continuing."
         },
         "fields": {
           "title": "Title",
           "ministryType": "Ministry Type",
           "description": "Description",
           "location": "Location",
+          "type": "Type",
           "startDate": "Start Date",
+          "endDate": "End Date",
           "timePeriod": "Time Period",
           "duration": "Duration",
           "noDuration": "No duration, or is flexible",
           "noStartDate": "No start date, or is flexible",
           "active": "Active / Visible for everyone"
         },
+        "types": {
+          "opportunity": "Opportunity",
+          "event": "Event"
+        },
         "placeholders": {
           "title": "E.g. Help at Community Lunch",
           "description": "E.g. We need volunteers to help with food preparation and distribution.",
           "location": "Enter or select a location",
-          "startDate": "Select a date"
+          "startDate": "Select a date",
+          "endDate": "Select an end date"
         },
         "timePeriods": {
           "morning": "Morning",
@@ -313,7 +320,7 @@
         "saveAndPublish": "Save and Publish",
         "preview": {
           "title": "Preview",
-          "defaultTitle": "Your Opportunity",
+          "defaultTitle": "Your Opportunity / Event",
           "defaultDescription": "Enter a description to see the preview"
         },
         "location": {
@@ -330,6 +337,8 @@
           "descriptionMax": "The description must be at most 150 characters",
           "requirements": "Select at least one ministry type",
           "startDate": "The start date is required",
+          "endDate": "The end date is required for events",
+          "endDateBeforeStart": "The end date must be on or after the start date",
           "duration": "The duration must be greater than 0",
           "durationMultiplier": "A duration unit is required",
           "categories": "Select between 4 and 10 categories",
@@ -343,13 +352,13 @@
         }
       },
       "edit": {
-        "title": "Edit opportunity",
+        "title": "Edit opportunity / event",
         "status": {
           "published": "Published",
           "draft": "Draft"
         },
         "fields": {
-          "imageOptional": "Opportunity Image (Optional)",
+          "imageOptional": "Image (Optional)",
           "moreOptions": "More Options",
           "vacancies": "Number of Spots"
         },
@@ -364,8 +373,8 @@
         }
       },
       "delete": {
-        "title": "Delete mission",
-        "text": "Are you sure you want to delete this mission?",
+        "title": "Delete opportunity / event",
+        "text": "Are you sure you want to delete this opportunity / event?",
         "confirm": "Delete"
       },
       "status": {
@@ -970,9 +979,9 @@
         "button": "Update Filters"
       },
       "organization": {
-        "title": "No active opportunities",
-        "text": "Create your first opportunity",
-        "button": "Create Opportunity"
+        "title": "No active opportunities / events",
+        "text": "Create your first opportunity / event",
+        "button": "Create Opportunity / Event"
       },
       "missions": {
         "title": "No missions found",
@@ -1001,9 +1010,9 @@
         "button": "See more opportunities"
       },
       "myOpportunities": {
-        "title": "No opportunities yet",
-        "text": "You haven't created any opportunities yet. Create one now!",
-        "button": "Create an opportunity"
+        "title": "No opportunities / events yet",
+        "text": "You haven't created any opportunities / events yet. Create one now!",
+        "button": "Create Opportunity / Event"
       },
       "applied": {
         "title": "No applications yet",
@@ -1021,8 +1030,8 @@
           "button": "Sign In"
         },
         "organization": {
-          "text": "When someone applies to your opportunities, they will appear here.",
-          "button": "Create opportunity"
+          "text": "When someone applies to your opportunities / events, they will appear here.",
+          "button": "Create Opportunity / Event"
         }
       },
       "feedbackReceived": {
