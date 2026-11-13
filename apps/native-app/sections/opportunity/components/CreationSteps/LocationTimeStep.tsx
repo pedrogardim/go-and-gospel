@@ -6,6 +6,7 @@ import { UseFormReturn } from "react-hook-form";
 import { OpportunityCreationForm } from "@/opportunity/domain/OpportunityCreationForm";
 import LocationAutocomplete from "@/maps/components/LocationAutocomplete/LocationAutocomplete";
 import clsx from "clsx";
+import { OpportunityTypeSelector } from "./OpportunityTypeSelector";
 
 interface LocationTimeStepProps {
   form: UseFormReturn<OpportunityCreationForm>;
@@ -16,14 +17,18 @@ const TIME_PERIODS = [
   { label: "Morning", value: "morning", time: "09:00" },
   { label: "Afternoon", value: "afternoon", time: "14:00" },
   { label: "Evening", value: "evening", time: "18:00" },
-];
+] as const;
 
 export const LocationTimeStep = ({ form, onNext }: LocationTimeStepProps) => {
   const { t } = useTranslation();
-  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
+  const [selectedPeriod, setSelectedPeriod] = useState<string | null>(
+    form.getValues("period") ?? null
+  );
+  const isEvent = form.watch("is_event") ?? false;
 
-  const handlePeriodSelect = (period: string, time: string) => {
+  const handlePeriodSelect = (period: "morning" | "afternoon" | "evening", time: string) => {
     setSelectedPeriod(period);
+    form.setValue("period", period);
     const currentDate = form.getValues("start_date") || new Date();
     const [hours, minutes] = time.split(":").map(Number);
     currentDate.setHours(hours, minutes, 0, 0);
@@ -37,7 +42,8 @@ export const LocationTimeStep = ({ form, onNext }: LocationTimeStepProps) => {
       </Text>
       <Text className="text-neutral-500 mb-6">{t("opportunity.creation.helper.locationTime")}</Text>
 
-      {/* Location Field */}
+      <OpportunityTypeSelector form={form} className="mb-4" />
+
       <LocationAutocomplete
         name="location"
         control={form.control}
@@ -46,7 +52,6 @@ export const LocationTimeStep = ({ form, onNext }: LocationTimeStepProps) => {
         className="mb-4"
       />
 
-      {/* Date Picker */}
       <DatePicker
         name="start_date"
         control={form.control}
@@ -54,7 +59,15 @@ export const LocationTimeStep = ({ form, onNext }: LocationTimeStepProps) => {
         className="mb-4"
       />
 
-      {/* Time Period Suggestions */}
+      {isEvent && (
+        <DatePicker
+          name="end_date"
+          control={form.control}
+          label={t("opportunity.creation.fields.endDate")}
+          className="mb-4"
+        />
+      )}
+
       <View className="mb-8">
         <Text className="text-xs text-gray-500 mb-2 font-medium">
           {t("opportunity.creation.fields.timePeriod")}
@@ -87,7 +100,10 @@ export const LocationTimeStep = ({ form, onNext }: LocationTimeStepProps) => {
       <Button
         label={t("action.next")}
         onPress={async () => {
-          const isValid = await form.trigger(["location", "start_date"]);
+          const fields: (keyof OpportunityCreationForm)[] = isEvent
+            ? ["location", "start_date", "end_date", "is_event"]
+            : ["location", "start_date"];
+          const isValid = await form.trigger(fields);
           if (isValid) {
             onNext?.();
           }

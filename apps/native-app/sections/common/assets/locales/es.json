@@ -264,7 +264,7 @@
       "creation": {
         "progress": "{current} de {total}",
         "titles": {
-          "start": "Crear una Oportunidad",
+          "start": "Crear Oportunidad / Evento",
           "basicInfo": "Información Básica",
           "locationTime": "Ubicación y Horario",
           "description": "Descripción",
@@ -273,36 +273,43 @@
           "duration": "Duración",
           "categories": "Categorías",
           "image": "Una foto",
-          "summary": "Tu oportunidad"
+          "summary": "Tu oportunidad / evento"
         },
         "helper": {
           "basicInfo": "Empecemos con lo esencial: un nombre claro y el tipo de ministerio.",
-          "locationTime": "¿Dónde y cuándo se llevará a cabo la misión?",
-          "description": "Cuéntanos brevemente sobre el propósito de esta misión.",
-          "categories": "Selecciona una o más categorías que mejor describan tu oportunidad. Mantén presionado para seleccionar la categoria principal.",
-          "start": "¡Hola {ministry}, gracias por ser parte de Go&Gospel! Ahora será guiado por los pasos para que puedas crear una oportunidad, a la cual voluntarios y misioneros podrán colaborar. ¡Vamos a empezar!",
-          "duration": "¿Cuándo empieza y cuánto durará tu oportunidad?",
-          "location": "Selecciona la ubicación donde se llevará a cabo tu oportunidad",
-          "image": "Agrega una imágen que represente tu oportunidad. Es opcional, pero recomendado. Puedes cambiarla más tarde si lo deseas.",
-          "summary": "Tu oportunidad está a punto de ser creada. Por favor revisa la información antes de continuar."
+          "locationTime": "¿Es una oportunidad continua o un evento con fecha de fin? Luego indica dónde y cuándo ocurre.",
+          "description": "Cuéntanos brevemente sobre el propósito de esta oportunidad / evento.",
+          "categories": "Selecciona una o más categorías que mejor describan tu oportunidad / evento. Mantén presionado para seleccionar la categoria principal.",
+          "start": "¡Hola {ministry}, gracias por ser parte de Go&Gospel! Ahora será guiado por los pasos para que puedas crear una oportunidad o evento, a la cual voluntarios y misioneros podrán colaborar. ¡Vamos a empezar!",
+          "duration": "¿Cuándo empieza y cuánto durará tu oportunidad / evento?",
+          "location": "Selecciona la ubicación donde se llevará a cabo tu oportunidad / evento",
+          "image": "Agrega una imágen que represente tu oportunidad / evento. Es opcional, pero recomendado. Puedes cambiarla más tarde si lo deseas.",
+          "summary": "Tu oportunidad / evento está a punto de ser creada. Por favor revisa la información antes de continuar."
         },
         "fields": {
           "title": "Título",
           "ministryType": "Tipo de Ministerio",
           "description": "Descripción",
           "location": "Ubicación",
+          "type": "Tipo",
           "startDate": "Fecha de inicio",
+          "endDate": "Fecha de fin",
           "timePeriod": "Período del Día",
           "duration": "Duración",
           "noDuration": "No hay un duración determinada, o es flexible",
           "noStartDate": "No hay un fecha determinada, o es flexible",
           "active": "Oportunidad visible para todos / Activa"
         },
+        "types": {
+          "opportunity": "Oportunidad",
+          "event": "Evento"
+        },
         "placeholders": {
           "title": "Ej: Ayuda en Almuerzo Comunitario",
           "description": "Ej: Necesitamos voluntarios para ayudar con la preparación y distribución de alimentos.",
           "location": "Introduce o selecciona una ubicación",
-          "startDate": "Selecciona una fecha"
+          "startDate": "Selecciona una fecha",
+          "endDate": "Selecciona la fecha de fin"
         },
         "timePeriods": {
           "morning": "Mañana",
@@ -313,7 +320,7 @@
         "saveAndPublish": "Guardar y Publicar",
         "preview": {
           "title": "Vista Previa",
-          "defaultTitle": "Tu Oportunidad",
+          "defaultTitle": "Tu Oportunidad / Evento",
           "defaultDescription": "Introduce una descripción para ver la vista previa"
         },
         "location": {
@@ -330,6 +337,8 @@
           "descriptionMax": "La descripción debe tener como máximo 150 caracteres",
           "requirements": "Selecciona al menos un tipo de ministerio",
           "startDate": "La fecha de inicio es requerida",
+          "endDate": "La fecha de fin es requerida para eventos",
+          "endDateBeforeStart": "La fecha de fin debe ser igual o posterior a la fecha de inicio",
           "duration": "La duración tiene que ser mayor a 0",
           "durationMultiplier": "Una unidad de duración es requerida",
           "categories": "Seleccione entre 4 y 10 categorías",
@@ -343,13 +352,13 @@
         }
       },
       "edit": {
-        "title": "Editar oportunidad",
+        "title": "Editar oportunidad / evento",
         "status": {
           "published": "Publicado",
           "draft": "Borrador"
         },
         "fields": {
-          "imageOptional": "Imagen de la Oportunidad (Opcional)",
+          "imageOptional": "Imagen (Opcional)",
           "moreOptions": "Más Opciones",
           "vacancies": "Número de Cupos"
         },
@@ -364,8 +373,8 @@
         }
       },
       "delete": {
-        "title": "Eliminar oportunidad",
-        "text": "¿Estás seguro de que quieres eliminar esta oportunidad?",
+        "title": "Eliminar oportunidad / evento",
+        "text": "¿Estás seguro de que quieres eliminar esta oportunidad / evento?",
         "confirm": "Eliminar"
       },
       "status": {
@@ -916,9 +925,9 @@
         "button": "Actualizar Filtros"
       },
       "organization": {
-        "title": "Sin oportunidades activas",
-        "text": "Crea tu primera oportunidad",
-        "button": "Crear Oportunidad"
+        "title": "Sin oportunidades / eventos activos",
+        "text": "Crea tu primera oportunidad / evento",
+        "button": "Crear Oportunidad / Evento"
       },
       "opportunities": {
         "title": "No se encontraron oportunidades",
@@ -926,9 +935,9 @@
         "button": "Ver más oportunidades"
       },
       "myOpportunities": {
-        "title": "Aún no has creado oportunidades",
-        "text": "Crea una oportunidad ahora!",
-        "button": "Crear una oportunidad"
+        "title": "Aún no has creado oportunidades / eventos",
+        "text": "¡Crea una oportunidad / evento ahora!",
+        "button": "Crear Oportunidad / Evento"
       },
       "applied": {
         "title": "Aún no te has postulado a oportunidades",
@@ -946,8 +955,8 @@
           "button": "Iniciar sesión"
         },
         "organization": {
-          "text": "Cuando alguien se postule a tus oportunidades, aparecerá aquí.",
-          "button": "Crear oportunidad"
+          "text": "Cuando alguien se postule a tus oportunidades / eventos, aparecerá aquí.",
+          "button": "Crear Oportunidad / Evento"
         }
       },
       "feedbackReceived": {
