@@ -40,6 +40,7 @@ export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) 
       const opportunity = getValues();
       // Filter out empty strings from images array
       const images = opportunity.images?.filter((img) => img && img.trim() !== "") || [];
+      const isEvent = Boolean(opportunity.is_event);
 
       updateOpportunity({
         id,
@@ -47,7 +48,7 @@ export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) 
         title: opportunity.title,
         description: opportunity.description,
         start_date: opportunity.start_date,
-        end_date: opportunity.end_date ? opportunity.end_date.toISOString() : undefined,
+        end_date: isEvent && opportunity.end_date ? opportunity.end_date.toISOString() : null,
         period: opportunity.period,
         duration: opportunity.duration,
         requirements: opportunity.requirements,
@@ -63,11 +64,13 @@ export const useOpportunityEdit = ({ id, onSuccess }: UseOpportunityEditParams) 
 
   useEffect(() => {
     if (!opportunity) return;
+    const hasEndDate = Boolean(opportunity.end_date);
     form.reset({
       title: opportunity.title,
       description: opportunity.description,
       start_date: opportunity.start_date ? new Date(opportunity.start_date) : undefined,
-      end_date: opportunity.end_date ? new Date(opportunity.end_date) : undefined,
+      end_date: hasEndDate ? new Date(opportunity.end_date as string) : undefined,
+      is_event: hasEndDate,
       period: opportunity.period,
       duration: opportunity.duration || undefined,
       requirements: opportunity.requirements,

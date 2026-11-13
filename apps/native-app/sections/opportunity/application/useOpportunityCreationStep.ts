@@ -16,7 +16,7 @@ const opportunityCreationFlow: OpportunityCreationScreen[] = [
 const fieldsByScreen: Record<OpportunityCreationScreen, (keyof OpportunityCreationForm)[]> = {
   index: [],
   "basic-info": ["title", "requirements"],
-  "location-time": ["location", "start_date"],
+  "location-time": ["location", "start_date", "end_date", "is_event"],
   description: ["description"],
 };
 
