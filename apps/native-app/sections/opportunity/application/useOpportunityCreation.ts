@@ -25,6 +25,9 @@ export const useOpportunityCreation = ({
   const form = useForm<OpportunityCreationForm>({
     resolver: zodResolver(createOpportunityCreationSchema(t)),
     mode: "onBlur",
+    defaultValues: {
+      is_event: false,
+    },
   });
 
   const { getValues } = form;
@@ -38,13 +41,14 @@ export const useOpportunityCreation = ({
 
   const onSubmit = () => {
     const values = getValues();
+    const isEvent = Boolean(values.is_event);
     createOpportunity({
       org_user_id: user?.id || "",
       title: values.title,
       description: values.description,
       start_date: values.start_date,
       period: values.period,
-      end_date: values.end_date as any,
+      end_date: isEvent ? values.end_date : null,
       duration: values.duration,
       requirements: values.requirements,
       location_geography: `POINT(${values.location.longitude} ${values.location.latitude})`,

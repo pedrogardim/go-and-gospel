@@ -22,6 +22,8 @@ export const DescriptionStep = ({ form, onSubmit, onNext }: DescriptionStepProps
   const title = form.watch("title");
   const location = form.watch("location");
   const startDate = form.watch("start_date");
+  const endDate = form.watch("end_date");
+  const isEvent = form.watch("is_event");
   const requirements = form.watch("requirements");
 
   const characterCount = description?.length || 0;
@@ -44,6 +46,7 @@ export const DescriptionStep = ({ form, onSubmit, onNext }: DescriptionStepProps
     description: description || t("opportunity.creation.preview.defaultDescription"),
     location_address: location?.locationName,
     start_date: startDate,
+    end_date: isEvent ? endDate : undefined,
     requirements: requirements || [],
     profiles_organizations: {
       user_id: profile.user_id,
