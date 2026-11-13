@@ -29,3 +29,5 @@ expo-env.d.ts
 /apps/native-app/playwright-report/
 /apps/native-app/test-results/
 /apps/native-app/blob-report/
+
+.firebase/
