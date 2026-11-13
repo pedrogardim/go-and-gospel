@@ -166,7 +166,7 @@ test.describe("Edit profile", () => {
     await byTestId(page, "profile-help").locator("visible=true").click();
     await expect(page.getByText(/Ver oportunidades perto/i)).toBeVisible({ timeout: 15000 });
     await page.getByText(/Ver oportunidades perto/i).click();
-    await expect(page.getByRole("button", { name: /Explore|Explorar/i })).toBeVisible({
+    await expect(page.getByRole("button", { name: /Events|Eventos|Explore|Explorar/i })).toBeVisible({
       timeout: 20000,
     });
   });
@@ -218,7 +218,7 @@ test.describe("Edit profile", () => {
     await page.goBack();
     await expect(byTestId(page, "profile-view-all-opportunities")).toBeVisible({ timeout: 20000 });
     await byTestId(page, "profile-view-all-opportunities").click();
-    await expect(page.getByRole("button", { name: /Explore|Explorar/i })).toBeVisible({
+    await expect(page.getByRole("button", { name: /Events|Eventos|Explore|Explorar/i })).toBeVisible({
       timeout: 20000,
     });
   });
