@@ -268,10 +268,10 @@ const ExploreFilterSheet: React.FC<ExploreFilterSheetProps> = ({
             </View>
           </View>
 
-          {/* Categories Section */}
+          {/* Interests Section (curated skills / ministry types) */}
           <View className="mb-6">
             <Text className="text-base font-semibold text-neutral-900 mb-3">
-              {t("explore.filters.requirements", "Requisitos")}
+              {t("explore.filters.interests", "Intereses")}
             </Text>
             <TagCloud
               options={skillOptions}

@@ -77,7 +77,7 @@ export const HelpModal = ({ open, onClose }: HelpModalProps) => {
     context: "Precisa de ajuda para gerenciar missões ou usar o app?",
     actions: [
       {
-        label: "Criar oportunidade",
+        label: "Criar Oportunidade / Evento",
         icon: "plus-circle" as const,
         onPress: handleCreateOpportunity,
       },

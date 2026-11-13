@@ -7,22 +7,23 @@ import { useRouter, Href } from "expo-router";
 import { useModal } from "@/auth/context/modalContext";
 
 export type EmptyStateType =
-  | "visitor"
-  | "volunteer"
-  | "organization"
-  // NoResults types
-  | "missions"
-  | "myMissions"
-  | "favorites"
-  | "involved"
-  | "connections"
-  | "opportunities"
-  | "myOpportunities"
-  | "applied"
-  | "applications"
-  | "feedbackReceived"
-  | "feedbackGiven"
-  | "notifications";
+    | "visitor"
+    | "volunteer"
+    | "organization"
+    // NoResults types
+    | "missions"
+    | "myMissions"
+    | "favorites"
+    | "involved"
+    | "connections"
+    | "opportunities"
+    | "myOpportunities"
+    | "applied"
+    | "applications"
+    | "feedbackReceived"
+    | "feedbackGiven"
+    | "notifications"
+    | "ministries";
 
 type EmptyStateProps = ViewProps & {
   type: EmptyStateType;
@@ -57,6 +58,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({ type, variant, onAction, ...pro
     feedbackReceived: "message-text-outline",
     feedbackGiven: "message-reply-text-outline",
     notifications: "bell-outline",
+    ministries: "office-building-outline",
   };
 
   const isApplications = type === "applications";

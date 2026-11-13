@@ -7,7 +7,6 @@ import colors from "tailwindcss/colors";
 import { Button, Collapsable, ImagePicker, Input, TagCloud } from "@/components";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
 import { useEditProfile } from "@/user/application/useEditProfile";
-import { Control } from "react-hook-form";
 
 interface EditVolunteerProfileProps {
   onSuccess: () => void;
