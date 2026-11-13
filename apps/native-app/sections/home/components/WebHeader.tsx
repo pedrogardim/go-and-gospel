@@ -110,16 +110,17 @@ const WebHeader: React.FC = () => {
   if (variant === "visitor") {
     return (
       <View className="bg-white px-5 py-3 flex-row items-center justify-between border-b border-neutral-100">
-        {/* Logo and app name - aligned left */}
         <View className="flex-row items-center gap-2">
-          {/* <Image source={APP_LOGO} className="w-8 h-8" resizeMode="contain" /> */}
           <Text className="text-xl font-bold text-primary">Go&Gospel</Text>
         </View>
 
-        {/* Login button */}
+        {/* Public nav: Eventos + Ministerios (Applications/Profile open auth-gate) */}
+        <View className="flex-1 justify-center items-center">{renderNavigationItems()}</View>
+
         <TouchableOpacity
           onPress={() => router.push("/onboarding/auth/login")}
           className="bg-secondary px-4 py-2 rounded-lg"
+          testID="web-header-login"
           accessibilityLabel={t("home.header.login", "Login")}
           accessibilityRole="button"
         >

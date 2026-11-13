@@ -26,6 +26,26 @@ test.describe("Explore", () => {
     await expect(byTestId(page, "auth-gate-login")).toBeVisible();
   });
 
+  test("visitor web header shows Eventos and Ministerios and can open ministries", async ({
+    page,
+  }) => {
+    await stubApi(page);
+    await page.goto("/");
+    await waitForApp(page);
+    await byTestId(page, "welcome-visitor").click();
+    await expect(
+      page.getByRole("button", { name: /Events|Eventos/i }).first()
+    ).toBeVisible({ timeout: 20000 });
+    await expect(
+      page.getByRole("button", { name: /Ministries|Ministerios|Ministérios/i }).first()
+    ).toBeVisible();
+    await expect(byTestId(page, "web-header-login")).toBeVisible();
+    await page.getByRole("button", { name: /Ministries|Ministerios|Ministérios/i }).first().click();
+    await expect(
+      page.getByPlaceholder(/Search ministries|Buscar ministerios|Buscar ministérios/i)
+    ).toBeVisible({ timeout: 20000 });
+  });
+
   test("volunteer sees missions, can favorite, and open filters sort and map", async ({ page }) => {
     const store = createE2EStore();
     store.seedOpportunity({ title: "Community Lunch" });
