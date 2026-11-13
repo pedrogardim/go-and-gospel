@@ -5,7 +5,7 @@
         "title": "¡Bienvenido a Go&Gospel!",
         "text": "Crea tu cuenta para comenzar",
         "items": {
-          "connect": "Conéctate con Iglesias, Ministerios y Comunicadores del Evangelio",
+          "connect": "Conéctate con Ministerios y Voluntarios",
           "serve": "Encuentra Oportunidades para Servir",
           "mission": "Crea y Gestiona Misiones",
           "grow": "Aumenta el Impacto de tu Ministerio"
@@ -64,11 +64,9 @@
       },
       "authGate": {
         "title": "Bienvenido a Go&Gospel",
-        "subtitle": "Descubre una red de conexión y oportunidades.",
-        "subtitleWithCta": "Descubre una red de conexión y oportunidades. ¡Regístrate ahora!",
-        "slogan": "Entrelazando Necesidades y Recursos",
+        "subtitle": "Oportunidades reales de servir, cerca de ti.",
         "bullets": {
-          "findMissions": "Conéctate con Iglesias, Ministerios y Comunicadores del Evangelio",
+          "findMissions": "Encuentra misiones por habilidades y ubicación.",
           "chatMinistries": "Conversa con ministerios por el chat.",
           "trackImpact": "Sigue tu impacto."
         },
@@ -79,8 +77,6 @@
         }
       },
       "welcomeScreen": {
-        "title": "Bienvenido a Go&Gospel",
-        "subtitle": "Oportunidades reales de servir, cerca de ti.",
         "continueGoogle": "Continuar con Google",
         "continueEmail": "Continuar con correo"
       }
@@ -873,8 +869,7 @@
         "profile": "Perfil"
       },
       "banner": {
-        "discover": "Descubre una red de conexión y oportunidades. ¡Regístrate ahora!",
-        "slogan": "Entrelazando Necesidades y Recursos",
+        "discover": "Descubre oportunidades misioneras cerca de ti",
         "signupFree": "Regístrate gratis",
         "seeMore": "¿Quieres ver más?",
         "signupDescription": "Regístrate para descubrir todas las oportunidades",
@@ -1002,20 +997,6 @@
           "body": "Un voluntario canceló su candidatura a {opportunity}"
         }
       }
-    },
-    "interestSuggestion": {
-      "otherLabel": "+ Otro",
-      "title": "Sugerir un interés",
-      "helper": "Tu sugerencia será revisada por el equipo antes de aparecer como categoría.",
-      "placeholder": "Ej.: Ministerio Infantil",
-      "submit": "Enviar sugerencia",
-      "success": "¡Gracias! Revisaremos tu sugerencia.",
-      "errorTitle": "No se pudo enviar",
-      "errorText": "Inténtalo de nuevo en unos momentos.",
-      "errorRequired": "Escribe el nombre del interés",
-      "errorMin": "Usa al menos 3 caracteres",
-      "loginRequiredTitle": "Inicia sesión",
-      "loginRequiredText": "Necesitas una cuenta para sugerir un nuevo interés."
     },
     "alerts": {
       "comingSoon": {
