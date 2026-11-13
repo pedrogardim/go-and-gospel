@@ -531,6 +531,10 @@
           "opportunities": "Opportunities",
           "ministries": "Ministries"
         },
+        "wall": {
+          "title": "Events and opportunities to serve",
+          "subtitle": "A poster wall from churches, ministries, and communicators"
+        },
         "viewMode": {
           "list": "List",
           "map": "Map"
@@ -604,7 +608,7 @@
         "ministry": "Ministry",
         "rehab": "Rehabilitation Center",
         "women": "Women",
-        "media": "Media Outlet",
+        "media": "Communicator",
         "mission-agency": "Mission Agency",
         "fraternity": "Fraternity",
         "denomination": "Denomination",
@@ -913,6 +917,7 @@
     "screen": {
       "home": "Home",
       "explore": "Explore",
+      "events": "Events",
       "applications": "Applications",
       "candidates": "Candidates",
       "profile": "Profile",

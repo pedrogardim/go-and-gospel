@@ -56,7 +56,7 @@ test.describe("Login", () => {
     await fillEmailAndSendCode(page, users.volunteer.email);
     await byTestId(page, "otp-code").fill("000000");
     await byTestId(page, "verify-otp").click();
-    await expect(page.getByText(/Explore|Explorar|Applications|Candidaturas|Hello,/i).first()).toBeVisible({
+    await expect(page.getByText(/Events|Eventos|Explore|Explorar|Applications|Candidaturas|Hello,/i).first()).toBeVisible({
       timeout: 30000,
     });
     await expect(page).not.toHaveURL(/onboarding\/auth/);
@@ -162,7 +162,7 @@ test.describe("Login", () => {
     await byTestId(page, "otp-code").fill("000000");
     await byTestId(page, "verify-otp").click();
 
-    await expect(page.getByText(/Explore|Explorar|Applications|Candidaturas|Hello,/i).first()).toBeVisible({
+    await expect(page.getByText(/Events|Eventos|Explore|Explorar|Applications|Candidaturas|Hello,/i).first()).toBeVisible({
       timeout: 30000,
     });
     await expect(page).not.toHaveURL(/onboarding\/auth|onboarding\/welcome/);
@@ -183,7 +183,7 @@ test.describe("Login", () => {
     await loginAs(page, "volunteer");
     await page.goto("/onboarding/welcome");
     await expect(page).not.toHaveURL(/onboarding\/welcome/, { timeout: 20000 });
-    await expect(page.getByText(/Explore|Explorar|Hello,/i).first()).toBeVisible();
+    await expect(page.getByText(/Events|Eventos|Explore|Explorar|Hello,/i).first()).toBeVisible();
   });
 
   test("resend code shows the success banner again", async ({ page }) => {

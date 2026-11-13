@@ -4,6 +4,7 @@ import { Repository, SupabaseFilter } from "@/interface/repository";
 import { Opportunity, OpportunityViewInput } from "../domain/Opportunity";
 import { ExploreFiltersInput } from "../domain/ExploreFilters";
 import { OpportunityListTypes } from "../domain/OpportunityListType";
+import { isOpportunityListed } from "../domain/isOpportunityListed";
 
 export class OpportunityRepository extends Repository<Opportunity> {
   constructor(client: SupabaseClient) {
@@ -94,7 +95,9 @@ export class OpportunityRepository extends Repository<Opportunity> {
       sample: data?.[0] ? { id: data[0].id, title: data[0].title } : null,
     });
 
-    let opportunities = data as Opportunity[];
+    let opportunities = (data as Opportunity[]).filter((opp) =>
+      isOpportunityListed(opp.end_date)
+    );
 
     // Client-side filtering for fields not handled by RPC
     if (input.period || input.duration || input.startDate || input.endDate) {
