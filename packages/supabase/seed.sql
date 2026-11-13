@@ -181,7 +181,6 @@ ON CONFLICT (id) DO NOTHING;
 INSERT INTO public.volunteer_skills (skill_name, icon, color, category) VALUES
 ('Evangelismo', 'bullhorn', 'rose', 'mission-spiritual'),
 ('Ensino', 'school', 'fuchsia', 'children-family'),
-('Ministerio Infantil', 'human-child', 'green', 'children-family'),
 ('Música', 'music', 'teal', 'arts-media'),
 ('Tecnologia', 'laptop', 'rose', 'business-science'),
 ('Saúde', 'hospital', 'red', 'children-family'),
