@@ -530,6 +530,10 @@
           "opportunities": "Oportunidades",
           "ministries": "Ministerios"
         },
+        "wall": {
+          "title": "Eventos y oportunidades de servir",
+          "subtitle": "Un muro de carteles de iglesias, ministerios y comunicadores"
+        },
         "viewMode": {
           "list": "Lista",
           "map": "Mapa"
@@ -603,7 +607,7 @@
         "ministry": "Ministerio",
         "rehab": "Centro de Rehabilitación",
         "women": "Mujeres",
-        "media": "Medio de Comunicación",
+        "media": "Comunicador",
         "mission-agency": "Agencia Misionera",
         "fraternity": "Fraternidad",
         "denomination": "Denominación",
@@ -859,6 +863,7 @@
     "screen": {
       "home": "Inicio",
       "explore": "Explorar",
+      "events": "Eventos",
       "applications": "Candidaturas",
       "candidates": "Candidatos",
       "profile": "Perfil",

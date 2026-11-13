@@ -42,14 +42,21 @@ export const getNavigationOptions = (userType: UserVariant): NavigationOption[] 
     ];
   }
 
-  // Visitor - same as volunteer but with auth guard (handled in _layout.tsx)
+  // Visitor / volunteer: events wall + ministries directory (auth on other tabs for visitors)
   return [
     {
-      title: "screen.explore",
+      title: "screen.events",
       url: "/index",
-      icon: "compass-outline",
-      activeIcon: "compass",
+      icon: "calendar-outline",
+      activeIcon: "calendar",
       key: "explore",
+    },
+    {
+      title: "screen.ministries",
+      url: "/ministries",
+      icon: "business-outline",
+      activeIcon: "business",
+      key: "ministries",
     },
     {
       title: "screen.applications",
