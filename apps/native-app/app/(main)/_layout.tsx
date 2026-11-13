@@ -37,7 +37,7 @@ export default function TabLayout() {
   const visibleRoutes = new Set(navigationOptions.map((opt) => urlToRouteName(opt.url)));
 
   // All possible routes in (main) directory - must match file names exactly
-  const allRoutes = ["index", "applications", "opportunities", "my-profile"];
+  const allRoutes = ["index", "applications", "opportunities", "ministries", "my-profile"];
 
   return (
     <Tabs

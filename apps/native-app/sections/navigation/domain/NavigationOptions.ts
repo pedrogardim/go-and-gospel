@@ -26,6 +26,13 @@ export const getNavigationOptions = (userType: UserVariant): NavigationOption[] 
         key: "applications",
       },
       {
+        title: "screen.ministries",
+        url: "/ministries",
+        icon: "business-outline",
+        activeIcon: "business",
+        key: "ministries",
+      },
+      {
         title: "screen.profile",
         url: "/my-profile",
         icon: "person-outline",
