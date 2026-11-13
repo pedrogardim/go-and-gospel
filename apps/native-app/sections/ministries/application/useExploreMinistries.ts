@@ -74,9 +74,13 @@ const DEMO_MINISTRIES: ExploreMinistry[] = [
   },
 ];
 
-const hasSupabaseEnv = Boolean(
-  process.env.EXPO_PUBLIC_SB_API_REST_URL && process.env.EXPO_PUBLIC_SB_API_KEY
-);
+const supabaseUrl = process.env.EXPO_PUBLIC_SB_API_REST_URL || "";
+const supabaseKey = process.env.EXPO_PUBLIC_SB_API_KEY || "";
+const hasSupabaseEnv =
+  /^https:\/\//.test(supabaseUrl) &&
+  !/tu-proyecto|your[_-]?supabase|example|placeholder/i.test(supabaseUrl) &&
+  supabaseKey.length > 20 &&
+  !/your[_-]?supabase|placeholder|changeme/i.test(supabaseKey);
 
 interface UseExploreMinistriesParams {
   location: { lat: number; long: number } | null;
