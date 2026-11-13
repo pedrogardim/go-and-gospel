@@ -5,6 +5,7 @@ import { Button, TagCloud, Text } from "@/components";
 import { UseFormReturn } from "react-hook-form";
 import { VolunteerOnboardingFields } from "@/profiling/domain/VolunteerOnboarding";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
+import { InterestSuggestionField } from "@/user/components/InterestSuggestionField";
 import { LocationAutocomplete } from "@/maps/components/LocationAutocomplete";
 
 interface SkillsLocationStepProps {
@@ -55,9 +56,10 @@ export const SkillsLocationStep = ({ form, onNext }: SkillsLocationStepProps) =>
             options={skillOptions}
             max={5}
             label={t("onboarding.volunteer.skills.label")}
-            className="mb-6"
+            className="mb-3"
           />
         )}
+        <InterestSuggestionField className="mb-6" />
 
         {/* Location Section */}
         <Text className="font-bold text-xl mb-2">{t("onboarding.volunteer.location.title")}</Text>

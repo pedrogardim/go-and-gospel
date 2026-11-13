@@ -52,6 +52,9 @@ import { AreaEdit } from "./pages/areas/edit";
 import { VerificationList } from "./pages/verification/list";
 import { VerificationCreate } from "./pages/verification/create";
 import { VerificationShow } from "./pages/verification/show";
+import { InterestSuggestionList } from "./pages/interest-suggestions/list";
+import { InterestSuggestionEdit } from "./pages/interest-suggestions/edit";
+import { InterestSuggestionShow } from "./pages/interest-suggestions/show";
 import { Dashboard } from "./pages/dashboard";
 import "@refinedev/antd/dist/reset.css";
 
@@ -161,6 +164,16 @@ function App() {
                   },
                 },
                 {
+                  name: "interest_suggestions",
+                  list: "/interest-suggestions",
+                  edit: "/interest-suggestions/edit/:id",
+                  show: "/interest-suggestions/show/:id",
+                  meta: {
+                    label: "Sugestões de Interesses",
+                    icon: "💡",
+                  },
+                },
+                {
                   name: "organization_areas",
                   list: "/areas",
                   create: "/areas/create",
@@ -251,6 +264,11 @@ function App() {
                     <Route index element={<SkillList />} />
                     <Route path="create" element={<SkillCreate />} />
                     <Route path="edit/:id" element={<SkillEdit />} />
+                  </Route>
+                  <Route path="/interest-suggestions">
+                    <Route index element={<InterestSuggestionList />} />
+                    <Route path="edit/:id" element={<InterestSuggestionEdit />} />
+                    <Route path="show/:id" element={<InterestSuggestionShow />} />
                   </Route>
                   <Route path="/areas">
                     <Route index element={<AreaList />} />

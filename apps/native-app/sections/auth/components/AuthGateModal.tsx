@@ -77,9 +77,13 @@ export const AuthGateModal = ({
           {/* Title */}
           <Text className="font-bold text-2xl text-center">{t("auth.authGate.title")}</Text>
 
-          {/* Subtitle */}
+          {/* Subtitle with signup CTA */}
           <Text className="text-base text-neutral-600 text-center leading-relaxed max-w-[85%] self-center">
-            {t("auth.authGate.subtitle")}
+            {t("auth.authGate.subtitleWithCta")}
+          </Text>
+
+          <Text className="text-sm text-neutral-500 text-center italic max-w-[85%] self-center">
+            {t("auth.authGate.slogan")}
           </Text>
 
           {/* Bullets */}
