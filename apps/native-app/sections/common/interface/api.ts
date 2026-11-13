@@ -8,6 +8,7 @@ import { ApplicationRepository } from "@/application/interface/applicationReposi
 import { VerificationCodeRepository } from "@/user/interface/verificationCodeRepository";
 import { VolunteerSkillRepository } from "@/user/interface/volunteerSkillRepository";
 import { OrganizationAreaRepository } from "@/user/interface/organizationAreaRepository";
+import { InterestSuggestionRepository } from "@/user/interface/interestSuggestionRepository";
 import { NotificationRepository } from "@/notifications/interface/notificationRepository";
 import { ReviewRepository } from "@/reviews/interface/reviewRepository";
 
@@ -25,6 +26,7 @@ export type ApiConnection = {
     verificationCode: VerificationCodeRepository;
     volunteerSkill: VolunteerSkillRepository;
     organizationArea: OrganizationAreaRepository;
+    interestSuggestion: InterestSuggestionRepository;
     notification: NotificationRepository;
     review: ReviewRepository;
   };
@@ -60,6 +62,7 @@ export const initializeApiConnection: () => ApiConnection = () => {
     verificationCode: new VerificationCodeRepository(client),
     volunteerSkill: new VolunteerSkillRepository(client),
     organizationArea: new OrganizationAreaRepository(client),
+    interestSuggestion: new InterestSuggestionRepository(client),
     notification: new NotificationRepository(client),
     review: new ReviewRepository(client),
   };
