@@ -1003,20 +1003,6 @@
         }
       }
     },
-    "interestSuggestion": {
-      "otherLabel": "+ Otro",
-      "title": "Sugerir un interés",
-      "helper": "Tu sugerencia será revisada por el equipo antes de aparecer como categoría.",
-      "placeholder": "Ej.: Ministerio Infantil",
-      "submit": "Enviar sugerencia",
-      "success": "¡Gracias! Revisaremos tu sugerencia.",
-      "errorTitle": "No se pudo enviar",
-      "errorText": "Inténtalo de nuevo en unos momentos.",
-      "errorRequired": "Escribe el nombre del interés",
-      "errorMin": "Usa al menos 3 caracteres",
-      "loginRequiredTitle": "Inicia sesión",
-      "loginRequiredText": "Necesitas una cuenta para sugerir un nuevo interés."
-    },
     "alerts": {
       "comingSoon": {
         "title": "Próximamente",
