@@ -13,7 +13,6 @@ import { FilterState, INITIAL_STATE } from "@/explore/application/useExploreFilt
 import { DatePreset, getDatePresetLabel } from "@/explore/utils/datePresets";
 import { TagCloud, Tag, Button } from "@/components";
 import { useVolunteerSkills } from "@/user/application/useVolunteerSkills";
-import { InterestSuggestionField } from "@/user/components/InterestSuggestionField";
 import type { MaterialIconType } from "@/components/ui/foundation/Icon";
 
 const FOOTER_HEIGHT = 80; // Height of the footer button + padding
@@ -278,7 +277,6 @@ const ExploreFilterSheet: React.FC<ExploreFilterSheetProps> = ({
               selection={localFilters.categories?.map((id) => id.toString()) || []}
               onSelect={handleCategorySelect}
             />
-            <InterestSuggestionField className="mt-3" />
           </View>
 
           {/* Favorites Section */}
