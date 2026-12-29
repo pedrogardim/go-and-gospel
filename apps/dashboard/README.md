@@ -1,65 +1,65 @@
-# Go&Gospel Dashboard
+# Go&Gospel dashboard
 
-Dashboard administrativo para Go&Gospel construido con Refine y Supabase.
+Admin dashboard built with Refine and Supabase.
 
-## Características
+## Features
 
-- Gestión completa de usuarios, voluntarios y organizaciones
-- Gestión de oportunidades y aplicaciones
-- Dashboard de analytics con métricas y gráficos
-- Autenticación con Supabase
-- CRUD completo para todas las entidades
+- User, volunteer, and organization management
+- Opportunity and application management
+- Messages, documents, skills, areas, and verification codes
+- Analytics cards and charts
+- Supabase email/password authentication
 
-## Configuración
+## Setup
 
-1. Copia el archivo `.env.example` a `.env`:
+1. Copy the example env file:
 
 ```bash
 cp .env.example .env
 ```
 
-2. Configura las variables de entorno:
+2. Set:
 
 ```env
-VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-3. Instala las dependencias:
+3. Install from the monorepo root:
 
 ```bash
-yarn install
+pnpm install
 ```
 
-4. Ejecuta el servidor de desarrollo:
+4. Start the dashboard:
 
 ```bash
-yarn dev
+pnpm dashboard:run
 ```
 
-O desde la raíz del monorepo:
+Or from this directory:
 
 ```bash
-yarn dashboard:run
+pnpm dev
 ```
 
-## Estructura
+## Structure
 
-- `src/pages/` - Páginas CRUD para cada recurso
-- `src/components/` - Componentes reutilizables
-- `src/providers/` - Providers de Refine (Supabase)
-- `src/utils/` - Utilidades (cliente de Supabase)
+- `src/pages/` — CRUD pages for each resource
+- `src/components/` — shared layout
+- `src/providers/` — Refine Supabase providers
+- `src/utils/` — Supabase client
 
-## Recursos Disponibles
+## Resources
 
 - Dashboard
-- Usuarios
-- Voluntarios
-- Organizaciones
-- Oportunidades
-- Aplicaciones
-- Mensajes
-- Documentos
-- Habilidades
-- Áreas
-- Códigos de Verificación
+- Users
+- Volunteers
+- Organizations
+- Opportunities
+- Applications
+- Messages
+- Documents
+- Skills
+- Areas
+- Verification codes

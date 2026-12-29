@@ -1,82 +1,37 @@
-# Welcome to your Expo app 👋
+# Go&Gospel native app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo app for iOS, Android, and web.
 
-## Get started
+## Setup
 
-1. Install dependencies (from monorepo root)
-
-   ```bash
-   yarn install
-   ```
-
-2. Configure environment variables
-
-   Create a `.env` file in this directory (`apps/native-app/`) with the following variables:
-
-   ```bash
-   # Google OAuth
-   EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID=your_web_client_id.apps.googleusercontent.com
-   EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID=your_ios_client_id.apps.googleusercontent.com
-
-   # Mapbox (Required for web)
-   EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN=pk.your_mapbox_token
-
-   # Google Maps (Required for iOS/Android)
-   EXPO_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key
-   ```
-
-   See [WEB_SETUP.md](./WEB_SETUP.md) for detailed configuration instructions.
-
-3. Start the app
-
-   From the monorepo root:
-
-   ```bash
-   yarn dev
-   ```
-
-   Or from this directory:
-
-   ```bash
-   yarn dev
-   ```
-
-   For web development:
-
-   ```bash
-   yarn web
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+From the monorepo root:
 
 ```bash
-npm run reset-project
+pnpm install
+cp apps/native-app/.env.example apps/native-app/.env
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Fill in the values in `.env`. See [WEB_SETUP.md](./WEB_SETUP.md) for Google OAuth and Maps.
 
-## Learn more
+## Run
 
-To learn more about developing your project with Expo, look at the following resources:
+From the monorepo root:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+pnpm app:run
+```
 
-## Join the community
+Or from this directory:
 
-Join our community of developers creating universal apps.
+```bash
+pnpm start
+pnpm web
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+End-to-end tests:
+
+```bash
+pnpm test:e2e
+```
+
+The repo-root `.env` is also loaded by Playwright.
